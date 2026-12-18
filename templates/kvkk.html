@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+{% block title %}Gizlilik ve KVKK{% endblock %}
+{% block header_label %}Gizlilik ve KVKK{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-8">
+    <h1 class="text-3xl font-extrabold text-slate-900">Gizlilik ve KVKK Aydınlatma Metni</h1>
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 lg:p-8 space-y-8">
+        {% with sections = sections %}{% include '_bolumler.html' %}{% endwith %}
+        {% if asistan_ai %}
+        <section class="space-y-2"><h2 class="text-xl font-extrabold text-slate-800">Yapay zekâ asistanı</h2>
+            <p class="text-slate-600">Asistana yazdığın mesajlar ve (varsa) profilindeki bölüm ile sınıf bilgisi, yanıt üretmek için <strong>{{ asistan_saglayici }}</strong> yapay zekâ servis sağlayıcısına gönderilir. Adın, e-posta adresin, üniversiten ve not ortalaman gönderilmez; mesajındaki e-posta, telefon ve TC kimlik numarası gibi kalıplar gönderilmeden önce silinir. Servis sağlayıcıların ücretsiz kullanımda istemleri kendi politikalarına göre işleyebileceğini unutma; bu yüzden asistana kişisel bilgi yazma. Yapay zekâ yanılabilir, tarih ve şartları her zaman resmî sayfadan doğrula.</p></section>
+        {% endif %}
+        <section class="space-y-2"><h2 class="text-xl font-extrabold text-slate-800">İletişim</h2>
+            <p class="text-slate-600">{% if contact %}Haklarınızı kullanmak için <a class="text-teal-700 font-bold" href="mailto:{{ contact }}">{{ contact }}</a> adresine yazabilirsiniz.{% else %}Veri sorumlusu iletişim adresi henüz tanımlanmadı (yönetici .env dosyasında CONTACT_EMAIL ayarlamalı).{% endif %}</p></section>
+    </article>
+</div>
+{% endblock %}

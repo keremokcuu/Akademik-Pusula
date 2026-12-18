@@ -1,0 +1,16 @@
+[
+  {
+    "name": "TÜBİTAK Duyurular",
+    "type": "html",
+    "url": "https://tubitak.gov.tr/tr/duyuru",
+    "link_contains": "/tr/duyuru/",
+    "kategori": "Burs & Devlet Desteği",
+    "max": 15,
+    "haric": [
+      "sonuç",
+      "sonuc",
+      "belli oldu"
+    ],
+    "etiketler": "TÜBİTAK, Destek"
+  }
+]

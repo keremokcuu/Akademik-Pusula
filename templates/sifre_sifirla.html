@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% block title %}Şifre Sıfırla{% endblock %}
+{% block content %}
+{% call f.card('Yeni Şifre') %}
+    {% if not valid %}
+    {{ f.alert('Bu link geçersiz veya süresi dolmuş.', 'hata') }}
+    <p class="text-sm text-center"><a href="/sifremi-unuttum" class="{{ f.link_cls }}">Yeni link iste</a></p>
+    {% else %}
+    {% if error %}{{ f.alert(error, 'hata') }}{% endif %}
+    <form action="/sifre-sifirla/{{ token }}" method="POST" class="space-y-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label class="{{ f.label_cls }}">Yeni şifre <span class="font-normal text-slate-400">(en az 8 karakter)</span>
+            <input type="password" name="sifre" required minlength="8" autocomplete="new-password" class="{{ f.input_cls }}"></label>
+        <label class="{{ f.label_cls }}">Yeni şifre (tekrar)
+            <input type="password" name="sifre2" required minlength="8" autocomplete="new-password" class="{{ f.input_cls }}"></label>
+        <button type="submit" class="{{ f.btn_cls }}">Şifreyi Güncelle</button>
+    </form>
+    {% endif %}
+{% endcall %}
+{% endblock %}

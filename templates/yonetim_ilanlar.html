@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% block title %}İlanları Yönet{% endblock %}
+{% block header_label %}Yönetim · İlanlar{% endblock %}
+{% block content %}
+{% set sekmeler = [('aktif', 'Aktif'), ('gecmis', 'Geçmiş'), ('dogrulanmamis', 'Doğrulanmamış'), ('demo', 'Örnek veri'), ('kaldirilmis', 'Kaldırılanlar'), ('tumu', 'Tümü')] %}
+<div class="p-6 lg:p-12 max-w-5xl mx-auto w-full space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <a href="/yonetim" class="text-sm font-bold text-teal-700 hover:underline">← Yönetim</a>
+            <h1 class="text-3xl font-extrabold text-slate-800 mt-1">İlanları yönet <span class="text-slate-400 text-xl">({{ total }})</span></h1>
+        </div>
+        <a href="/ilan-gonder" class="text-sm font-bold text-teal-700 hover:underline">Yeni ilan ekle →</a>
+    </div>
+    <p class="text-sm text-slate-500">Yanlış tarih, bozuk bağlantı ya da hatalı bilgi için ilanı düzenle. Kaldırılan ilan silinmez, listelerden gizlenir; takip eden kullanıcıların kaydı bozulmaz.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="İlan durumu">
+        {% for key, label in sekmeler %}
+        <a href="/yonetim/ilanlar?durum={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}" {% if durum == key %}aria-current="page"{% endif %}
+           class="px-3.5 py-1.5 rounded-full text-sm font-bold border {{ 'bg-teal-600 text-white border-teal-600' if durum == key else 'bg-white text-slate-600 border-slate-200 hover:border-teal-300' }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+    <form method="get" class="flex gap-2">
+        <input type="hidden" name="durum" value="{{ durum }}">
+        <input name="q" value="{{ q }}" maxlength="100" placeholder="Başlık, kategori, etiket ya da bağlantıda ara" aria-label="Ara"
+            class="flex-1 min-w-0 border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500">
+        <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 rounded-xl text-sm cursor-pointer">Ara</button>
+    </form>
+
+    {% set geri = request.full_path.rstrip('?') %}
+    <div class="space-y-3">
+        {% for o in rows %}
+        {% set kaldirildi = o['status'] == removed %}
+        {% set gecmis = o['deadline'] < today %}
+        <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-wrap items-start gap-3 {{ 'opacity-60' if kaldirildi }}">
+            <div class="flex-1 min-w-[16rem] space-y-1">
+                <h2 class="font-extrabold text-slate-800 leading-snug"><a href="/ilan/{{ o['id'] }}" class="hover:underline">{{ o['title'] }}</a></h2>
+                <p class="text-xs text-slate-500">
+                    <span class="font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">{{ o['kategori'] }}</span>
+                    · Son gün <strong class="{{ 'text-rose-600' if gecmis else 'text-slate-700' }}">{{ o['deadline']|tarih }}</strong>{% if gecmis %} (geçti){% endif %}
+                    · {{ {'resmi': 'Resmî kaynak', 'topluluk': 'Topluluk onaylı'}.get(o['kaynak_turu'], 'Doğrulanmadı') }}{% if o['is_demo'] %} · Örnek veri{% endif %}
+                    {% if o['verified_at'] %}· doğrulandı {{ o['verified_at'][:10]|tarih }}{% endif %}
+                    {% if kaldirildi %}<strong class="text-rose-600">· KALDIRILDI</strong>{% endif %}
+                </p>
+                <a href="{{ o['link'] }}" target="_blank" rel="noopener noreferrer nofollow" class="text-xs font-semibold text-teal-700 hover:underline break-all">{{ o['link'] }}</a>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="/yonetim/ilan/{{ o['id'] }}/duzenle?geri={{ geri|urlencode }}" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Düzenle</a>
+                {% if kaldirildi %}
+                <form action="/yonetim/ilan/{{ o['id'] }}/geri-al" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="geri" value="{{ geri }}"><button class="border border-emerald-300 text-emerald-700 hover:bg-emerald-50 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Geri al</button></form>
+                {% else %}
+                <form action="/yonetim/ilan/{{ o['id'] }}/kaldir" method="POST" onsubmit="return confirm('Bu ilan listelerden kaldırılsın mı?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="geri" value="{{ geri }}"><button class="border border-rose-300 text-rose-600 hover:bg-rose-50 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Kaldır</button></form>
+                {% endif %}
+            </div>
+        </article>
+        {% else %}
+        <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Bu filtreyle ilan bulunamadı.</div>
+        {% endfor %}
+    </div>
+    {% if total > rows|length %}<p class="text-xs text-slate-500 text-center">İlk {{ rows|length }} ilan gösteriliyor; aramayı daraltın.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% block title %}Bülten{% endblock %}
+{% block content %}
+{% call f.card('E-posta Bülteni') %}
+    {% if done %}
+    {{ f.alert('Bülten kapatıldı; artık e-posta göndermeyeceğiz. İstersen Profilim sayfasından yeniden açabilirsin.') }}
+    {% else %}
+    <p class="text-sm text-slate-600">Yaklaşan son gün e-postalarını almayı bırakmak istiyor musun?</p>
+    <form action="/bulten-iptal/{{ token }}" method="POST">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button type="submit" class="{{ f.btn_cls }}">Evet, aboneliği bitir</button>
+    </form>
+    {% endif %}
+    <p class="text-sm text-center"><a href="/" class="{{ f.link_cls }}">Ana sayfa</a></p>
+{% endcall %}
+{% endblock %}

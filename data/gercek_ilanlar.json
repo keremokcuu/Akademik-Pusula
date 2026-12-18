@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Ulusal Staj Programı 2027",
+    "kategori": "Staj & Kamu",
+    "deadline": "2026-12-14",
+    "link": "https://ulusalstajprogrami.iskur.gov.tr",
+    "description": "Cumhurbaşkanlığı himayesinde, Çalışma ve Sosyal Güvenlik Bakanlığı desteğiyle İŞKUR koordinasyonunda yürütülen ulusal staj programı. Türkiye ve KKTC'de örgün eğitim gören ön lisans 1-2. sınıf ve lisans 2-4. sınıf öğrencileri başvurabilir; tıp, öğretmenlik ve diş hekimliği lisans bölümleri kapsam dışıdır. 1 Ocak 2027 itibarıyla 35 yaşını doldurmamış olmak ve genel not ortalamasının 4 üzerinden en az 2,00 olması gerekir. Başvuru e-Devlet ile İŞKUR portalından yapılır. Başvurular 26 Ekim'de başladı.",
+    "tags": "İŞKUR, Kamu, Ulusal Staj, Tüm Bölümler",
+    "min_gpa": 2.0,
+    "program": "ulusal-staj-programi"
+  },
+  {
+    "title": "TÜBİTAK 2205 Lisans Burs Programı (2026/2. dönem)",
+    "kategori": "Burs & Devlet Desteği",
+    "deadline": "2026-10-27",
+    "arsiv": true,
+    "link": "https://tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2205/icerik-basvuru-tarihleri",
+    "description": "Yurt içi örgün lisans programlarına YKS'de belirli puan türünde ilk 25.000'e girerek yerleşen öğrencilere ve bilim olimpiyatları ile proje yarışmalarında derece alanlara verilen burs. Başvuru TÜBİTAK Yönetim Bilgi Sistemi üzerinden yapılır. 2026'da iki çağrı açıldı: 1. dönem 2-24 Mart, 2. dönem 5-27 Ekim. Bir sonraki çağrının tarihi için TÜBİTAK sayfasını takip edin.",
+    "tags": "TÜBİTAK, Burs, Lisans, YKS",
+    "program": "tubitak-2205"
+  },
+  {
+    "title": "TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Desteği",
+    "kategori": "Burs & Devlet Desteği",
+    "deadline": "2026-11-23",
+    "arsiv": true,
+    "link": "https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2209-a/icerik-basvuru-tarihleri",
+    "description": "Ön lisans ve lisans öğrencilerinin bir akademik danışman rehberliğinde yürüttüğü araştırma projelerine en fazla 12.000 TL destek ve en çok 12 ay süre. Bireysel ya da ekip (yürütücü dışında en fazla 4 ortak) başvurulabilir; ARBİS kaydı gerekir. 2026 çağrısı 7 Ekim'de başladı ve 23 Kasım 2026 saat 17.30'a uzatıldı. Yeni çağrılar için TÜBİTAK duyurularını takip edin.",
+    "tags": "TÜBİTAK, Araştırma, Proje, Lisans",
+    "program": "tubitak-2209a"
+  },
+  {
+    "title": "TEKNOFEST 2026 Teknoloji Yarışmaları",
+    "kategori": "Yarışma",
+    "deadline": "2026-02-20",
+    "arsiv": true,
+    "link": "https://www.teknofest.org",
+    "description": "TÜBİTAK ve ortak kurumların düzenlediği TEKNOFEST teknoloji yarışmaları; 52 ana kategori ve 127 alt kategori, aralarında Üniversite Öğrencileri Araştırma Proje Yarışmaları. Başvurular 15 Ocak'ta başlayıp 20 Şubat 2026'da sona erdi; festival 30 Eylül-4 Ekim 2026'da Şanlıurfa'daydı. Bir sonraki yılın yarışma şartnameleri ve başvuru tarihleri için teknofest.org'u takip edin.",
+    "tags": "TEKNOFEST, Yarışma, Teknoloji, Takım",
+    "program": "teknofest"
+  },
+  {
+    "title": "KYK (GSB) Burs ve Öğrenim Kredisi 2026-2027",
+    "kategori": "Burs & Devlet Desteği",
+    "deadline": "2026-10-16",
+    "arsiv": true,
+    "link": "https://www.turkiye.gov.tr/kyk-krediburs-basvurusu",
+    "description": "Gençlik ve Spor Bakanlığı'nın burs ve geri ödemeli öğrenim kredisi başvurusu e-Devlet üzerinden tek ekranda alınır; burs hakkı kazanamayanlara kredi verilir ve geri ödeme mezuniyetten 2 yıl sonra başlar. 2026-2027 dönemi başvurusu 12-16 Ekim 2026 arasındaydı (habere göre son gün saat 23.59). Gelecek dönem tarihleri e-Devlet ve GSB duyurularından izlenmeli.",
+    "tags": "KYK, GSB, Burs, Kredi, e-Devlet",
+    "program": "kyk-burs-kredi"
+  },
+  {
+    "title": "Türk Eğitim Vakfı (TEV) Üniversite Eğitim Bursu 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2026-10-08",
+    "arsiv": true,
+    "link": "https://www.yenisafak.com/turk-egitim-vakfi-bursu-basvurulari-basladi-mi-burs-basvurusu-nasil-yapilir-2026-2027-tev-burs-ucreti-ne-kadar-h-4849941",
+    "description": "Devlet üniversitelerinin ön lisans ve lisans örgün programlarına YKS ile yerleşen öğrenciler için aylık 8.000 TL burs (haberdeki bilgiye göre). Ara sınıflarda genel not ortalaması en az 2,50/4,00, yaş sınırı 25. Başvuru 14 Eylül-8 Ekim 2026 arasındaydı. Bağlantı haber kaynağıdır; resmî duyuru için TEV sitesine bakın.",
+    "tags": "TEV, Vakıf, Burs, Lisans",
+    "program": "tev-universite"
+  },
+  {
+    "title": "Chevening Türkiye 2027/2028 Yüksek Lisans Bursu",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2026-10-06",
+    "arsiv": true,
+    "link": "https://www.gov.uk/government/news/applications-for-20272028-chevening-turkiye-awards-are-now-open.tr",
+    "description": "İngiltere hükümetinin tam burslu bir yıllık yüksek lisans programı. En az iki yıl iş deneyimi gerekir ve başvuru lisansı bitirmiş adaylara yöneliktir. Başvurular 4 Ağustos'ta açıldı, 6 Ekim 2026'da kapandı. Her yıl benzer bir takvimle yeniden açılır.",
+    "tags": "Chevening, İngiltere, Yüksek Lisans, Yurt Dışı",
+    "program": "chevening"
+  },
+  {
+    "title": "Jean Monnet Burs Programı 2027-2028 (AB)",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2026-10-27",
+    "arsiv": true,
+    "link": "https://www.eeas.europa.eu/sites/default/files/2026/documents/Duyuru-Metni-2027-2028-Akademik-Yili_Turkce.pdf",
+    "description": "AB Başkanlığı'nın yürüttüğü, Avrupa'da yüksek lisans için okul ücreti, yaşam gideri ve ek ödenek sağlayan program. Kamu ve vakıf üniversitelerinin lisans son sınıf ve lisansüstü öğrencileri de başvurabilir; lisans not ortalaması en az 2,70/4,00 ve yabancı dil belgesi gerekir. Son başvuru 27 Ekim 2026'ydı; başvuru ve form İngilizcedir.",
+    "tags": "AB, Jean Monnet, Yüksek Lisans, Avrupa",
+    "program": "jean-monnet"
+  }
+]

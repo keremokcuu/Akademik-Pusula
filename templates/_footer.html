@@ -1,0 +1,51 @@
+{# Tüm sayfalarda ortak alt bilgi. Açık ve koyu temada aynı (koyu zemin). #}
+{% from '_icons.html' import icon %}
+<footer class="ap-footer mt-auto bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-14 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+            <a href="/" class="flex items-center gap-3">
+                <img src="{{ url_for('static', filename='akpus-ikon.png') }}" alt="" class="h-10 w-10 object-contain rounded-lg bg-[#ffffff] p-1">
+                <span class="text-white font-extrabold text-lg tracking-tight">Akademik Pusula</span>
+            </a>
+            <p class="text-sm text-slate-400 leading-relaxed">Üniversite öğrencilerinin kariyer yolculuklarında staj, burs, yarışma, gönüllülük ve etkinliklere tek tıkla ulaşmasını sağlayan yeni nesil öğrenci platformu.</p>
+        </div>
+        <nav aria-label="Hızlı erişim">
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">Hızlı Erişim</h4>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+                <li><a href="/" class="hover:text-teal-400 transition-colors">Ana Sayfa</a></li>
+                <li><a href="/stajlar" class="hover:text-teal-400 transition-colors">Staj Programları</a></li>
+                <li><a href="/burslar" class="hover:text-teal-400 transition-colors">Burs İlanları</a></li>
+                <li><a href="/yarismalar" class="hover:text-teal-400 transition-colors">Yarışmalar</a></li>
+                <li><a href="/gonulluluk" class="hover:text-teal-400 transition-colors">Gönüllülük &amp; Değişim</a></li>
+                <li><a href="/programlar" class="hover:text-teal-400 transition-colors">Program Takvimi</a></li>
+                <li><a href="/etkinlikler" class="hover:text-teal-400 transition-colors">Etkinlikler &amp; Zirveler</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Popüler alanlar">
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">Popüler Alanlar</h4>
+            <ul class="space-y-2.5 text-sm text-slate-400">
+                <li><a href="/stajlar?bolum=bilgisayar" class="hover:text-teal-400 transition-colors">Yazılım &amp; Bilişim Stajları</a></li>
+                <li><a href="/stajlar?bolum=hukuk" class="hover:text-teal-400 transition-colors">Hukuk &amp; Stajyer Avukatlık</a></li>
+                <li><a href="/stajlar?bolum=tıp" class="hover:text-teal-400 transition-colors">Sağlık &amp; Tıp Fakültesi</a></li>
+                <li><a href="/stajlar?bolum=endüstri" class="hover:text-teal-400 transition-colors">Mühendislik Stajları</a></li>
+                <li><a href="/burslar" class="hover:text-teal-400 transition-colors">Karşılıksız Eğitim Bursları</a></li>
+            </ul>
+        </nav>
+        <div>
+            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-3 mb-4">İletişim</h4>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">Sorularınız, önerileriniz ve ilan bildirimleriniz için bize yazın.</p>
+            <a href="mailto:{{ contact_email }}" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300 break-all">{{ icon('mail', 'w-4 h-4 shrink-0') }}{{ contact_email }}</a>
+            <a href="/ilan-gonder" class="mt-4 flex w-fit items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-sm font-semibold text-slate-200 hover:border-teal-500 hover:text-white transition-colors">{{ icon('plus', 'w-4 h-4') }}İlan gönder</a>
+        </div>
+    </div>
+    <div class="border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>Akademik Pusula Kariyer Portalı &copy; {{ current_year }} · Tüm hakları saklıdır.</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                <span class="flex items-center gap-1.5 text-teal-400 font-bold tracking-wide">By <img src="{{ url_for('static', filename='kg-imza.png') }}" alt="KG" class="h-7 w-auto"></span>
+                <a href="/sss" class="hover:text-slate-300 transition-colors">SSS</a>
+                <a href="/kvkk" class="hover:text-slate-300 transition-colors">Gizlilik ve KVKK</a>
+            </div>
+        </div>
+    </div>
+</footer>

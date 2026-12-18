@@ -1,0 +1,70 @@
+{# Sağ kenarda açılıp kapanan asistan (tüm sayfalarda; /asistan sayfasında gizli). Mantık: static/asistan.js #}
+{% from '_icons.html' import icon %}
+{% if active != 'asistan' %}
+<button type="button" id="asistanSekme" onclick="asistanAc()" aria-controls="asistanPanel" aria-expanded="false"
+    class="fixed right-0 bottom-[26vh] z-40 flex flex-col items-center gap-2 pl-2 pr-2.5 py-4 rounded-l-2xl bg-teal-600 hover:bg-teal-700 text-white shadow-lg transition-all hover:pr-3.5 cursor-pointer">
+    {{ icon('chat', 'w-5 h-5') }}
+    <span class="text-xs font-bold tracking-wide [writing-mode:vertical-rl] rotate-180">Asistan</span>
+</button>
+
+<section id="asistanPanel" role="dialog" aria-label="Asistan" aria-hidden="true"
+    class="fixed z-50 right-2 sm:right-4 bottom-2 sm:bottom-[8vh] left-2 sm:left-auto sm:w-[380px] h-[70vh] sm:h-[min(600px,72vh)] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden translate-x-[110%] opacity-0 pointer-events-none transition-all duration-300">
+    <header class="logo-palette-gradient text-white px-4 py-3 flex items-center gap-3 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">{{ icon('chat', 'w-5 h-5') }}</span>
+        <div class="flex-1 min-w-0">
+            <p class="font-extrabold text-sm leading-tight">Pusula Asistan</p>
+            <p class="text-[11px] text-teal-100">{{ 'Yapay zekâ destekli' if asistan_ai else 'Sitedeki ilanlar arasından bulur' }}</p>
+        </div>
+        <button type="button" onclick="asistanTemizle()" title="Konuşmayı temizle" class="text-[11px] font-semibold text-teal-100 hover:text-white px-2 py-1 rounded-lg hover:bg-white/10 cursor-pointer">Temizle</button>
+        <button type="button" onclick="asistanKapat()" aria-label="Kapat" class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer">{{ icon('close', 'w-5 h-5') }}</button>
+    </header>
+    <div id="asistanLog" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
+        <div class="max-w-[92%] w-fit bg-white border border-slate-200 rounded-2xl rounded-bl-md px-4 py-3 text-sm text-slate-700 leading-relaxed">
+            Merhaba{% if user_name %} {{ user_name.split(' ')[0] }}{% endif %}! {{ 'Bana ilanları, başvuru sürecini, CV\'ni ya da aklındaki herhangi bir soruyu sorabilirsin.' if asistan_ai else 'Ne aradığını yaz, sitedeki ilanlardan bulayım.' }}
+        </div>
+    </div>
+    <div id="asistanOneriler" class="px-4 pt-3 flex flex-wrap gap-2 bg-white border-t border-slate-100 shrink-0">
+        {% for o in ['Yaklaşan burslar', 'Yazılım stajı', 'Bu hafta bitenler', 'Bana uygun ilanlar'] %}
+        <button type="button" onclick="asistanSor(this.textContent)" class="text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 text-teal-700 bg-teal-50 hover:bg-teal-100 cursor-pointer">{{ o }}</button>
+        {% endfor %}
+    </div>
+    <form id="asistanForm" class="p-3 flex gap-2 bg-white shrink-0">
+        <input id="asistanGirdi" maxlength="500" autocomplete="off" placeholder="Bir şey sor: hukuk bursu, CV, ders..." aria-label="Mesaj"
+            class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500">
+        <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 rounded-xl text-sm cursor-pointer">Sor</button>
+    </form>
+    <p class="px-3 pb-2 bg-white text-center text-[10px] leading-snug text-slate-400 shrink-0">{% if asistan_ai %}Yanıtlar yapay zekâ ile üretilir ve hatalı olabilir; tarihleri resmî sayfadan doğrula. Mesajların {{ asistan_saglayici }} servisine gönderilir, kişisel bilgi (TC no, telefon) yazma. {% endif %}<a href="/asistan" class="hover:text-teal-700 underline">Tam sayfada aç</a></p>
+</section>
+
+<script src="{{ url_for('static', filename='asistan.js') }}"></script>
+<script>
+    (function () {
+        var panel = document.getElementById('asistanPanel'), sekme = document.getElementById('asistanSekme');
+        var oneriler = document.getElementById('asistanOneriler');
+        var a = APAsistan.baglan({ log: document.getElementById('asistanLog'), form: document.getElementById('asistanForm'),
+                                   input: document.getElementById('asistanGirdi'), csrf: {{ csrf_token()|tojson }}, sakla: true });
+        function oneriGoster() { oneriler.classList.toggle('hidden', !a.bos()); }
+        function durum(acik) {
+            panel.classList.toggle('translate-x-[110%]', !acik); panel.classList.toggle('opacity-0', !acik);
+            panel.classList.toggle('pointer-events-none', !acik);
+            panel.setAttribute('aria-hidden', acik ? 'false' : 'true');
+            sekme.classList.toggle('translate-x-full', acik); sekme.setAttribute('aria-expanded', acik ? 'true' : 'false');
+            try { sessionStorage.setItem('apAsistanAcik', acik ? '1' : '0'); } catch (e) {}
+        }
+        window.asistanAc = function () { durum(true); oneriGoster(); setTimeout(function () { document.getElementById('asistanGirdi').focus(); }, 200); };
+        window.asistanKapat = function () { durum(false); sekme.focus(); };
+        window.asistanSor = function (m) { a.sor(m); oneriler.classList.add('hidden'); };
+        window.asistanTemizle = function () {
+            a.temizle();
+            var log = document.getElementById('asistanLog'), d = document.createElement('div');
+            d.className = 'max-w-[92%] w-fit bg-white border border-slate-200 rounded-2xl rounded-bl-md px-4 py-3 text-sm text-slate-700';
+            d.textContent = 'Konuşma temizlendi. Ne arıyorsun?'; log.appendChild(d); oneriGoster();
+        };
+        document.getElementById('asistanForm').addEventListener('submit', function () { oneriler.classList.add('hidden'); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.getAttribute('aria-hidden') === 'false') asistanKapat(); });
+        var acik = false; try { acik = sessionStorage.getItem('apAsistanAcik') === '1'; } catch (e) {}
+        if (acik) { panel.style.transition = 'none'; durum(true); requestAnimationFrame(function () { panel.style.transition = ''; }); }
+        oneriGoster();
+    })();
+</script>
+{% endif %}

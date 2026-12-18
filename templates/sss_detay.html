@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block title %}{{ faq.question }}{% endblock %}
+{% block header_label %}Sıkça Sorulan Sorular{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-8">
+    <a href="/sss" class="text-xs font-bold text-slate-500 hover:text-teal-700">← Tüm sorular</a>
+    <header class="space-y-3">
+        <h1 class="text-3xl font-extrabold text-slate-900 leading-tight">{{ faq.question }}</h1>
+        <p class="text-lg text-slate-600 leading-relaxed">{{ faq.short }}</p>
+    </header>
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 lg:p-8 space-y-8">
+        {% with sections = faq.sections %}{% include '_bolumler.html' %}{% endwith %}
+    </article>
+    <section class="space-y-2">
+        <h2 class="text-sm font-extrabold text-slate-800">Diğer sorular</h2>
+        <ul class="space-y-2">
+            {% for o in others %}<li><a href="/sss/{{ o.slug }}" class="text-teal-700 font-semibold hover:underline">{{ o.question }}</a></li>{% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

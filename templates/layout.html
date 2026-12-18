@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    {% include '_head.html' %}
+    <title>{% block title %}Akademik Pusula{% endblock %} | Akademik Pusula</title>
+    {% block head %}{% endblock %}
+</head>
+<body class="text-slate-800 antialiased flex flex-col h-screen overflow-hidden">
+    {% include '_navbar.html' %}
+<div class="flex flex-1 min-h-0">
+{% include '_sidebar.html' %}
+<main class="flex-1 min-w-0 flex flex-col overflow-y-auto">
+        {% block content %}{% endblock %}
+        {% include '_footer.html' %}
+    </main>
+</div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

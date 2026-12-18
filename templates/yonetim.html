@@ -1,0 +1,81 @@
+{% extends 'layout.html' %}
+{% import '_kampus.html' as k with context %}
+{% block title %}Yönetim{% endblock %}
+{% block header_label %}Yönetim · Onay Bekleyenler{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-6">
+    <h1 class="text-3xl font-extrabold text-slate-800">Onay bekleyen ilanlar <span class="text-slate-400 text-xl">({{ pending|length }})</span></h1>
+    <a href="/yonetim/ilanlar" class="inline-block text-sm font-bold text-teal-700 hover:underline mr-4">Yayındaki ilanları düzenle / kaldır →</a>
+    <a href="/yonetim/veri" class="inline-block text-sm font-bold text-teal-700 hover:underline">Veri masası: toplayıcı adayları, değişen program sayfaları, ölü linkler →</a>
+    <p class="text-sm text-slate-500">Onaylamadan önce bağlantıyı yeni sekmede açıp ilanın gerçek ve tarihin doğru olduğunu kontrol edin.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-emerald-50 border-emerald-200 text-emerald-800">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+    {% for s in pending %}
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap justify-between gap-2">
+            <h2 class="font-extrabold text-slate-800">{{ s['title'] }}</h2>
+            <span class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">{{ s['kategori'] }}</span>
+        </div>
+        <p class="text-xs text-slate-500">Son gün {{ s['deadline']|tarih }} · gönderen {{ s['ad_soyad'] }} ({{ s['email'] }}) · {{ s['olusturma'][:10]|tarih }}</p>
+        {% if s['gorsel'] %}<img src="{{ gorsel_url(s['gorsel']) }}" alt="Gönderilen kapak görseli" class="w-full max-w-md aspect-[1200/630] object-cover rounded-xl border border-slate-200">{% endif %}
+        <p class="text-sm text-slate-600 leading-relaxed">{{ s['description'] }}</p>
+        {% if s['tags'] %}<p class="text-xs text-slate-500">Etiketler: {{ s['tags'] }}</p>{% endif %}
+        <a href="{{ s['link'] }}" target="_blank" rel="noopener noreferrer nofollow" class="text-sm font-bold text-teal-700 hover:underline break-all">{{ s['link'] }}</a>
+        <div class="flex flex-wrap gap-3 items-center pt-1">
+            <form action="/yonetim/{{ s['id'] }}/onayla" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Onayla ve yayınla</button></form>
+            <form action="/yonetim/{{ s['id'] }}/reddet" method="POST" class="flex gap-2"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input name="neden" maxlength="200" placeholder="Red nedeni" class="border border-slate-300 rounded-xl px-3 py-2 text-sm"><button class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Reddet</button></form>
+        </div>
+    </article>
+    {% else %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Onay bekleyen ilan yok.</div>
+    {% endfor %}
+
+    <h2 class="text-2xl font-extrabold text-slate-800 pt-6">Onay bekleyen topluluklar <span class="text-slate-400 text-lg">({{ topluluklar|length }})</span></h2>
+    <p class="text-sm text-slate-500">Topluluğun gerçekten o üniversitede olduğunu kontrol edin (üniversite sitesi, sosyal medya hesabı).</p>
+    {% for c in topluluklar %}
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+        <div class="flex items-start gap-3">
+            {{ k.avatar(c['ad']) }}
+            <div class="flex-1 min-w-0">
+                <h3 class="font-extrabold text-slate-800"><a href="/topluluk/{{ c['slug'] }}" class="hover:underline">{{ c['ad'] }}</a></h3>
+                <p class="text-xs text-slate-500">{{ c['universite'] }} · {{ c['kategori'] }} · {{ c['olusturma'][:10]|tarih }}</p>
+            </div>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ c['aciklama'] }}</p>
+        <div class="flex flex-wrap gap-3 items-center">
+            <form action="/yonetim/topluluk/{{ c['id'] }}/onayla" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Onayla</button></form>
+            <form action="/yonetim/topluluk/{{ c['id'] }}/reddet" method="POST" class="flex gap-2"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input name="neden" maxlength="200" placeholder="Red nedeni" class="border border-slate-300 rounded-xl px-3 py-2 text-sm"><button class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Reddet</button></form>
+        </div>
+    </article>
+    {% else %}<div class="glass-card rounded-2xl border border-slate-200 p-6 text-center text-slate-500 text-sm">Onay bekleyen topluluk yok.</div>
+    {% endfor %}
+
+    <h2 class="text-2xl font-extrabold text-slate-800 pt-6">Kampüs şikayetleri <span class="text-slate-400 text-lg">({{ kampus|length }})</span></h2>
+    {% for x in kampus %}
+    <article class="glass-card rounded-2xl border {{ 'border-rose-200' if x['gizli'] else 'border-amber-200' }} shadow-sm p-5 space-y-2">
+        <p class="text-xs text-slate-500">{{ 'Paylaşım' if x['hedef'] == 'gonderi' else 'Yorum' }} · <a href="/gonderi/{{ x['post_id'] }}" class="font-bold text-teal-700 hover:underline">{{ x['c_ad'] }}</a> · {{ x['sikayet'] }} şikayet · {{ 'GİZLİ' if x['gizli'] else 'yayında' }}</p>
+        <p class="text-sm text-slate-700 break-words">{{ x['metin'] }}</p>
+        <div class="flex gap-3">
+            <form action="/yonetim/kampus/{{ x['hedef'] }}/{{ x['id'] }}/{{ 'geri-al' if x['gizli'] else 'gizle' }}" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-bold {{ 'text-emerald-700' if x['gizli'] else 'text-amber-700' }} hover:underline">{{ 'Geri yayınla' if x['gizli'] else 'Gizle' }}</button></form>
+            <form action="{{ '/gonderi/' ~ x['id'] ~ '/sil' if x['hedef'] == 'gonderi' else '/kampus-yorum/' ~ x['id'] ~ '/sil' }}" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="geri" value="/yonetim"><button class="text-xs font-bold text-rose-600 hover:underline">Kalıcı sil</button></form>
+        </div>
+    </article>
+    {% else %}<div class="glass-card rounded-2xl border border-slate-200 p-6 text-center text-slate-500 text-sm">Şikayet edilen kampüs içeriği yok.</div>
+    {% endfor %}
+
+    <h2 class="text-2xl font-extrabold text-slate-800 pt-6">Şikayet edilen yorumlar <span class="text-slate-400 text-lg">({{ reported|length }})</span></h2>
+    {% for c in reported %}
+    <article class="glass-card rounded-2xl border {{ 'border-rose-200' if c['gizli'] else 'border-amber-200' }} shadow-sm p-5 space-y-2">
+        <p class="text-xs text-slate-500"><a href="/ilan/{{ c['opp_id'] }}#yorumlar" class="font-bold text-teal-700 hover:underline">{{ c['title'] }}</a> · {{ c['ad_soyad'] }} · {{ c['sikayet'] }} şikayet · {{ 'GİZLİ' if c['gizli'] else 'yayında' }}</p>
+        <p class="text-sm text-slate-700 break-words">{{ c['body'] }}</p>
+        <div class="flex gap-3">
+            {% if c['gizli'] %}<form action="/yonetim/yorum/{{ c['id'] }}/geri-al" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-bold text-emerald-700 hover:underline">Geri yayınla</button></form>
+            {% else %}<form action="/yonetim/yorum/{{ c['id'] }}/gizle" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-bold text-amber-700 hover:underline">Gizle</button></form>{% endif %}
+            <form action="/yorum/{{ c['id'] }}/sil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="geri" value="/yonetim"><button class="text-xs font-bold text-rose-600 hover:underline">Kalıcı sil</button></form>
+        </div>
+    </article>
+    {% else %}<div class="glass-card rounded-2xl border border-slate-200 p-6 text-center text-slate-500 text-sm">Şikayet edilen yorum yok.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+{% block title %}İlan Gönder{% endblock %}
+{% block header_label %}İlan Gönder{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-8">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">İlan Gönder</h1>
+        <p class="text-slate-500 mt-2">Bir staj, burs veya yarışma ilanı mı buldun? Resmî başvuru bağlantısıyla gönder; yönetici inceleyip yayınlar ve ilan "Topluluk onaylı" rozetiyle görünür.</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+    {% if error %}<div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800">{{ error }}</div>{% endif %}
+
+    <form action="/ilan-gonder" method="POST" enctype="multipart/form-data" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label class="md:col-span-2 text-sm font-semibold text-slate-600">İlan başlığı
+            <input type="text" name="title" value="{{ form.get('title','') }}" required minlength="8" maxlength="200" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="text-sm font-semibold text-slate-600">Tür
+            <select name="tur" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal">
+                {% for t in turler %}<option {% if form.get('tur') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+            </select></label>
+        <label class="text-sm font-semibold text-slate-600">Alan <span class="font-normal text-slate-400">(örn. Yazılım, Hukuk)</span>
+            <input type="text" name="alan" value="{{ form.get('alan','') }}" maxlength="60" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="text-sm font-semibold text-slate-600">Son başvuru tarihi
+            <input type="date" name="deadline" value="{{ form.get('deadline','') }}" required class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="text-sm font-semibold text-slate-600">Resmî başvuru bağlantısı
+            <input type="url" name="link" value="{{ form.get('link','') }}" required placeholder="https://" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="md:col-span-2 text-sm font-semibold text-slate-600">Açıklama
+            <textarea name="description" required minlength="20" maxlength="2000" rows="5" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal">{{ form.get('description','') }}</textarea></label>
+        <label class="md:col-span-2 text-sm font-semibold text-slate-600">İstenen en düşük not ortalaması <span class="font-normal text-slate-400">(varsa, 4'lük sistem; örn. 3.00)</span>
+            <input type="text" name="min_gpa" value="{{ form.get('min_gpa','') }}" inputmode="decimal" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="md:col-span-2 text-sm font-semibold text-slate-600">Etiketler <span class="font-normal text-slate-400">(virgülle: Python, Lisans)</span>
+            <input type="text" name="tags" value="{{ form.get('tags','') }}" maxlength="200" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+        <label class="md:col-span-2 text-sm font-semibold text-slate-600">Kapak görseli <span class="font-normal text-slate-400">(isteğe bağlı; JPG, PNG veya WEBP, en çok 5 MB. Yalnızca kullanma hakkın olan bir görsel yükle. Boş bırakırsan türe göre otomatik kapak kullanılır.)</span>
+            <input type="file" name="gorsel" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-slate-100 file:text-slate-700 file:font-semibold"></label>
+        <div class="md:col-span-2"><button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Gönder</button></div>
+    </form>
+
+    {% if mine %}
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
+        <h2 class="text-lg font-extrabold text-slate-800">Gönderilerim</h2>
+        <ul class="space-y-2">
+            {% for m in mine %}
+            <li class="flex flex-wrap justify-between gap-2 bg-slate-50/70 border border-slate-200/70 rounded-xl px-4 py-2.5 text-sm">
+                <span class="font-semibold text-slate-700">{% if m['opp_id'] and m['durum'] == 'onaylandi' %}<a href="/ilan/{{ m['opp_id'] }}" class="hover:underline text-teal-700">{{ m['title'] }}</a>{% else %}{{ m['title'] }}{% endif %}</span>
+                <span class="text-xs font-bold {{ {'bekliyor': 'text-amber-700', 'onaylandi': 'text-emerald-700', 'reddedildi': 'text-rose-700'}[m['durum']] }}">{{ {'bekliyor': 'İnceleniyor', 'onaylandi': 'Yayında', 'reddedildi': 'Reddedildi'}[m['durum']] }}{% if m['red_nedeni'] %} · {{ m['red_nedeni'] }}{% endif %}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

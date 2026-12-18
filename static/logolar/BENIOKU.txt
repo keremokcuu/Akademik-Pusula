@@ -1,0 +1,1 @@
+Kurum logoları: <program-slug>.png | .svg | .webp | .jpg (örn. tubitak-2209a.png). Dosya varsa kartlarda kısaltma yerine logo görünür.

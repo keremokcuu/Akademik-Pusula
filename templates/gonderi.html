@@ -1,0 +1,83 @@
+{% extends 'layout.html' %}
+{% import '_kampus.html' as k with context %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ p['baslik'] }}{% endblock %}
+{% block content %}
+{% set t = k.TUR[p['tur']] %}
+{% set g = gorsel_url(p['gorsel']) %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-6">
+    <a href="/topluluk/{{ p['c_slug'] }}" class="text-xs font-bold text-slate-500 hover:text-teal-700">← {{ p['c_ad'] }}</a>
+    {% if p['gizli'] %}<div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800">Bu paylaşım gizlendi (şikayet ya da yönetici kararı). Yalnızca yöneticiler görebilir.</div>{% endif %}
+    {{ k.flashes() }}
+
+    <article class="glass-card rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        {% if g %}<img src="{{ g }}" alt="" class="w-full aspect-[1200/630] object-cover">
+        {% else %}<div class="h-2 bg-gradient-to-r {{ t[3] }}"></div>{% endif %}
+        <div class="p-6 lg:p-8 space-y-5">
+            <div class="flex flex-wrap items-center gap-3">
+                {{ k.tur_rozet(p['tur']) }}{% if p['c_demo'] %}{{ k.ornek() }}{% endif %}
+                <a href="/topluluk/{{ p['c_slug'] }}" class="flex items-center gap-2 hover:underline">{{ k.avatar(p['c_ad'], 'w-7 h-7 text-[10px] rounded-lg') }}<span class="text-sm font-bold text-slate-700">{{ p['c_ad'] }}</span><span class="text-xs text-slate-400">· {{ p['c_universite'] }}</span></a>
+            </div>
+            <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-800 leading-tight">{{ p['baslik'] }}</h1>
+            <div class="flex flex-wrap gap-3 text-sm">
+                {% if p['tarih'] %}<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">{{ icon('calendar', 'w-4 h-4 text-slate-500') }}{{ 'Son başvuru ' if p['tur'] == 'proje' else '' }}{{ p['tarih']|tarih }}</span>{% endif %}
+                {% if p['yer'] %}<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-semibold">{{ icon('pinmap', 'w-4 h-4 text-slate-500') }}{{ p['yer'] }}</span>{% endif %}
+            </div>
+            <div class="text-slate-700 leading-relaxed whitespace-pre-line">{{ p['icerik'] }}</div>
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+                {% if p['link'] %}<a href="{{ p['link'] }}" target="_blank" rel="noopener noreferrer nofollow" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">{{ 'Kayıt ol' if p['tur'] == 'etkinlik' else 'Başvur' if p['tur'] == 'proje' else 'Bağlantıyı aç' }}</a>{% endif %}
+                {% set ilgi_etiket = 'Katılacağım' if p['tur'] == 'etkinlik' else 'İlgileniyorum' if p['tur'] == 'proje' else 'Faydalı' %}
+                {% if uid %}
+                <form action="/gonderi/{{ p['id'] }}/ilgi" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border {{ 'bg-teal-50 text-teal-700 border-teal-300' if ilgi else 'text-slate-600 border-slate-300 hover:border-teal-400' }}">{{ icon('check' if ilgi else 'plus', 'w-4 h-4') }}{{ ilgi_etiket }} · {{ p['ilgi_sayisi'] }}</button></form>
+                {% else %}
+                <a href="/login?next=/gonderi/{{ p['id'] }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border text-slate-600 border-slate-300">{{ ilgi_etiket }} · {{ p['ilgi_sayisi'] }}</a>
+                {% endif %}
+                <span class="ml-auto text-xs text-slate-400">{{ p['yazar'] or 'Topluluk' }} · {{ p['olusturma'][:10]|tarih }}</span>
+                {% if uid and uid != p['user_id'] and not p['gizli'] %}
+                <form action="/gonderi/{{ p['id'] }}/sikayet" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-semibold text-slate-400 hover:text-rose-600">Şikayet et</button></form>
+                {% endif %}
+                {% if yonetebilir %}
+                <form action="/gonderi/{{ p['id'] }}/sil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-semibold text-rose-600 hover:underline">Sil</button></form>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+
+    <section id="yorumlar" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5 scroll-mt-24">
+        <h2 class="text-lg font-extrabold text-slate-800">Yorumlar ve fikirler <span class="text-slate-400 text-sm">({{ comments|length }})</span></h2>
+        {% if uid %}
+        <form action="/gonderi/{{ p['id'] }}/yorum" method="POST" class="space-y-2">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <textarea name="yorum" required minlength="5" maxlength="1000" rows="3" placeholder="{{ 'Soru sor, katılım hakkında bilgi iste...' if p['tur'] == 'etkinlik' else 'Fikrini paylaş, hangi konuda katkı verebileceğini yaz...' }}" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm"></textarea>
+            <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-sm">Gönder</button>
+        </form>
+        {% else %}
+        <p class="text-sm text-slate-500"><a href="/login?next=/gonderi/{{ p['id'] }}" class="font-bold text-teal-700 hover:underline">Giriş yap</a>, yorum ve fikirlerini paylaş.</p>
+        {% endif %}
+        <ul class="space-y-4">
+            {% for cm in comments %}
+            <li class="flex gap-3">
+                {{ k.avatar(cm['ad_soyad'], 'w-9 h-9 text-xs rounded-full') }}
+                <div class="flex-1 min-w-0 bg-slate-50 border border-slate-200/70 rounded-2xl px-4 py-3">
+                    <p class="text-xs text-slate-500"><b class="text-slate-700">{{ cm['ad_soyad'] }}</b>{% if cm['universite'] %} · {{ cm['universite'] }}{% endif %} · {{ cm['olusturma'][:10]|tarih }}</p>
+                    <p class="text-sm text-slate-700 mt-1 break-words">{{ cm['body'] }}</p>
+                    {% if uid %}
+                    <div class="flex gap-3 mt-1.5">
+                        {% if uid == cm['user_id'] or yonetebilir %}
+                        <form action="/kampus-yorum/{{ cm['id'] }}/sil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-[11px] font-semibold text-slate-400 hover:text-rose-600">Sil</button></form>
+                        {% endif %}
+                        {% if uid != cm['user_id'] and not cm['ben_sikayet'] %}
+                        <form action="/kampus-yorum/{{ cm['id'] }}/sikayet" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-[11px] font-semibold text-slate-400 hover:text-rose-600">Şikayet et</button></form>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </li>
+            {% else %}
+            <li class="text-sm text-slate-500">İlk yorumu sen yaz.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block title %}Sana Uygun{% endblock %}
+{% block header_label %}Sana Uygun İlanlar{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-6">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Sana uygun ilanlar</h1>
+        <p class="text-slate-500 mt-2">Profilindeki bölüme ve sınıfa göre seçilir; not ortalaması şartını tutmayan ilanlar elenir. Bu bir ön elemedir; şartları resmî duyurudan doğrula.</p>
+    </div>
+    {% if items is not none and ai.neden in ('hata', 'limit') %}
+    <p class="text-xs text-slate-500">{{ 'Yapay zekâ şu an yanıt vermedi' if ai.neden == 'hata' else 'Günlük yapay zekâ sınırı doldu' }}; bölümüne göre basit eşleştirme gösteriliyor.</p>
+    {% endif %}
+    {% if items is none %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Önerebilmemiz için profiline <strong>bölüm</strong> eklemelisin. <a href="/profil" class="text-teal-700 font-bold hover:underline">Profilime git →</a></div>
+    {% elif not items %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">"{{ user['bolum'] }}" bölümüyle eşleşen aktif ilan bulamadık. <a href="/tum-firsatlar" class="text-teal-700 font-bold hover:underline">Tüm fırsatlara bak →</a></div>
+    {% else %}
+    {% if ai.kaynak == 'ai' %}
+    <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-slate-700">
+        <span class="inline-block text-xs font-extrabold text-teal-800 bg-white border border-teal-200 rounded-full px-2.5 py-0.5 mb-2">Yapay zekâ önerisi</span>
+        {% if ai.ozet %}<p>{{ ai.ozet }}</p>{% endif %}
+        <p class="text-xs text-slate-500 mt-1">Yapay zekâ yanılabilir; tarih ve şartları resmî sayfadan doğrula. Yapay zekâ servisine yalnızca bölümün ve sınıfın gönderilir.</p>
+    </div>
+    {% endif %}
+    <ul class="space-y-3">
+        {% for o, why in items %}
+        <li><a href="/ilan/{{ o['id'] }}" class="block glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 hover:border-teal-300 hover:shadow-md transition">
+            <div class="font-extrabold text-slate-800">{{ o['title'] }}</div>
+            <div class="text-xs text-slate-500 mt-1">{{ o['kategori'] }} · son gün {{ o['deadline']|tarih }}</div>
+            {% if why %}<div class="text-xs font-semibold text-teal-700 mt-2">{{ why }}</div>{% endif %}
+        </a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}

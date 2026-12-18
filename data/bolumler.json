@@ -1,0 +1,1743 @@
+{
+ "_aciklama": "Bölüm filtresi listesi. 'anahtar': ilan metninde aranacak kelime kökleri (küçük harf, Türkçe karaktersiz). Grup anahtarı ilanın etiket/kategorisinde geçerse o gruptaki tüm bölümlerle eşleşir. Yeni bölüm eklemek için ilgili gruba satır ekleyin.",
+ "gruplar": [
+  {
+   "grup": "Mühendislik",
+   "anahtar": [
+    "muhendis"
+   ],
+   "bolumler": [
+    {
+     "ad": "Bilgisayar Mühendisliği",
+     "anahtar": [
+      "bilgisayar",
+      "yazilim",
+      "software"
+     ]
+    },
+    {
+     "ad": "Yazılım Mühendisliği",
+     "anahtar": [
+      "yazilim",
+      "software"
+     ]
+    },
+    {
+     "ad": "Yapay Zekâ ve Veri Mühendisliği",
+     "anahtar": [
+      "yapay zeka",
+      "veri bilimi",
+      "veri muhendis"
+     ]
+    },
+    {
+     "ad": "Bilişim Sistemleri Mühendisliği",
+     "anahtar": [
+      "bilisim"
+     ]
+    },
+    {
+     "ad": "Elektrik-Elektronik Mühendisliği",
+     "anahtar": [
+      "elektrik",
+      "elektronik"
+     ]
+    },
+    {
+     "ad": "Elektrik Mühendisliği",
+     "anahtar": [
+      "elektrik"
+     ]
+    },
+    {
+     "ad": "Elektronik ve Haberleşme Mühendisliği",
+     "anahtar": [
+      "elektronik",
+      "haberlesme",
+      "telekom"
+     ]
+    },
+    {
+     "ad": "Kontrol ve Otomasyon Mühendisliği",
+     "anahtar": [
+      "otomasyon",
+      "kontrol"
+     ]
+    },
+    {
+     "ad": "Endüstri Mühendisliği",
+     "anahtar": [
+      "endustri muhendis",
+      "endustri"
+     ]
+    },
+    {
+     "ad": "Makine Mühendisliği",
+     "anahtar": [
+      "makine"
+     ]
+    },
+    {
+     "ad": "Mekatronik Mühendisliği",
+     "anahtar": [
+      "mekatronik"
+     ]
+    },
+    {
+     "ad": "İnşaat Mühendisliği",
+     "anahtar": [
+      "insaat"
+     ]
+    },
+    {
+     "ad": "Kimya Mühendisliği",
+     "anahtar": [
+      "kimya"
+     ]
+    },
+    {
+     "ad": "Gıda Mühendisliği",
+     "anahtar": [
+      "gida"
+     ]
+    },
+    {
+     "ad": "Çevre Mühendisliği",
+     "anahtar": [
+      "cevre"
+     ]
+    },
+    {
+     "ad": "Biyomedikal Mühendisliği",
+     "anahtar": [
+      "biyomedikal"
+     ]
+    },
+    {
+     "ad": "Biyomühendislik",
+     "anahtar": [
+      "biyomuhendis"
+     ]
+    },
+    {
+     "ad": "Genetik ve Biyomühendislik",
+     "anahtar": [
+      "genetik"
+     ]
+    },
+    {
+     "ad": "Malzeme Bilimi ve Mühendisliği",
+     "anahtar": [
+      "malzeme"
+     ]
+    },
+    {
+     "ad": "Metalurji ve Malzeme Mühendisliği",
+     "anahtar": [
+      "metalurji",
+      "malzeme"
+     ]
+    },
+    {
+     "ad": "Polimer Malzeme Mühendisliği",
+     "anahtar": [
+      "polimer"
+     ]
+    },
+    {
+     "ad": "Nanoteknoloji Mühendisliği",
+     "anahtar": [
+      "nano"
+     ]
+    },
+    {
+     "ad": "Havacılık ve Uzay Mühendisliği",
+     "anahtar": [
+      "havacilik",
+      "uzay"
+     ]
+    },
+    {
+     "ad": "Uçak Mühendisliği",
+     "anahtar": [
+      "ucak",
+      "havacilik"
+     ]
+    },
+    {
+     "ad": "Uzay Mühendisliği",
+     "anahtar": [
+      "uzay"
+     ]
+    },
+    {
+     "ad": "Otomotiv Mühendisliği",
+     "anahtar": [
+      "otomotiv"
+     ]
+    },
+    {
+     "ad": "Enerji Sistemleri Mühendisliği",
+     "anahtar": [
+      "enerji"
+     ]
+    },
+    {
+     "ad": "Nükleer Enerji Mühendisliği",
+     "anahtar": [
+      "nukleer"
+     ]
+    },
+    {
+     "ad": "Petrol ve Doğal Gaz Mühendisliği",
+     "anahtar": [
+      "petrol",
+      "dogal gaz"
+     ]
+    },
+    {
+     "ad": "Maden Mühendisliği",
+     "anahtar": [
+      "maden"
+     ]
+    },
+    {
+     "ad": "Jeoloji Mühendisliği",
+     "anahtar": [
+      "jeoloji"
+     ]
+    },
+    {
+     "ad": "Jeofizik Mühendisliği",
+     "anahtar": [
+      "jeofizik"
+     ]
+    },
+    {
+     "ad": "Harita Mühendisliği",
+     "anahtar": [
+      "harita"
+     ]
+    },
+    {
+     "ad": "Geomatik Mühendisliği",
+     "anahtar": [
+      "geomatik",
+      "harita"
+     ]
+    },
+    {
+     "ad": "Tekstil Mühendisliği",
+     "anahtar": [
+      "tekstil"
+     ]
+    },
+    {
+     "ad": "Gemi İnşaatı ve Gemi Makineleri Mühendisliği",
+     "anahtar": [
+      "gemi"
+     ]
+    },
+    {
+     "ad": "Raylı Sistemler Mühendisliği",
+     "anahtar": [
+      "rayli"
+     ]
+    },
+    {
+     "ad": "Fizik Mühendisliği",
+     "anahtar": [
+      "fizik"
+     ]
+    },
+    {
+     "ad": "Matematik Mühendisliği",
+     "anahtar": [
+      "matematik"
+     ]
+    },
+    {
+     "ad": "Orman Endüstrisi Mühendisliği",
+     "anahtar": [
+      "orman"
+     ]
+    },
+    {
+     "ad": "Biyosistem Mühendisliği",
+     "anahtar": [
+      "biyosistem",
+      "tarim"
+     ]
+    },
+    {
+     "ad": "Tarım Makineleri ve Teknolojileri Mühendisliği",
+     "anahtar": [
+      "tarim makine"
+     ]
+    },
+    {
+     "ad": "Su Ürünleri Mühendisliği",
+     "anahtar": [
+      "su urunleri"
+     ]
+    },
+    {
+     "ad": "Savunma Sistemleri Mühendisliği",
+     "anahtar": [
+      "savunma"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Mimarlık, Planlama ve Tasarım",
+   "anahtar": [
+    "mimar",
+    "tasarim"
+   ],
+   "bolumler": [
+    {
+     "ad": "Mimarlık",
+     "anahtar": [
+      "mimar"
+     ]
+    },
+    {
+     "ad": "İç Mimarlık",
+     "anahtar": [
+      "ic mimar"
+     ]
+    },
+    {
+     "ad": "İç Mimarlık ve Çevre Tasarımı",
+     "anahtar": [
+      "ic mimar"
+     ]
+    },
+    {
+     "ad": "Peyzaj Mimarlığı",
+     "anahtar": [
+      "peyzaj"
+     ]
+    },
+    {
+     "ad": "Şehir ve Bölge Planlama",
+     "anahtar": [
+      "sehir",
+      "planlama"
+     ]
+    },
+    {
+     "ad": "Endüstriyel Tasarım",
+     "anahtar": [
+      "endustriyel tasarim",
+      "urun tasarim"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Fen Bilimleri",
+   "anahtar": [
+    "fen bilim"
+   ],
+   "bolumler": [
+    {
+     "ad": "Matematik",
+     "anahtar": [
+      "matematik"
+     ]
+    },
+    {
+     "ad": "Fizik",
+     "anahtar": [
+      "fizik"
+     ]
+    },
+    {
+     "ad": "Kimya",
+     "anahtar": [
+      "kimya"
+     ]
+    },
+    {
+     "ad": "Biyoloji",
+     "anahtar": [
+      "biyoloji"
+     ]
+    },
+    {
+     "ad": "Moleküler Biyoloji ve Genetik",
+     "anahtar": [
+      "genetik",
+      "molekuler"
+     ]
+    },
+    {
+     "ad": "Biyokimya",
+     "anahtar": [
+      "biyokimya"
+     ]
+    },
+    {
+     "ad": "İstatistik",
+     "anahtar": [
+      "istatistik"
+     ]
+    },
+    {
+     "ad": "Aktüerya Bilimleri",
+     "anahtar": [
+      "akturya",
+      "akturer"
+     ]
+    },
+    {
+     "ad": "Astronomi ve Uzay Bilimleri",
+     "anahtar": [
+      "astronomi",
+      "uzay"
+     ]
+    },
+    {
+     "ad": "Matematik ve Bilgisayar Bilimleri",
+     "anahtar": [
+      "matematik",
+      "bilgisayar"
+     ]
+    },
+    {
+     "ad": "Veri Bilimi ve Analitiği",
+     "anahtar": [
+      "veri bilimi",
+      "veri analiti"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Sağlık Bilimleri",
+   "anahtar": [
+    "saglik"
+   ],
+   "bolumler": [
+    {
+     "ad": "Tıp",
+     "anahtar": [
+      "tip",
+      "hekim",
+      "doktor"
+     ]
+    },
+    {
+     "ad": "Diş Hekimliği",
+     "anahtar": [
+      "dis hekim"
+     ]
+    },
+    {
+     "ad": "Eczacılık",
+     "anahtar": [
+      "eczaci",
+      "eczane"
+     ]
+    },
+    {
+     "ad": "Hemşirelik",
+     "anahtar": [
+      "hemsire"
+     ]
+    },
+    {
+     "ad": "Ebelik",
+     "anahtar": [
+      "ebe"
+     ]
+    },
+    {
+     "ad": "Fizyoterapi ve Rehabilitasyon",
+     "anahtar": [
+      "fizyoterapi"
+     ]
+    },
+    {
+     "ad": "Beslenme ve Diyetetik",
+     "anahtar": [
+      "beslenme",
+      "diyet"
+     ]
+    },
+    {
+     "ad": "Sağlık Yönetimi",
+     "anahtar": [
+      "saglik yonetim"
+     ]
+    },
+    {
+     "ad": "Odyoloji",
+     "anahtar": [
+      "odyoloji"
+     ]
+    },
+    {
+     "ad": "Dil ve Konuşma Terapisi",
+     "anahtar": [
+      "konusma terap"
+     ]
+    },
+    {
+     "ad": "Ergoterapi",
+     "anahtar": [
+      "ergoterapi"
+     ]
+    },
+    {
+     "ad": "Acil Yardım ve Afet Yönetimi",
+     "anahtar": [
+      "acil yardim",
+      "afet"
+     ]
+    },
+    {
+     "ad": "Çocuk Gelişimi",
+     "anahtar": [
+      "cocuk gelisim"
+     ]
+    },
+    {
+     "ad": "Gerontoloji",
+     "anahtar": [
+      "gerontoloji",
+      "yasli"
+     ]
+    },
+    {
+     "ad": "Ortez ve Protez",
+     "anahtar": [
+      "ortez",
+      "protez"
+     ]
+    },
+    {
+     "ad": "Perfüzyon",
+     "anahtar": [
+      "perfuzyon"
+     ]
+    },
+    {
+     "ad": "Sağlık Bilgi Sistemleri",
+     "anahtar": [
+      "saglik bilgi"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Hukuk",
+   "anahtar": [
+    "hukuk"
+   ],
+   "bolumler": [
+    {
+     "ad": "Hukuk",
+     "anahtar": [
+      "hukuk",
+      "avukat",
+      "stajyer avukat"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "İktisadi ve İdari Bilimler",
+   "anahtar": [
+    "iktisat",
+    "isletme",
+    "iibf"
+   ],
+   "bolumler": [
+    {
+     "ad": "İşletme",
+     "anahtar": [
+      "isletme"
+     ]
+    },
+    {
+     "ad": "İktisat",
+     "anahtar": [
+      "iktisat",
+      "ekonomi"
+     ]
+    },
+    {
+     "ad": "Ekonomi ve Finans",
+     "anahtar": [
+      "ekonomi",
+      "finans"
+     ]
+    },
+    {
+     "ad": "Ekonometri",
+     "anahtar": [
+      "ekonometri"
+     ]
+    },
+    {
+     "ad": "Maliye",
+     "anahtar": [
+      "maliye",
+      "vergi"
+     ]
+    },
+    {
+     "ad": "Kamu Yönetimi",
+     "anahtar": [
+      "kamu yonetim"
+     ]
+    },
+    {
+     "ad": "Siyaset Bilimi ve Kamu Yönetimi",
+     "anahtar": [
+      "siyaset",
+      "kamu yonetim"
+     ]
+    },
+    {
+     "ad": "Siyaset Bilimi ve Uluslararası İlişkiler",
+     "anahtar": [
+      "siyaset",
+      "uluslararasi iliski"
+     ]
+    },
+    {
+     "ad": "Uluslararası İlişkiler",
+     "anahtar": [
+      "uluslararasi iliski",
+      "diplomasi"
+     ]
+    },
+    {
+     "ad": "Uluslararası Ticaret ve Lojistik",
+     "anahtar": [
+      "dis ticaret",
+      "uluslararasi ticaret",
+      "lojistik"
+     ]
+    },
+    {
+     "ad": "Uluslararası Ticaret ve İşletmecilik",
+     "anahtar": [
+      "dis ticaret",
+      "uluslararasi ticaret"
+     ]
+    },
+    {
+     "ad": "Lojistik Yönetimi",
+     "anahtar": [
+      "lojistik",
+      "tedarik"
+     ]
+    },
+    {
+     "ad": "Bankacılık ve Finans",
+     "anahtar": [
+      "banka",
+      "finans"
+     ]
+    },
+    {
+     "ad": "Bankacılık ve Sigortacılık",
+     "anahtar": [
+      "banka",
+      "sigorta"
+     ]
+    },
+    {
+     "ad": "Muhasebe ve Finans Yönetimi",
+     "anahtar": [
+      "muhasebe",
+      "finans"
+     ]
+    },
+    {
+     "ad": "Sermaye Piyasası",
+     "anahtar": [
+      "sermaye piyasa",
+      "borsa"
+     ]
+    },
+    {
+     "ad": "Çalışma Ekonomisi ve Endüstri İlişkileri",
+     "anahtar": [
+      "calisma ekonomi",
+      "endustri iliski"
+     ]
+    },
+    {
+     "ad": "İnsan Kaynakları Yönetimi",
+     "anahtar": [
+      "insan kaynak"
+     ]
+    },
+    {
+     "ad": "Pazarlama",
+     "anahtar": [
+      "pazarlama"
+     ]
+    },
+    {
+     "ad": "Yönetim Bilişim Sistemleri",
+     "anahtar": [
+      "yonetim bilisim",
+      "ybs",
+      "bilisim"
+     ]
+    },
+    {
+     "ad": "Havacılık Yönetimi",
+     "anahtar": [
+      "havacilik"
+     ]
+    },
+    {
+     "ad": "Gümrük İşletme",
+     "anahtar": [
+      "gumruk"
+     ]
+    },
+    {
+     "ad": "Girişimcilik",
+     "anahtar": [
+      "girisim"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Turizm ve Gastronomi",
+   "anahtar": [
+    "turizm"
+   ],
+   "bolumler": [
+    {
+     "ad": "Turizm İşletmeciliği",
+     "anahtar": [
+      "turizm"
+     ]
+    },
+    {
+     "ad": "Turizm ve Otel İşletmeciliği",
+     "anahtar": [
+      "turizm",
+      "otel"
+     ]
+    },
+    {
+     "ad": "Turizm Rehberliği",
+     "anahtar": [
+      "rehberlik",
+      "turist rehber"
+     ]
+    },
+    {
+     "ad": "Gastronomi ve Mutfak Sanatları",
+     "anahtar": [
+      "gastronomi",
+      "mutfak",
+      "asci"
+     ]
+    },
+    {
+     "ad": "Rekreasyon Yönetimi",
+     "anahtar": [
+      "rekreasyon"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Sosyal ve Beşeri Bilimler",
+   "anahtar": [
+    "sosyal bilim",
+    "beseri"
+   ],
+   "bolumler": [
+    {
+     "ad": "Psikoloji",
+     "anahtar": [
+      "psikolo"
+     ]
+    },
+    {
+     "ad": "Sosyoloji",
+     "anahtar": [
+      "sosyoloji"
+     ]
+    },
+    {
+     "ad": "Felsefe",
+     "anahtar": [
+      "felsefe"
+     ]
+    },
+    {
+     "ad": "Tarih",
+     "anahtar": [
+      "tarih"
+     ]
+    },
+    {
+     "ad": "Coğrafya",
+     "anahtar": [
+      "cografya"
+     ]
+    },
+    {
+     "ad": "Arkeoloji",
+     "anahtar": [
+      "arkeoloji"
+     ]
+    },
+    {
+     "ad": "Sanat Tarihi",
+     "anahtar": [
+      "sanat tarih"
+     ]
+    },
+    {
+     "ad": "Antropoloji",
+     "anahtar": [
+      "antropoloji"
+     ]
+    },
+    {
+     "ad": "Sosyal Hizmet",
+     "anahtar": [
+      "sosyal hizmet"
+     ]
+    },
+    {
+     "ad": "Bilgi ve Belge Yönetimi",
+     "anahtar": [
+      "bilgi ve belge",
+      "arsiv",
+      "kutuphane"
+     ]
+    },
+    {
+     "ad": "İlahiyat",
+     "anahtar": [
+      "ilahiyat"
+     ]
+    },
+    {
+     "ad": "İslami İlimler",
+     "anahtar": [
+      "islami"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Dil ve Edebiyat",
+   "anahtar": [
+    "dil ",
+    "edebiyat"
+   ],
+   "bolumler": [
+    {
+     "ad": "Türk Dili ve Edebiyatı",
+     "anahtar": [
+      "turk dili",
+      "edebiyat"
+     ]
+    },
+    {
+     "ad": "Çağdaş Türk Lehçeleri ve Edebiyatları",
+     "anahtar": [
+      "lehce"
+     ]
+    },
+    {
+     "ad": "İngiliz Dili ve Edebiyatı",
+     "anahtar": [
+      "ingiliz dili",
+      "ingilizce"
+     ]
+    },
+    {
+     "ad": "Amerikan Kültürü ve Edebiyatı",
+     "anahtar": [
+      "amerikan"
+     ]
+    },
+    {
+     "ad": "Alman Dili ve Edebiyatı",
+     "anahtar": [
+      "alman"
+     ]
+    },
+    {
+     "ad": "Fransız Dili ve Edebiyatı",
+     "anahtar": [
+      "fransiz"
+     ]
+    },
+    {
+     "ad": "Rus Dili ve Edebiyatı",
+     "anahtar": [
+      "rus dili",
+      "rusca"
+     ]
+    },
+    {
+     "ad": "Arap Dili ve Edebiyatı",
+     "anahtar": [
+      "arap"
+     ]
+    },
+    {
+     "ad": "Fars Dili ve Edebiyatı",
+     "anahtar": [
+      "fars"
+     ]
+    },
+    {
+     "ad": "Japon Dili ve Edebiyatı",
+     "anahtar": [
+      "japon"
+     ]
+    },
+    {
+     "ad": "Çin Dili ve Edebiyatı",
+     "anahtar": [
+      "cin dili",
+      "cince"
+     ]
+    },
+    {
+     "ad": "Kore Dili ve Edebiyatı",
+     "anahtar": [
+      "kore"
+     ]
+    },
+    {
+     "ad": "İspanyol Dili ve Edebiyatı",
+     "anahtar": [
+      "ispanyol"
+     ]
+    },
+    {
+     "ad": "İtalyan Dili ve Edebiyatı",
+     "anahtar": [
+      "italyan"
+     ]
+    },
+    {
+     "ad": "Mütercim ve Tercümanlık",
+     "anahtar": [
+      "tercuman",
+      "ceviri"
+     ]
+    },
+    {
+     "ad": "Dilbilim",
+     "anahtar": [
+      "dilbilim"
+     ]
+    },
+    {
+     "ad": "Karşılaştırmalı Edebiyat",
+     "anahtar": [
+      "edebiyat"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "İletişim",
+   "anahtar": [
+    "iletisim",
+    "medya"
+   ],
+   "bolumler": [
+    {
+     "ad": "Gazetecilik",
+     "anahtar": [
+      "gazete"
+     ]
+    },
+    {
+     "ad": "Halkla İlişkiler ve Tanıtım",
+     "anahtar": [
+      "halkla iliski"
+     ]
+    },
+    {
+     "ad": "Halkla İlişkiler ve Reklamcılık",
+     "anahtar": [
+      "halkla iliski",
+      "reklam"
+     ]
+    },
+    {
+     "ad": "Reklamcılık",
+     "anahtar": [
+      "reklam"
+     ]
+    },
+    {
+     "ad": "Radyo, Televizyon ve Sinema",
+     "anahtar": [
+      "radyo",
+      "televizyon",
+      "sinema"
+     ]
+    },
+    {
+     "ad": "Yeni Medya ve İletişim",
+     "anahtar": [
+      "yeni medya",
+      "dijital medya",
+      "sosyal medya"
+     ]
+    },
+    {
+     "ad": "Görsel İletişim Tasarımı",
+     "anahtar": [
+      "gorsel iletisim",
+      "grafik"
+     ]
+    },
+    {
+     "ad": "Medya ve İletişim",
+     "anahtar": [
+      "medya",
+      "iletisim"
+     ]
+    },
+    {
+     "ad": "Dijital Oyun Tasarımı",
+     "anahtar": [
+      "oyun"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Güzel Sanatlar",
+   "anahtar": [
+    "sanat"
+   ],
+   "bolumler": [
+    {
+     "ad": "Grafik Tasarımı",
+     "anahtar": [
+      "grafik"
+     ]
+    },
+    {
+     "ad": "Resim",
+     "anahtar": [
+      "resim"
+     ]
+    },
+    {
+     "ad": "Heykel",
+     "anahtar": [
+      "heykel"
+     ]
+    },
+    {
+     "ad": "Seramik ve Cam Tasarımı",
+     "anahtar": [
+      "seramik",
+      "cam"
+     ]
+    },
+    {
+     "ad": "Tekstil ve Moda Tasarımı",
+     "anahtar": [
+      "moda",
+      "tekstil"
+     ]
+    },
+    {
+     "ad": "Müzik",
+     "anahtar": [
+      "muzik"
+     ]
+    },
+    {
+     "ad": "Müzikoloji",
+     "anahtar": [
+      "muzik"
+     ]
+    },
+    {
+     "ad": "Sahne Sanatları",
+     "anahtar": [
+      "sahne",
+      "tiyatro"
+     ]
+    },
+    {
+     "ad": "Tiyatro",
+     "anahtar": [
+      "tiyatro"
+     ]
+    },
+    {
+     "ad": "Sinema ve Televizyon",
+     "anahtar": [
+      "sinema",
+      "film"
+     ]
+    },
+    {
+     "ad": "Fotoğraf ve Video",
+     "anahtar": [
+      "fotograf",
+      "video"
+     ]
+    },
+    {
+     "ad": "Animasyon",
+     "anahtar": [
+      "animasyon"
+     ]
+    },
+    {
+     "ad": "Geleneksel Türk Sanatları",
+     "anahtar": [
+      "geleneksel"
+     ]
+    },
+    {
+     "ad": "Konservasyon ve Restorasyon",
+     "anahtar": [
+      "restorasyon"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Eğitim Fakültesi",
+   "anahtar": [
+    "ogretmen",
+    "egitim"
+   ],
+   "bolumler": [
+    {
+     "ad": "Okul Öncesi Öğretmenliği",
+     "anahtar": [
+      "okul oncesi"
+     ]
+    },
+    {
+     "ad": "Sınıf Öğretmenliği",
+     "anahtar": [
+      "sinif ogretmen"
+     ]
+    },
+    {
+     "ad": "Matematik Öğretmenliği",
+     "anahtar": [
+      "matematik ogretmen"
+     ]
+    },
+    {
+     "ad": "Fen Bilgisi Öğretmenliği",
+     "anahtar": [
+      "fen bilgisi"
+     ]
+    },
+    {
+     "ad": "Türkçe Öğretmenliği",
+     "anahtar": [
+      "turkce ogretmen"
+     ]
+    },
+    {
+     "ad": "İngilizce Öğretmenliği",
+     "anahtar": [
+      "ingilizce ogretmen",
+      "ingilizce"
+     ]
+    },
+    {
+     "ad": "Almanca Öğretmenliği",
+     "anahtar": [
+      "almanca"
+     ]
+    },
+    {
+     "ad": "Fransızca Öğretmenliği",
+     "anahtar": [
+      "fransizca"
+     ]
+    },
+    {
+     "ad": "Sosyal Bilgiler Öğretmenliği",
+     "anahtar": [
+      "sosyal bilgiler"
+     ]
+    },
+    {
+     "ad": "Rehberlik ve Psikolojik Danışmanlık",
+     "anahtar": [
+      "pdr",
+      "rehberlik",
+      "psikolojik danisman"
+     ]
+    },
+    {
+     "ad": "Özel Eğitim Öğretmenliği",
+     "anahtar": [
+      "ozel egitim"
+     ]
+    },
+    {
+     "ad": "Bilgisayar ve Öğretim Teknolojileri Öğretmenliği",
+     "anahtar": [
+      "ogretim teknoloji",
+      "boted"
+     ]
+    },
+    {
+     "ad": "Beden Eğitimi ve Spor Öğretmenliği",
+     "anahtar": [
+      "beden egitim"
+     ]
+    },
+    {
+     "ad": "Müzik Öğretmenliği",
+     "anahtar": [
+      "muzik ogretmen"
+     ]
+    },
+    {
+     "ad": "Resim-İş Öğretmenliği",
+     "anahtar": [
+      "resim"
+     ]
+    },
+    {
+     "ad": "Tarih Öğretmenliği",
+     "anahtar": [
+      "tarih ogretmen"
+     ]
+    },
+    {
+     "ad": "Coğrafya Öğretmenliği",
+     "anahtar": [
+      "cografya ogretmen"
+     ]
+    },
+    {
+     "ad": "Fizik Öğretmenliği",
+     "anahtar": [
+      "fizik ogretmen"
+     ]
+    },
+    {
+     "ad": "Kimya Öğretmenliği",
+     "anahtar": [
+      "kimya ogretmen"
+     ]
+    },
+    {
+     "ad": "Biyoloji Öğretmenliği",
+     "anahtar": [
+      "biyoloji ogretmen"
+     ]
+    },
+    {
+     "ad": "Türk Dili ve Edebiyatı Öğretmenliği",
+     "anahtar": [
+      "edebiyat ogretmen"
+     ]
+    },
+    {
+     "ad": "Din Kültürü ve Ahlak Bilgisi Öğretmenliği",
+     "anahtar": [
+      "din kulturu"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Spor Bilimleri",
+   "anahtar": [
+    "spor"
+   ],
+   "bolumler": [
+    {
+     "ad": "Antrenörlük Eğitimi",
+     "anahtar": [
+      "antrenor"
+     ]
+    },
+    {
+     "ad": "Spor Yöneticiliği",
+     "anahtar": [
+      "spor yonetic"
+     ]
+    },
+    {
+     "ad": "Egzersiz ve Spor Bilimleri",
+     "anahtar": [
+      "spor bilim",
+      "egzersiz"
+     ]
+    },
+    {
+     "ad": "Rekreasyon",
+     "anahtar": [
+      "rekreasyon"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Ziraat, Orman ve Veteriner",
+   "anahtar": [
+    "ziraat",
+    "tarim",
+    "veteriner"
+   ],
+   "bolumler": [
+    {
+     "ad": "Veteriner Hekimliği",
+     "anahtar": [
+      "veteriner"
+     ]
+    },
+    {
+     "ad": "Ziraat Mühendisliği",
+     "anahtar": [
+      "ziraat"
+     ]
+    },
+    {
+     "ad": "Bahçe Bitkileri",
+     "anahtar": [
+      "bahce"
+     ]
+    },
+    {
+     "ad": "Tarla Bitkileri",
+     "anahtar": [
+      "tarla"
+     ]
+    },
+    {
+     "ad": "Bitki Koruma",
+     "anahtar": [
+      "bitki koruma"
+     ]
+    },
+    {
+     "ad": "Zootekni",
+     "anahtar": [
+      "zootekni",
+      "hayvan"
+     ]
+    },
+    {
+     "ad": "Tarım Ekonomisi",
+     "anahtar": [
+      "tarim ekonomi"
+     ]
+    },
+    {
+     "ad": "Toprak Bilimi ve Bitki Besleme",
+     "anahtar": [
+      "toprak"
+     ]
+    },
+    {
+     "ad": "Tarımsal Biyoteknoloji",
+     "anahtar": [
+      "biyoteknoloji"
+     ]
+    },
+    {
+     "ad": "Orman Mühendisliği",
+     "anahtar": [
+      "orman"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Denizcilik ve Havacılık",
+   "anahtar": [
+    "denizcilik",
+    "havacilik"
+   ],
+   "bolumler": [
+    {
+     "ad": "Pilotaj",
+     "anahtar": [
+      "pilot"
+     ]
+    },
+    {
+     "ad": "Hava Trafik Kontrolü",
+     "anahtar": [
+      "hava trafik"
+     ]
+    },
+    {
+     "ad": "Uçak Gövde-Motor Bakımı",
+     "anahtar": [
+      "ucak bakim",
+      "ucak govde"
+     ]
+    },
+    {
+     "ad": "Uçak Elektrik-Elektroniği",
+     "anahtar": [
+      "aviyonik",
+      "ucak elektrik"
+     ]
+    },
+    {
+     "ad": "Deniz Ulaştırma İşletme Mühendisliği",
+     "anahtar": [
+      "deniz ulastirma",
+      "denizcilik"
+     ]
+    },
+    {
+     "ad": "Gemi Makineleri İşletme Mühendisliği",
+     "anahtar": [
+      "gemi makine"
+     ]
+    },
+    {
+     "ad": "Deniz İşletmeciliği ve Yönetimi",
+     "anahtar": [
+      "deniz isletme"
+     ]
+    }
+   ]
+  },
+  {
+   "grup": "Ön Lisans (Meslek Yüksekokulu)",
+   "anahtar": [
+    "on lisans",
+    "onlisans",
+    "meslek yuksekokul",
+    "myo"
+   ],
+   "bolumler": [
+    {
+     "ad": "Bilgisayar Programcılığı",
+     "anahtar": [
+      "programci",
+      "programlama",
+      "yazilim"
+     ]
+    },
+    {
+     "ad": "Web Tasarımı ve Kodlama",
+     "anahtar": [
+      "web"
+     ]
+    },
+    {
+     "ad": "Bilgisayar Teknolojisi",
+     "anahtar": [
+      "bilgisayar"
+     ]
+    },
+    {
+     "ad": "İnternet ve Ağ Teknolojileri",
+     "anahtar": [
+      "ag teknoloji",
+      "network"
+     ]
+    },
+    {
+     "ad": "Bilgi Güvenliği Teknolojisi",
+     "anahtar": [
+      "siber",
+      "bilgi guvenli"
+     ]
+    },
+    {
+     "ad": "Elektrik",
+     "anahtar": [
+      "elektrik"
+     ]
+    },
+    {
+     "ad": "Elektronik Teknolojisi",
+     "anahtar": [
+      "elektronik"
+     ]
+    },
+    {
+     "ad": "Mekatronik",
+     "anahtar": [
+      "mekatronik"
+     ]
+    },
+    {
+     "ad": "Makine",
+     "anahtar": [
+      "makine"
+     ]
+    },
+    {
+     "ad": "Otomotiv Teknolojisi",
+     "anahtar": [
+      "otomotiv"
+     ]
+    },
+    {
+     "ad": "İnşaat Teknolojisi",
+     "anahtar": [
+      "insaat"
+     ]
+    },
+    {
+     "ad": "Harita ve Kadastro",
+     "anahtar": [
+      "harita",
+      "kadastro"
+     ]
+    },
+    {
+     "ad": "Tıbbi Laboratuvar Teknikleri",
+     "anahtar": [
+      "laboratuvar"
+     ]
+    },
+    {
+     "ad": "Tıbbi Görüntüleme Teknikleri",
+     "anahtar": [
+      "radyoloji",
+      "goruntuleme"
+     ]
+    },
+    {
+     "ad": "Anestezi",
+     "anahtar": [
+      "anestezi"
+     ]
+    },
+    {
+     "ad": "Ameliyathane Hizmetleri",
+     "anahtar": [
+      "ameliyathane"
+     ]
+    },
+    {
+     "ad": "İlk ve Acil Yardım",
+     "anahtar": [
+      "paramedik",
+      "acil yardim"
+     ]
+    },
+    {
+     "ad": "Ağız ve Diş Sağlığı",
+     "anahtar": [
+      "agiz ve dis"
+     ]
+    },
+    {
+     "ad": "Diyaliz",
+     "anahtar": [
+      "diyaliz"
+     ]
+    },
+    {
+     "ad": "Eczane Hizmetleri",
+     "anahtar": [
+      "eczane"
+     ]
+    },
+    {
+     "ad": "Fizyoterapi (Ön Lisans)",
+     "anahtar": [
+      "fizyoterapi"
+     ]
+    },
+    {
+     "ad": "Optisyenlik",
+     "anahtar": [
+      "optisyen"
+     ]
+    },
+    {
+     "ad": "Odyometri",
+     "anahtar": [
+      "odyometri"
+     ]
+    },
+    {
+     "ad": "Yaşlı Bakımı",
+     "anahtar": [
+      "yasli bakim"
+     ]
+    },
+    {
+     "ad": "Çocuk Gelişimi (Ön Lisans)",
+     "anahtar": [
+      "cocuk gelisim"
+     ]
+    },
+    {
+     "ad": "Sosyal Hizmetler",
+     "anahtar": [
+      "sosyal hizmet"
+     ]
+    },
+    {
+     "ad": "Muhasebe ve Vergi Uygulamaları",
+     "anahtar": [
+      "muhasebe",
+      "vergi"
+     ]
+    },
+    {
+     "ad": "Bankacılık ve Sigortacılık (Ön Lisans)",
+     "anahtar": [
+      "banka",
+      "sigorta"
+     ]
+    },
+    {
+     "ad": "Dış Ticaret",
+     "anahtar": [
+      "dis ticaret"
+     ]
+    },
+    {
+     "ad": "Lojistik",
+     "anahtar": [
+      "lojistik"
+     ]
+    },
+    {
+     "ad": "İşletme Yönetimi",
+     "anahtar": [
+      "isletme"
+     ]
+    },
+    {
+     "ad": "Büro Yönetimi ve Yönetici Asistanlığı",
+     "anahtar": [
+      "buro yonetim",
+      "yonetici asistan"
+     ]
+    },
+    {
+     "ad": "Adalet",
+     "anahtar": [
+      "adalet",
+      "adliye"
+     ]
+    },
+    {
+     "ad": "Halkla İlişkiler ve Tanıtım (Ön Lisans)",
+     "anahtar": [
+      "halkla iliski"
+     ]
+    },
+    {
+     "ad": "Turizm ve Otel İşletmeciliği (Ön Lisans)",
+     "anahtar": [
+      "turizm",
+      "otel"
+     ]
+    },
+    {
+     "ad": "Aşçılık",
+     "anahtar": [
+      "asci",
+      "mutfak"
+     ]
+    },
+    {
+     "ad": "Grafik Tasarımı (Ön Lisans)",
+     "anahtar": [
+      "grafik"
+     ]
+    },
+    {
+     "ad": "Moda Tasarımı",
+     "anahtar": [
+      "moda"
+     ]
+    },
+    {
+     "ad": "Radyo ve Televizyon Programcılığı",
+     "anahtar": [
+      "radyo",
+      "televizyon"
+     ]
+    },
+    {
+     "ad": "Sivil Hava Ulaştırma İşletmeciliği",
+     "anahtar": [
+      "sivil havacilik",
+      "kabin"
+     ]
+    },
+    {
+     "ad": "Uçak Teknolojisi",
+     "anahtar": [
+      "ucak"
+     ]
+    },
+    {
+     "ad": "Raylı Sistemler",
+     "anahtar": [
+      "rayli"
+     ]
+    },
+    {
+     "ad": "Gıda Teknolojisi",
+     "anahtar": [
+      "gida"
+     ]
+    },
+    {
+     "ad": "Laborant ve Veteriner Sağlık",
+     "anahtar": [
+      "laborant",
+      "veteriner"
+     ]
+    },
+    {
+     "ad": "Tarım",
+     "anahtar": [
+      "tarim"
+     ]
+    },
+    {
+     "ad": "Ormancılık",
+     "anahtar": [
+      "orman"
+     ]
+    },
+    {
+     "ad": "Mimari Restorasyon",
+     "anahtar": [
+      "restorasyon"
+     ]
+    },
+    {
+     "ad": "Özel Güvenlik ve Koruma",
+     "anahtar": [
+      "ozel guvenlik"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{% extends 'layout.html' %}
+{% block title %}Veri Masası{% endblock %}
+{% block header_label %}Yönetim · Veri Masası{% endblock %}
+{% set inp = "mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-normal" %}
+{% set lbl = "text-xs font-semibold text-slate-600" %}
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="geri_tur" value="{{ tur or '' }}">{% endmacro %}
+{% macro btn(action, id, text, cls) -%}
+<form action="/yonetim/veri/{{ id }}/{{ action }}" method="POST">{{ csrf() }}<button class="{{ cls }} font-bold px-4 py-2 rounded-xl text-sm">{{ text }}</button></form>
+{%- endmacro %}
+{% macro yayin_formu(q, title, deadline, link, desc, kategori, tags, program_id, buton) -%}
+<form action="/yonetim/veri/{{ q.id }}/yayinla" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+    {{ csrf() }}
+    <label class="md:col-span-2 {{ lbl }}">Başlık<input name="title" value="{{ title or '' }}" required minlength="8" maxlength="200" class="{{ inp }}"></label>
+    <label class="{{ lbl }}">Son başvuru tarihi<input type="date" name="deadline" value="{{ deadline or '' }}" min="{{ today }}" required class="{{ inp }}"></label>
+    <label class="{{ lbl }}">Resmî link<input type="url" name="link" value="{{ link or '' }}" required class="{{ inp }}"></label>
+    {% if program_id %}<input type="hidden" name="program_id" value="{{ program_id }}">
+    {% else %}
+    <label class="{{ lbl }}">Kategori<input name="kategori" value="{{ kategori or '' }}" class="{{ inp }}" placeholder="Burs & Vakıf"></label>
+    <label class="{{ lbl }}">Programa bağla <span class="font-normal text-slate-400">(isteğe bağlı)</span>
+        <select name="program_id" class="{{ inp }}"><option value="">Bağlama</option>{% for p in programs %}<option value="{{ p.id }}">{{ p.ad }}</option>{% endfor %}</select></label>
+    {% endif %}
+    <label class="md:col-span-2 {{ lbl }}">Açıklama<textarea name="description" rows="3" maxlength="2000" class="{{ inp }}"{% if program_id %} placeholder="Boş bırakılırsa programın katalogdaki açıklaması kullanılır"{% endif %}>{{ desc or '' }}</textarea></label>
+    <label class="md:col-span-2 {{ lbl }}">Etiketler<input name="tags" value="{{ tags or '' }}" maxlength="200" class="{{ inp }}"></label>
+    <div class="md:col-span-2"><button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">{{ buton }}</button></div>
+</form>
+{%- endmacro %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-5xl mx-auto w-full space-y-6">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Veri masası</h1>
+        <p class="text-sm text-slate-500 mt-1">Günlük betik (<code>python scripts/gunluk.py</code>) buldukları ve fark ettikleri buraya düşer. Hiçbir şey sen onaylamadan yayınlanmaz. Linki yeni sekmede açıp kontrol et, sonra karar ver.</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+
+    <nav class="flex flex-wrap gap-2" aria-label="Uyarı türleri">
+        <a href="/yonetim/veri" class="px-3 py-1.5 rounded-full text-sm font-bold border {{ 'bg-teal-600 text-white border-teal-600' if not tur else 'bg-white text-slate-600 border-slate-200 hover:border-teal-400' }}">Tümü ({{ counts.values()|sum }})</a>
+        {% for key, label in labels %}
+        <a href="/yonetim/veri?tur={{ key }}" class="px-3 py-1.5 rounded-full text-sm font-bold border {{ 'bg-teal-600 text-white border-teal-600' if tur == key else 'bg-white text-slate-600 border-slate-200 hover:border-teal-400' }}">{{ label }} ({{ counts.get(key, 0) }})</a>
+        {% endfor %}
+    </nav>
+
+    {% for q in items %}
+    {% set v = q.v %}
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+            <h2 class="font-extrabold text-slate-800">{{ q.program_ad or q.opp_title or q.baslik }}</h2>
+            <span class="text-xs font-bold px-3 py-1 rounded-full border
+                {{ 'text-rose-800 bg-rose-50 border-rose-200' if q.tur in ('olu_link', 'erisilemiyor') else 'text-amber-800 bg-amber-50 border-amber-200' if q.tur in ('degisti', 'beklenen', 'eski') else 'text-teal-800 bg-teal-50 border-teal-200' }}">{{ dict(labels)[q.tur] }}</span>
+        </div>
+        <p class="text-xs text-slate-500">{{ q.olusturma[:10]|tarih }}{% if v.kaynak %} · kaynak: {{ v.kaynak }}{% endif %}</p>
+        {% if q.link %}<a href="{{ q.link }}" target="_blank" rel="noopener noreferrer nofollow" class="block text-sm font-bold text-teal-700 hover:underline break-all">{{ q.link }}</a>{% endif %}
+
+        {% if q.tur == 'aday' %}
+            {{ yayin_formu(q, q.baslik, v.deadline, q.link, v.description, v.kategori, v.etiketler, None, 'Yayınla') }}
+            {{ btn('yoksay', q.id, 'Uygun değil, yok say', 'text-slate-600 hover:text-rose-600') }}
+
+        {% elif q.tur == 'etkinlik_aday' %}
+            <form action="/yonetim/veri/{{ q.id }}/etkinlik-yayinla" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                {{ csrf() }}
+                <label class="md:col-span-2 {{ lbl }}">Başlık<input name="title" value="{{ q.baslik }}" required minlength="8" maxlength="200" class="{{ inp }}"></label>
+                <label class="{{ lbl }}">Etkinlik tarihi<input type="date" name="date" value="{{ v.tarih or '' }}" min="{{ today }}" required class="{{ inp }}"></label>
+                <label class="{{ lbl }}">Link<input type="url" name="link" value="{{ q.link }}" required class="{{ inp }}"></label>
+                <label class="{{ lbl }}">Yer / üniversite<input name="yer" value="{{ v.yer or '' }}" maxlength="200" class="{{ inp }}"></label>
+                <label class="{{ lbl }}">Kategori<input name="kategori" value="{{ v.kategori or '' }}" class="{{ inp }}"></label>
+                <label class="md:col-span-2 {{ lbl }}">Açıklama<textarea name="description" rows="3" maxlength="2000" class="{{ inp }}">{{ v.description or '' }}</textarea></label>
+                <label class="md:col-span-2 {{ lbl }}">Etiketler<input name="tags" value="{{ v.universite or '' }}" maxlength="200" class="{{ inp }}"></label>
+                <div class="md:col-span-2"><button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Etkinlik olarak yayınla</button></div>
+            </form>
+            {{ btn('yoksay', q.id, 'Uygun değil, yok say', 'text-slate-600 hover:text-rose-600') }}
+
+        {% elif q.tur in ('degisti', 'beklenen') %}
+            {% if q.tur == 'degisti' %}
+            <div class="text-sm text-slate-600 space-y-1">
+                <p>Sayfa son kontrolden bu yana değişti. Yeni çağrı açılmış, süre uzatılmış ya da sonuç açıklanmış olabilir.</p>
+                {% if v.oneri %}<p>Bulunan olası son başvuru: <b class="text-slate-800">{{ v.oneri|tarih }}</b></p>{% endif %}
+                {% if v.tarihler %}<p class="text-xs">Sayfadaki gelecek tarihler: {% for t in v.tarihler %}{{ t|tarih }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+                {% if v.ozet %}<blockquote class="text-xs text-slate-500 border-l-4 border-slate-200 pl-3 italic">{{ v.ozet }}</blockquote>{% endif %}
+            </div>
+            {% else %}
+            <p class="text-sm text-slate-600">Bu program genelde bu dönemde açılıyor{% if v.tahmini %} (tahmini){% endif %} ama sitede açık dönemi yok.{% if v.son_donem %} Son dönemin bitişi: {{ v.son_donem|tarih }}.{% endif %} Resmî sayfaya bak: açıldıysa yayınla, açılmadıysa yok say. Sayfa değişince nöbetçi ayrıca haber verir.</p>
+            {% endif %}
+            {% if v.acik_id %}
+            <form action="/yonetim/veri/{{ q.id }}/guncelle" method="POST" class="flex flex-wrap items-end gap-3 bg-amber-50/60 border border-amber-200 rounded-xl p-4">
+                {{ csrf() }}<input type="hidden" name="opp_id" value="{{ v.acik_id }}">
+                <p class="w-full text-sm text-amber-900">Bu programın zaten <a href="/ilan/{{ v.acik_id }}" class="font-bold underline">açık bir ilanı</a> var. Süre uzatıldıysa yalnızca tarihi güncelle:</p>
+                <label class="{{ lbl }}">Yeni son gün<input type="date" name="deadline" value="{{ v.oneri or '' }}" class="{{ inp }}"></label>
+                <button class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Tarihi güncelle</button>
+            </form>
+            {% endif %}
+            {% set yil = (v.oneri or today)[:4] %}
+            {{ yayin_formu(q, q.program_ad ~ ' (' ~ yil ~ ' dönemi)', v.oneri, q.program_url or q.link, '', '', none, q.program_id, 'Yeni dönemi yayınla ve takipçilere haber ver') }}
+            {{ btn('yoksay', q.id, 'Önemli değil, yok say' if q.tur == 'degisti' else 'Henüz açılmadı, yok say', 'text-slate-600 hover:text-rose-600') }}
+
+        {% elif q.tur in ('olu_link', 'eski') %}
+            <p class="text-sm text-slate-600">
+            {% if q.tur == 'olu_link' %}Link art arda {{ v.deneme }} kontrolde açılmadı (yanıt: {{ v.kod }}). Sayfa kaldırılmış ya da adresi değişmiş olabilir.
+            {% else %}Bu ilan {{ v.verified_at|tarih if v.verified_at else 'hiç' }} tarihinden beri doğrulanmadı. Son gün {{ v.deadline|tarih }}. Hâlâ geçerli mi?{% endif %}
+            <a href="/ilan/{{ q.opp_id }}" class="font-bold text-teal-700 hover:underline">İlanı gör</a></p>
+            <div class="flex flex-wrap items-end gap-3">
+                {{ btn('dogrulandi', q.id, 'Hâlâ geçerli', 'bg-emerald-600 hover:bg-emerald-700 text-white') }}
+                <form action="/yonetim/veri/{{ q.id }}/guncelle" method="POST" class="flex flex-wrap items-end gap-2">{{ csrf() }}
+                    <label class="{{ lbl }}">Yeni link<input type="url" name="link" placeholder="https://" class="{{ inp }}"></label>
+                    <label class="{{ lbl }}">Yeni son gün<input type="date" name="deadline" class="{{ inp }}"></label>
+                    <button class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-sm">Güncelle</button>
+                </form>
+                {{ btn('kaldir', q.id, 'Yayından kaldır', 'bg-rose-600 hover:bg-rose-700 text-white') }}
+            </div>
+
+        {% elif q.tur == 'erisilemiyor' %}
+            <p class="text-sm text-slate-600">İzlenen sayfaya art arda {{ v.hata }} kez ulaşılamadı. Adres değişmiş olabilir: <code>data/programs.json</code> içinde bu programın <code>izle_url</code> değerini düzeltin. Site robots.txt ile botları engelliyorsa <code>izle_url</code>'yi boş bırakın; o zaman yalnızca açılma ayı hatırlatması gelir.</p>
+            {{ btn('yoksay', q.id, 'Tamam', 'text-slate-600 hover:text-teal-700') }}
+        {% endif %}
+    </article>
+    {% else %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Bekleyen iş yok.</div>
+    {% endfor %}
+
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-3">Program kataloğu ({{ programs|length }})</h2>
+        <div class="overflow-x-auto"><table class="w-full text-sm">
+            <thead><tr class="text-left text-xs text-slate-500 border-b border-slate-200"><th class="py-2 pr-3">Program</th><th class="pr-3">Aylar</th><th class="pr-3">Açık dönem</th><th class="pr-3">İzleme</th><th>Son kontrol</th></tr></thead>
+            <tbody>{% for p in programs %}
+            <tr class="border-b border-slate-100">
+                <td class="py-2 pr-3 font-semibold text-slate-700">{{ p.ad }}</td>
+                <td class="pr-3 text-slate-500">{{ p.aylar|aylar or '-' }}{% if p.tahmini %} <span class="text-amber-700">(t)</span>{% endif %}</td>
+                <td class="pr-3">{% if p.acik_id %}<a href="/ilan/{{ p.acik_id }}" class="text-emerald-700 font-bold hover:underline">{{ p.acik_deadline|tarih }}</a>{% else %}<span class="text-slate-400">yok</span>{% endif %}</td>
+                <td class="pr-3">{% if not p.izle_url %}<span class="text-slate-400">kapalı</span>{% elif p.hata_sayisi %}<span class="text-rose-600 font-bold">{{ p.hata_sayisi }} hata</span>{% elif p.sayfa_hash %}<span class="text-emerald-700">izleniyor</span>{% else %}<span class="text-slate-500">ilk kontrol bekliyor</span>{% endif %}</td>
+                <td class="text-slate-500">{{ (p.son_kontrol or '-')|tarih }}</td>
+            </tr>{% endfor %}</tbody>
+        </table></div>
+        <p class="text-xs text-slate-400 mt-3">Program eklemek ya da düzeltmek için <code>data/programs.json</code> dosyasını düzenleyin; uygulama açılışta ve günlük betikte senkronlar.</p>
+    </section>
+</div>
+{% endblock %}

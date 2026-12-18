@@ -1,0 +1,97 @@
+{% extends 'layout.html' %}
+{% block title %}Profilim{% endblock %}
+{% block header_label %}Profilim{% endblock %}
+{% block content %}
+{% set f = form if form else {'ad_soyad': user['ad_soyad'], 'universite': user['universite'], 'bolum': user['bolum'], 'sinif': user['sinif'], 'gpa': (user['gpa'] if user['gpa'] is not none else '')} %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-8">
+    <h1 class="text-3xl font-extrabold text-slate-800">Profilim</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</div>
+    {% endfor %}
+    {% endwith %}
+    {% if error %}<div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800">{{ error }}</div>{% endif %}
+
+    <!-- BİLGİLER -->
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+        <h2 class="text-lg font-extrabold text-slate-800">Kişisel ve akademik bilgiler</h2>
+        <form action="/profil/guncelle" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <label class="text-sm font-semibold text-slate-600">Ad Soyad
+                <input type="text" name="ad_soyad" value="{{ f['ad_soyad'] }}" required maxlength="150" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+            <label class="text-sm font-semibold text-slate-600">E-posta
+                <input type="email" value="{{ user['email'] }}" readonly class="mt-1 w-full border border-slate-200 bg-slate-100 text-slate-500 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+            <label class="text-sm font-semibold text-slate-600">Üniversite
+                <input type="text" name="universite" list="uni-listesi" autocomplete="off" placeholder="Yazmaya başla, listeden seç" value="{{ f['universite'] }}" maxlength="150" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+                {% include '_uni_liste.html' %}
+            <label class="text-sm font-semibold text-slate-600">Bölüm
+                <input type="text" name="bolum" value="{{ f['bolum'] }}" maxlength="150" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+            <label class="text-sm font-semibold text-slate-600">Sınıf
+                <select name="sinif" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal">
+                    <option value="">Seçin</option>
+                    {% for s in siniflar %}<option value="{{ s }}" {% if f['sinif'] == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+                </select></label>
+            <label class="text-sm font-semibold text-slate-600">Not ortalaması <span class="font-normal text-slate-400">(isteğe bağlı, 4'lük)</span>
+                <input type="text" name="gpa" value="{{ f['gpa'] }}" inputmode="decimal" placeholder="3.25" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal"></label>
+            <label class="md:col-span-2 flex items-start gap-3 text-sm text-slate-600">
+                <input type="checkbox" name="bulten" value="1" {% if (form.get('bulten') if form else user['bulten']) %}checked{% endif %} class="mt-1">
+                <span><strong>Yaklaşan son gün bültenini e-postama gönder.</strong> Yalnızca kaydettiğin ve takip ettiğin ilanlar hakkında gelir; her e-postada tek tıkla çıkış linki vardır. <span class="text-slate-400">(Varsayılan kapalı)</span></span>
+            </label>
+            <div class="md:col-span-2"><button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Kaydet</button></div>
+        </form>
+    </section>
+
+    <!-- BELGELER -->
+    <section id="belgeler" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+        <div>
+            <h2 class="text-lg font-extrabold text-slate-800">Belgelerim</h2>
+            <p class="text-xs text-slate-500 mt-1">CV, öğrenci belgesi, transkript, sertifika gibi başvurularda lazım olan dosyalar. PDF, PNG, JPG veya DOCX; dosya başına en fazla 5 MB, toplam {{ max_docs }} belge. Belgelerin yalnızca sana görünür, başka kullanıcılara gösterilmez.</p>
+        </div>
+        <form action="/profil/belge" method="POST" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-3 md:items-end">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <label class="text-sm font-semibold text-slate-600">Belge türü
+                <select name="tur" class="mt-1 block border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-normal">
+                    {% for key, label in doc_labels.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                </select></label>
+            <label class="text-sm font-semibold text-slate-600 flex-1">Dosya
+                <input type="file" name="dosya" required accept=".pdf,.png,.jpg,.jpeg,.docx" class="mt-1 block w-full text-sm font-normal"></label>
+            <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Yükle</button>
+        </form>
+
+        {% if docs %}
+        <ul class="space-y-2">
+            {% for d in docs %}
+            <li class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 border border-slate-200/70 rounded-xl px-4 py-3 text-sm">
+                <div class="min-w-0">
+                    <span class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">{{ doc_labels.get(d['tur'], d['tur']) }}</span>
+                    <span class="ml-2 font-semibold text-slate-700 break-all">{{ d['orijinal_ad'] }}</span>
+                    <span class="ml-2 text-xs text-slate-400">{{ d['boyut']|boyut }} · {{ d['yuklenme'][:10]|tarih }}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="/profil/belge/{{ d['id'] }}" class="text-xs font-bold text-teal-700 hover:underline">İndir</a>
+                    <form action="/profil/belge/{{ d['id'] }}/sil" method="POST" onsubmit="return confirm('Bu belge silinsin mi?')">
+                        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                        <button type="submit" class="text-xs font-bold text-rose-600 hover:underline">Sil</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-sm text-slate-500">Henüz belge yüklemedin.</p>
+        {% endif %}
+    </section>
+
+    <!-- HESAP -->
+    <section id="hesap" class="rounded-2xl border border-rose-200 bg-rose-50/50 p-6 space-y-3">
+        <h2 class="text-lg font-extrabold text-rose-800">Hesabı sil</h2>
+        <p class="text-xs text-rose-700">Hesabın ve yüklediğin tüm belgeler kalıcı olarak silinir. Onay için şifreni gir.</p>
+        <form action="/profil/hesap-sil" method="POST" class="flex gap-3" onsubmit="return confirm('Hesap kalıcı olarak silinecek. Emin misin?')">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <input type="password" name="sifre" required autocomplete="current-password" placeholder="Şifre" class="border border-rose-300 rounded-xl px-3 py-2 text-sm">
+            <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-5 py-2 rounded-xl text-sm">Hesabı sil</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

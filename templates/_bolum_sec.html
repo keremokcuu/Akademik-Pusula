@@ -1,0 +1,17 @@
+{# Aranabilir bölüm seçimi (combobox). Kullanım: {% from '_bolum_sec.html' import bolum_sec %}{{ bolum_sec(bolum_gruplari, selected_bolum) }}
+   Seçilen değer "bolum" adlı gizli alana yazılır ve form gönderilir. Mantık: static/bolum_sec.js #}
+{% from '_icons.html' import icon %}
+{% macro bolum_sec(gruplar, secili='', name='bolum', otomatik_gonder=True) -%}
+<div class="bolum-sec relative w-full" data-otomatik="{{ '1' if otomatik_gonder else '0' }}">
+    <input type="hidden" name="{{ name }}" value="{{ secili }}">
+    <div class="relative">
+        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">{{ icon('cap', 'w-5 h-5') }}</span>
+        <input type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="Bölüm seç" autocomplete="off"
+               value="{{ secili }}" placeholder="Tüm bölümler"
+               class="bs-girdi w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 focus:bg-white font-medium">
+        <button type="button" class="bs-temizle absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-rose-600 {{ '' if secili else 'hidden' }}" aria-label="Bölüm seçimini kaldır">{{ icon('close', 'w-4 h-4') }}</button>
+    </div>
+    <div class="bs-liste hidden absolute z-30 mt-2 w-full md:w-[26rem] max-h-80 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl py-1" role="listbox"></div>
+    <script type="application/json" class="bs-veri">{{ gruplar|tojson }}</script>
+</div>
+{%- endmacro %}

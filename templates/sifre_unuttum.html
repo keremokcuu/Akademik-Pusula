@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% block title %}Şifremi Unuttum{% endblock %}
+{% block content %}
+{% call f.card('Şifremi Unuttum', '' if sent else 'Hesabının e-posta adresini yaz, sana şifre sıfırlama linki gönderelim.') %}
+    {% if sent %}{{ f.alert('Bu e-posta adresiyle bir hesap varsa şifre sıfırlama linki gönderildi. Gelen kutunu (ve gereksiz klasörünü) kontrol et; link 1 saat geçerli.') }}{% endif %}
+    <form action="/sifremi-unuttum" method="POST" class="space-y-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label class="{{ f.label_cls }}">E-posta Adresi
+            <input type="email" name="email" required autocomplete="email" class="{{ f.input_cls }}"></label>
+        <button type="submit" class="{{ f.btn_cls }}">Link Gönder</button>
+    </form>
+    <p class="text-sm text-center"><a href="/login" class="{{ f.link_cls }}">Girişe dön</a></p>
+{% endcall %}
+{% endblock %}

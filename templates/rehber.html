@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block title %}Kariyer Rehberi & Blog{% endblock %}
+{% block header_label %}Kariyer Rehberi & Blog{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-5xl mx-auto w-full space-y-8">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Kariyer Rehberi & Blog</h1>
+        <p class="text-slate-500 mt-2">CV'den mülakata, başvuru sürecinde işine yarayacak rehberler.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for a in articles %}
+        <a href="/rehber/{{ a.slug }}" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col gap-3 hover:shadow-md hover:border-teal-300 transition">
+            <span class="self-start text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">{{ a.badge }}</span>
+            <h2 class="text-lg font-extrabold text-slate-800 leading-snug">{{ a.title }}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">{{ a.summary }}</p>
+            <span class="text-xs font-bold text-slate-500">⏱ {{ a.minutes }} dk okuma · <span class="text-teal-700">Yazıyı oku →</span></span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

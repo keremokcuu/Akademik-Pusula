@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% block title %}Giriş Yap{% endblock %}
+{% block content %}
+{% call f.card('Giriş Yap', 'Kaydettiğin ilanlara ve başvurularına ulaş.') %}
+    {% if kayit_ok %}{{ f.alert('Kayıt tamamlandı, şimdi giriş yapabilirsiniz.') }}{% endif %}
+    {% if sifre_ok %}{{ f.alert('Şifren güncellendi, yeni şifrenle giriş yapabilirsin.') }}{% endif %}
+    {% if error %}{{ f.alert(error, 'hata') }}{% endif %}
+    <form action="/login" method="POST" class="space-y-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+        <label class="{{ f.label_cls }}">E-posta Adresi
+            <input type="email" name="email" value="{{ email }}" required autocomplete="email" class="{{ f.input_cls }}"></label>
+        <label class="{{ f.label_cls }}">
+            <span class="flex justify-between">Şifre <a href="/sifremi-unuttum" class="{{ f.link_cls }} text-xs">Şifremi unuttum</a></span>
+            <input type="password" name="sifre" required autocomplete="current-password" class="{{ f.input_cls }}"></label>
+        <button type="submit" class="{{ f.btn_cls }}">Giriş Yap</button>
+    </form>
+    <p class="text-sm text-slate-500 text-center">Hesabın yok mu? <a href="/register" class="{{ f.link_cls }}">Kayıt Ol</a></p>
+{% endcall %}
+{% endblock %}

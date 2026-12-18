@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% block title %}Kayıt Ol{% endblock %}
+{% block content %}
+{% call f.card('Kayıt Ol', 'Yalnızca fırsatları sana göre sıralamak için gereken bilgileri istiyoruz.') %}
+    {% if error %}{{ f.alert(error, 'hata') }}{% endif %}
+    <form action="/register" method="POST" class="space-y-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <label class="{{ f.label_cls }}">Ad Soyad
+            <input type="text" name="ad_soyad" value="{{ form.get('ad_soyad', '') }}" required maxlength="150" autocomplete="name" class="{{ f.input_cls }}"></label>
+        <label class="{{ f.label_cls }}">E-posta Adresi
+            <input type="email" name="email" value="{{ form.get('email', '') }}" required autocomplete="email" class="{{ f.input_cls }}"></label>
+        <label class="{{ f.label_cls }}">Şifre
+            <input type="password" name="sifre" required minlength="8" autocomplete="new-password" class="{{ f.input_cls }}">
+            <span class="block text-xs font-normal text-slate-500 mt-1">En az 8 karakter.</span></label>
+        <label class="{{ f.label_cls }}">Üniversite <span class="font-normal text-slate-400">(isteğe bağlı)</span>
+            <input type="text" name="universite" list="uni-listesi" autocomplete="off" placeholder="Yazmaya başla, listeden seç" value="{{ form.get('universite', '') }}" maxlength="150" class="{{ f.input_cls }}"></label>
+            {% include '_uni_liste.html' %}
+        <div class="grid grid-cols-2 gap-3">
+            <label class="{{ f.label_cls }}">Bölüm
+                <input type="text" name="bolum" value="{{ form.get('bolum', '') }}" maxlength="150" class="{{ f.input_cls }}"></label>
+            <label class="{{ f.label_cls }}">Sınıf
+                <select name="sinif" class="{{ f.input_cls }}">
+                    <option value="">Seçin</option>
+                    {% for s in siniflar %}<option value="{{ s }}" {% if form.get('sinif') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+                </select></label>
+        </div>
+        <label class="{{ f.label_cls }}">Not Ortalaması <span class="font-normal text-slate-400">(isteğe bağlı, 4'lük sistem)</span>
+            <input type="text" name="gpa" value="{{ form.get('gpa', '') }}" inputmode="decimal" placeholder="3.25" class="{{ f.input_cls }}">
+            <span class="block text-xs font-normal text-slate-500 mt-1">Yalnızca not ortalaması şartı olan burslarla eşleştirmek için kullanılır.</span></label>
+        <p class="text-xs text-slate-500">Hesap oluşturarak <a href="/kvkk" target="_blank" class="{{ f.link_cls }}">Gizlilik ve KVKK Aydınlatma Metni</a>'ni okuduğunu kabul edersin.</p>
+        <button type="submit" class="{{ f.btn_cls }}">Hesap Oluştur</button>
+    </form>
+    <p class="text-sm text-slate-500 text-center">Zaten hesabın var mı? <a href="/login" class="{{ f.link_cls }}">Giriş Yap</a></p>
+{% endcall %}
+{% endblock %}

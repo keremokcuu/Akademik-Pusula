@@ -1,0 +1,113 @@
+{% extends 'layout.html' %}
+{% import '_kampus.html' as k with context %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ c['ad'] }}{% endblock %}
+{% set inp = "mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-normal" %}
+{% set lbl = "text-xs font-semibold text-slate-600" %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-6xl mx-auto w-full space-y-8">
+    <a href="/topluluklar" class="text-xs font-bold text-slate-500 hover:text-teal-700">← Topluluklar</a>
+
+    {% if c['is_demo'] %}
+    <div class="rounded-xl px-4 py-3 text-sm border bg-amber-50 border-amber-200 text-amber-900 flex items-center gap-2">{{ icon('warning', 'w-4 h-4 shrink-0') }}<span>Bu bir <b>örnek</b> topluluktur; bölümün nasıl görüneceğini göstermek için eklendi. Kişiler ve üniversite gerçek değildir.</span></div>
+    {% endif %}
+    {% if c['durum'] == 'bekliyor' %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-amber-50 border-amber-200 text-amber-900">Bu topluluk yönetici onayı bekliyor. Onaylanana kadar yalnızca sen (ve site yöneticisi) görebilir.</div>
+    {% elif c['durum'] == 'reddedildi' %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800">Bu topluluk onaylanmadı. Neden: {{ c['red_nedeni'] }}</div>
+    {% endif %}
+    {{ k.flashes() }}
+
+    <section class="glass-card rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="h-28 bg-gradient-to-r {{ avatar_renk(c['ad']) }} relative overflow-hidden">
+            <div class="absolute -right-10 -top-14 w-56 h-56 rounded-full bg-white/10"></div>
+            <span class="absolute right-6 bottom-1 text-white/20">{{ icon('users', 'w-24 h-24') }}</span>
+        </div>
+        <div class="relative px-6 lg:px-8 pb-6 -mt-10 flex flex-col md:flex-row md:items-start gap-4 md:gap-5">
+            <span class="ring-4 ring-white rounded-3xl">{{ k.avatar(c['ad'], 'w-20 h-20 text-2xl rounded-3xl') }}</span>
+            <div class="flex-1 min-w-0 md:pt-12">
+                <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-800 leading-tight">{{ c['ad'] }}</h1>
+                <p class="text-sm text-slate-500 mt-1">{{ c['universite'] }} · <span class="font-semibold text-teal-700">{{ c['kategori'] }}</span> · {{ c['uye_sayisi'] }} üye</p>
+            </div>
+            <div class="flex gap-2 md:pt-12">
+                {% if c['durum'] == 'onaylandi' %}
+                {% if not user_name %}
+                <a href="/login?next=/topluluk/{{ c['slug'] }}" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">Katılmak için giriş yap</a>
+                {% elif rol %}
+                <span class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-teal-50 text-teal-700 border border-teal-200">{{ icon('check', 'w-4 h-4') }}{{ 'Yöneticisin' if rol == 'yonetici' else 'Üyesin' }}</span>
+                <form action="/topluluk/{{ c['slug'] }}/ayril" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-rose-600 border border-slate-200">Ayrıl</button></form>
+                {% else %}
+                <form action="/topluluk/{{ c['slug'] }}/katil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">{{ icon('plus', 'w-4 h-4') }}Katıl</button></form>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-6">
+            {% if rol == 'yonetici' and c['durum'] == 'onaylandi' %}
+            <details id="paylas" class="glass-card rounded-2xl border border-teal-200 shadow-sm group/p scroll-mt-24">
+                <summary class="cursor-pointer list-none p-5 flex items-center gap-3 font-extrabold text-slate-800">
+                    <span class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center">{{ icon('plus', 'w-5 h-5') }}</span>Yeni paylaşım
+                    <span class="ml-auto text-xs font-semibold text-slate-400">Etkinlik · Proje/Takım çağrısı · Duyuru</span>
+                </summary>
+                <form action="/topluluk/{{ c['slug'] }}/gonderi" method="POST" enctype="multipart/form-data" class="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <label class="{{ lbl }}">Tür
+                        <select name="tur" class="{{ inp }}">{% for key, ad in tur_adlari.items() %}<option value="{{ key }}">{{ ad }}</option>{% endfor %}</select></label>
+                    <label class="{{ lbl }}">Tarih <span class="font-normal text-slate-400">(etkinlik günü / son başvuru; duyuruda boş)</span>
+                        <input type="date" name="tarih" min="{{ today }}" class="{{ inp }}"></label>
+                    <label class="md:col-span-2 {{ lbl }}">Başlık
+                        <input name="baslik" required minlength="5" maxlength="150" placeholder="örn. TEKNOFEST İHA takımımıza yazılımcı arıyoruz" class="{{ inp }}"></label>
+                    <label class="md:col-span-2 {{ lbl }}">Açıklama
+                        <textarea name="icerik" required minlength="20" maxlength="3000" rows="5" placeholder="Ne, kimler için, nasıl katılınır? Proje çağrısında hangi becerileri aradığınızı yazın." class="{{ inp }}"></textarea></label>
+                    <label class="{{ lbl }}">Yer <span class="font-normal text-slate-400">(isteğe bağlı)</span>
+                        <input name="yer" maxlength="120" placeholder="örn. Mühendislik Fakültesi B-201 / Çevrim içi" class="{{ inp }}"></label>
+                    <label class="{{ lbl }}">Kayıt / başvuru bağlantısı <span class="font-normal text-slate-400">(isteğe bağlı)</span>
+                        <input type="url" name="link" placeholder="https://" class="{{ inp }}"></label>
+                    <label class="md:col-span-2 {{ lbl }}">Görsel <span class="font-normal text-slate-400">(isteğe bağlı; afiş vb., JPG/PNG/WEBP, 5 MB)</span>
+                        <input type="file" name="gorsel" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-slate-100 file:text-slate-700 file:font-semibold"></label>
+                    <div class="md:col-span-2"><button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Paylaş</button></div>
+                </form>
+            </details>
+            {% endif %}
+
+            <nav class="flex flex-wrap gap-2" aria-label="Paylaşım türü">
+                {% for key, label in [('', 'Tümü'), ('etkinlik', 'Etkinlikler'), ('proje', 'Proje / Takım'), ('duyuru', 'Duyurular')] %}
+                <a href="/topluluk/{{ c['slug'] }}{% if key %}?tur={{ key }}{% endif %}" class="px-3 py-1.5 rounded-full text-sm font-bold border {{ 'bg-teal-600 text-white border-teal-600' if (tur or '') == key else 'bg-white text-slate-600 border-slate-200 hover:border-teal-400' }}">{{ label }}</a>
+                {% endfor %}
+            </nav>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {% for p in posts %}{{ k.post_card(p, show_community=False) }}
+                {% else %}
+                <div class="md:col-span-2 glass-card rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">Henüz paylaşım yok.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <aside class="space-y-6">
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-2">
+                <h2 class="font-extrabold text-slate-800">Hakkında</h2>
+                <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ c['aciklama'] }}</p>
+            </section>
+            <section id="uyeler" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3 scroll-mt-24">
+                <h2 class="font-extrabold text-slate-800">Üyeler <span class="text-slate-400 text-sm">({{ members|length }})</span></h2>
+                <ul class="space-y-2">
+                    {% for m in members[:30] %}
+                    <li class="flex items-center gap-3">
+                        {{ k.avatar(m['ad_soyad'], 'w-8 h-8 text-[11px] rounded-full') }}
+                        <span class="flex-1 min-w-0"><span class="block text-sm font-semibold text-slate-700 truncate">{{ m['ad_soyad'] }}</span>
+                        <span class="block text-[11px] text-slate-400 truncate">{{ m['bolum'] or 'Öğrenci' }}</span></span>
+                        {% if m['rol'] == 'yonetici' %}<span class="text-[10px] font-bold uppercase text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">Yönetici</span>
+                        {% elif rol == 'yonetici' %}
+                        <form action="/topluluk/{{ c['slug'] }}/uye/{{ m['user_id'] }}/yonetici" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-[11px] font-bold text-slate-400 hover:text-teal-700">Yönetici yap</button></form>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </aside>
+    </div>
+</div>
+{% endblock %}
