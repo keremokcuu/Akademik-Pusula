@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    {% include '_head.html' %}
+    <title>Kaydedilenler | Akademik Pusula</title>
+</head>
+<body class="text-slate-800 antialiased flex flex-col h-screen overflow-hidden">
+
+
+    <!-- SAĞ İÇERİK -->
+    {% include '_navbar.html' %}
+<div class="flex flex-1 min-h-0">
+{% include '_sidebar.html' %}
+<main class="flex-1 min-w-0 flex flex-col overflow-y-auto"><div class="p-6 lg:p-12 max-w-7xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-8 border-b border-slate-200 pb-4">
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Kaydettiğim Fırsatlar</h1>
+            </div>
+
+            <div id="saved-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+        </div>
+        {% include '_footer.html' %}
+    </main>
+</div>
+    <script>
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('hidden');
+            document.getElementById('dropdownArrow').classList.toggle('rotate-180');
+        }
+        function getSavedOpps() { return JSON.parse(localStorage.getItem('savedOpps') || '[]'); }
+
+        function todayIso() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+        function cardHtml(opp, expired) {
+            let tagsHtml = '';
+            if (opp.tags) {
+                opp.tags.split(',').forEach(tag => {
+                    if (tag.trim()) tagsHtml += `<span class="bg-slate-100/60 text-slate-600 px-2.5 py-0.5 rounded-md text-xs font-semibold border border-slate-200/60">#${esc(tag.trim())}</span>`;
+                });
+            }
+            const dateBadge = expired
+                ? `<span class="text-slate-500 font-bold text-xs bg-slate-100 px-2.5 py-1 rounded-lg">Süresi doldu: ${esc(trDate(opp.deadline))}</span>`
+                : `<span class="text-rose-500 font-bold text-xs bg-rose-50 px-2.5 py-1 rounded-lg">Son Gün: ${esc(trDate(opp.deadline))}</span>`;
+            const action = expired
+                ? (opp.id ? `<a href="/ilan/${Number(opp.id)}" class="text-slate-500 hover:text-teal-700 font-semibold text-xs underline">Detay</a>` : '')
+                : (opp.id ? `<a href="/ilan/${Number(opp.id)}" class="bg-slate-50 hover:bg-teal-600 hover:text-white text-teal-700 font-bold px-4 py-2 rounded-xl text-xs transition-all border border-slate-200">Başvur</a>` : '');
+            return `
+                <div class="glass-card p-6 rounded-2xl shadow-sm border border-slate-200/80 ${expired ? 'opacity-75' : 'hover:shadow-xl hover:border-teal-500'} transition-all duration-300 group flex flex-col relative">
+                    <button data-title="${esc(opp.title)}" data-id="${opp.id == null ? '' : Number(opp.id)}" onclick="removeSaved(this)" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-teal-600 text-white flex items-center justify-center transition-all shadow-sm cursor-pointer" title="Kayıttan Çıkar">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                    </button>
+                    <div class="flex justify-between items-start mb-4 pr-10">
+                        <span class="bg-teal-50 text-teal-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-200">${esc(opp.kategori)}</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 leading-snug">${esc(opp.title)}</h3>
+                    <div class="flex flex-wrap gap-1.5 mb-6">${tagsHtml}</div>
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100/80">${dateBadge}${action}</div>
+                </div>`;
+        }
+
+        function renderSavedOpps() {
+            const saved = getSavedOpps();
+            const container = document.getElementById('saved-container');
+            document.getElementById('saved-count').innerText = saved.length;
+
+            if (saved.length === 0) {
+                container.className = '';
+                container.innerHTML = `<div class="text-slate-500 p-12 rounded-2xl text-center border border-slate-200 bg-white font-medium text-lg">Henüz kaydedilmiş bir ilanınız bulunmuyor.</div>`;
+                return;
+            }
+            const today = todayIso();
+            const active = saved.filter(o => !o.deadline || o.deadline >= today);
+            const expired = saved.filter(o => o.deadline && o.deadline < today);
+            const grid = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6';
+            container.className = '';
+            let html = '';
+            if (active.length) html += `<div class="${grid}">${active.map(o => cardHtml(o, false)).join('')}</div>`;
+            else html += `<div class="text-slate-500 p-8 rounded-2xl text-center border border-slate-200 bg-white font-medium">Süresi dolmamış kayıtlı ilanınız yok.</div>`;
+            if (expired.length) {
+                html += `<h2 class="text-xl font-bold text-slate-600 mt-12 mb-1">Süresi dolanlar</h2>
+                         <p class="text-sm text-slate-400 mb-5">Başvuru süresi geçmiş kayıtların. Başvuru yapılamaz; istersen listeden çıkarabilirsin.</p>
+                         <div class="${grid}">${expired.map(o => cardHtml(o, true)).join('')}</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function removeSaved(btn) {
+            const title = btn.dataset.title, id = parseInt(btn.dataset.id, 10);
+            const saved = getSavedOpps().filter(item => item.title !== title);
+            localStorage.setItem('savedOpps', JSON.stringify(saved));
+            // Girişliyse hesaptan da sil; yoksa bir sonraki eşitleme geri getirir.
+            if (window.AP_LOGGED_IN && Number.isInteger(id)) {
+                fetch('/api/kaydet/' + id + '/kaldir', { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRF-Token': window.AP_CSRF } }).catch(function () {});
+            }
+            renderSavedOpps();
+        }
+
+        window.onload = renderSavedOpps;
+    </script>
+</body>
+</html>

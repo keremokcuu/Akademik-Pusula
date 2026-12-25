@@ -1,0 +1,291 @@
+[
+  {
+    "slug": "tubitak-2209a",
+    "ad": "TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri",
+    "kurum": "TÜBİTAK BİDEB",
+    "kisaltma": "TÜBİTAK",
+    "kategori": "Burs & Devlet Desteği",
+    "resmi_url": "https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2209-a/icerik-basvuru-tarihleri",
+    "izle_url": "https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2209-a/icerik-basvuru-tarihleri",
+    "aylar": [
+      10,
+      11
+    ],
+    "tahmini": false,
+    "etiketler": "TÜBİTAK, Araştırma, Lisans, Tüm Bölümler",
+    "aciklama": "Ön lisans ve lisans öğrencilerinin bir akademik danışmanla hazırladığı araştırma projelerine destek. 2025 çağrısı 13 Ekim-19 Kasım, 2026 çağrısı 7 Ekim-23 Kasım arasındaydı."
+  },
+  {
+    "slug": "tubitak-2209b",
+    "ad": "TÜBİTAK 2209-B Sanayiye Yönelik Araştırma Projeleri",
+    "kurum": "TÜBİTAK BİDEB",
+    "kisaltma": "TÜBİTAK",
+    "kategori": "Burs & Devlet Desteği",
+    "resmi_url": "https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2209-b/icerik-basvuru-tarihleri",
+    "izle_url": "https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2209-b/icerik-basvuru-tarihleri",
+    "aylar": [
+      10,
+      11
+    ],
+    "tahmini": false,
+    "etiketler": "TÜBİTAK, Sanayi, Lisans, Mühendislik, Araştırma",
+    "aciklama": "Lisans son sınıf öğrencilerinin bir sanayi kuruluşuyla birlikte yürüttüğü bitirme projelerine destek. 2026 çağrısı 2209-A ile aynı takvimde (7 Ekim-11 Kasım) açıldı."
+  },
+  {
+    "slug": "tubitak-2205",
+    "ad": "TÜBİTAK 2205 Lisans Burs Programı",
+    "kurum": "TÜBİTAK BİDEB",
+    "kisaltma": "TÜBİTAK",
+    "kategori": "Burs & Devlet Desteği",
+    "resmi_url": "https://tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2205/icerik-basvuru-tarihleri",
+    "izle_url": "https://tubitak.gov.tr/tr/burslar/lisans/burs-programlari/2205/icerik-basvuru-tarihleri",
+    "aylar": [
+      3,
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "TÜBİTAK, Burs, Lisans, YKS",
+    "aciklama": "YKS'de ilk 25.000'e girerek yerleşenler ile olimpiyat ve proje yarışması derecelilerine burs. 2026'da iki çağrı açıldı: 2-24 Mart ve 5-27 Ekim."
+  },
+  {
+    "slug": "ulusal-staj-programi",
+    "ad": "Ulusal Staj Programı",
+    "kurum": "İŞKUR / Cumhurbaşkanlığı",
+    "kisaltma": "İŞKUR",
+    "kategori": "Staj & Kamu",
+    "resmi_url": "https://ulusalstajprogrami.iskur.gov.tr",
+    "izle_url": "https://ulusalstajprogrami.iskur.gov.tr",
+    "aylar": [
+      10,
+      11,
+      12
+    ],
+    "tahmini": false,
+    "etiketler": "İŞKUR, Kamu, Ulusal Staj, Tüm Bölümler",
+    "aciklama": "Kamu ve özel sektörde yaz stajı. 2026 dönemi 6 Ocak-31 Mart'ta, 2027 dönemi ise öne çekilerek 26 Ekim-14 Aralık 2026'da alındı. Takvim yıldan yıla değişebiliyor."
+  },
+  {
+    "slug": "teknofest",
+    "ad": "TEKNOFEST Teknoloji Yarışmaları",
+    "kurum": "T3 Vakfı / Sanayi ve Teknoloji Bakanlığı",
+    "kisaltma": "TEKNOFEST",
+    "kategori": "Yarışma",
+    "resmi_url": "https://www.teknofest.org",
+    "izle_url": "https://www.teknofest.org",
+    "aylar": [
+      1,
+      2
+    ],
+    "tahmini": false,
+    "etiketler": "TEKNOFEST, Takım, Mühendislik, Yazılım",
+    "aciklama": "Onlarca kategoride takım yarışması. 2026'da başvurular 15 Ocak'ta açıldı, 20 Şubat'tan 28 Şubat'a uzatıldı. Bazı yarışmaların (örn. Mesleki Yetenek) takvimi farklıdır."
+  },
+  {
+    "slug": "kyk-burs-kredi",
+    "ad": "KYK Burs ve Öğrenim Kredisi",
+    "kurum": "Gençlik ve Spor Bakanlığı (KYGM)",
+    "kisaltma": "GSB",
+    "kategori": "Burs & Devlet Desteği",
+    "resmi_url": "https://www.turkiye.gov.tr/kyk-krediburs-basvurusu",
+    "izle_url": "https://kygm.gsb.gov.tr",
+    "aylar": [
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "KYK, GSB, Burs, Kredi, Tüm Bölümler",
+    "aciklama": "Devletin karşılıksız bursu ve geri ödemeli öğrenim kredisi. Başvuru e-Devlet'ten yapılır; 2025'te 13 Ekim'de, 2026'da 12-16 Ekim arasında alındı."
+  },
+  {
+    "slug": "vgm-burs",
+    "ad": "Vakıflar Genel Müdürlüğü Yükseköğrenim Bursu",
+    "kurum": "Vakıflar Genel Müdürlüğü",
+    "kisaltma": "VGM",
+    "kategori": "Burs & Devlet Desteği",
+    "resmi_url": "https://burs.vgm.gov.tr",
+    "izle_url": "https://burs.vgm.gov.tr",
+    "aylar": [
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "VGM, Burs, İhtiyaç",
+    "aciklama": "İhtiyaç sahibi üniversite öğrencilerine karşılıksız burs. 2025 başvuruları 21-31 Ekim arasındaydı."
+  },
+  {
+    "slug": "tev-universite",
+    "ad": "Türk Eğitim Vakfı (TEV) Üniversite Eğitim Bursu",
+    "kurum": "Türk Eğitim Vakfı",
+    "kisaltma": "TEV",
+    "kategori": "Burs & Vakıf",
+    "resmi_url": "https://www.tev.org.tr",
+    "izle_url": "https://www.tev.org.tr",
+    "aylar": [
+      9,
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "TEV, Burs, Vakıf",
+    "aciklama": "Başarılı ve maddi desteğe ihtiyacı olan öğrencilere dokuz ay karşılıksız burs. 2025'te 15 Eylül-9 Ekim, 2026'da 14 Eylül-8 Ekim arasında başvuru alındı."
+  },
+  {
+    "slug": "jean-monnet",
+    "ad": "Jean Monnet Burs Programı",
+    "kurum": "AB Başkanlığı / AB Türkiye Delegasyonu",
+    "kisaltma": "AB",
+    "kategori": "Burs & Yurt Dışı",
+    "resmi_url": "https://www.jeanmonnet.org.tr",
+    "izle_url": "https://www.jeanmonnet.org.tr",
+    "aylar": [
+      9,
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "AB, Yurt Dışı, Yüksek Lisans, Lisans Son Sınıf",
+    "aciklama": "AB ülkelerinde AB müktesebatıyla ilgili yüksek lisans ve araştırma bursu. Lisans son sınıf öğrencileri de başvurabilir. Son başvuru 2025'te 4 Kasım, 2026'da 27 Ekim'di."
+  },
+  {
+    "slug": "chevening",
+    "ad": "Chevening Türkiye Yüksek Lisans Bursu",
+    "kurum": "Birleşik Krallık Hükümeti",
+    "kisaltma": "CHEVENING",
+    "kategori": "Burs & Yurt Dışı",
+    "resmi_url": "https://www.chevening.org",
+    "izle_url": "",
+    "aylar": [
+      8,
+      9,
+      10
+    ],
+    "tahmini": false,
+    "etiketler": "İngiltere, Yurt Dışı, Yüksek Lisans",
+    "aciklama": "Birleşik Krallık'ta bir yıllık yüksek lisans bursu; iş deneyimi şartı vardır. 2027/28 dönemi başvuruları 4 Ağustos-6 Ekim 2026 arasındaydı."
+  },
+  {
+    "slug": "erasmus",
+    "ad": "Erasmus+ Öğrenim ve Staj Hareketliliği",
+    "kurum": "Türkiye Ulusal Ajansı / üniversiteler",
+    "kisaltma": "ERASMUS+",
+    "kategori": "Gönüllülük & Değişim",
+    "resmi_url": "https://www.ua.gov.tr",
+    "izle_url": "",
+    "aylar": [
+      2,
+      3
+    ],
+    "tahmini": true,
+    "etiketler": "Erasmus, Avrupa, Değişim, Burs, Yurt Dışı, Tüm Bölümler",
+    "aciklama": "Avrupa'da bir veya iki dönem öğrenim ya da staj. Başvuruyu her üniversitenin uluslararası ilişkiler ofisi kendi takvimiyle alır; tarihler üniversiteye göre değişir."
+  },
+  {
+    "slug": "google-summer-of-code",
+    "ad": "Google Summer of Code",
+    "kurum": "Google",
+    "kisaltma": "GOOGLE",
+    "kategori": "Staj & Yazılım",
+    "resmi_url": "https://summerofcode.withgoogle.com",
+    "izle_url": "https://summerofcode.withgoogle.com",
+    "aylar": [
+      3,
+      4
+    ],
+    "tahmini": true,
+    "etiketler": "Yazılım, Açık Kaynak, Uzaktan, Ücretli",
+    "aciklama": "Açık kaynak projelerde mentorluk eşliğinde ücretli yaz programı. Katılımcı başvuruları genelde Mart-Nisan'da alınır."
+  },
+  {
+    "slug": "sabanci-vakfi-burs",
+    "ad": "Sabancı Vakfı Burs Programı",
+    "kurum": "Sabancı Vakfı",
+    "kisaltma": "SABANCI",
+    "kategori": "Burs & Vakıf",
+    "resmi_url": "https://www.sabancivakfi.org",
+    "izle_url": "",
+    "aylar": [
+      9,
+      10
+    ],
+    "tahmini": true,
+    "etiketler": "Vakıf, Burs",
+    "aciklama": "Vakfın üniversite öğrencilerine verdiği karşılıksız burs. Başvuru dönemi ve kontenjan yıllara göre değişir."
+  },
+  {
+    "slug": "aselsan-staj",
+    "ad": "ASELSAN Staj Programları",
+    "kurum": "ASELSAN",
+    "kisaltma": "ASELSAN",
+    "kategori": "Staj & Savunma Sanayii",
+    "resmi_url": "https://www.aselsan.com",
+    "izle_url": "",
+    "aylar": [
+      1,
+      2,
+      3
+    ],
+    "tahmini": true,
+    "etiketler": "Savunma Sanayii, Mühendislik, Yazılım",
+    "aciklama": "Zorunlu ve gönüllü yaz stajları. Savunma sanayii şirketleri yaz stajı başvurularını çoğunlukla kış aylarında alır; bir kısmı Ulusal Staj Programı üzerinden yapılır."
+  },
+  {
+    "slug": "baykar-staj",
+    "ad": "Baykar Staj Programları",
+    "kurum": "Baykar",
+    "kisaltma": "BAYKAR",
+    "kategori": "Staj & Savunma Sanayii",
+    "resmi_url": "https://baykartech.com",
+    "izle_url": "",
+    "aylar": [
+      1,
+      2,
+      3
+    ],
+    "tahmini": true,
+    "etiketler": "Savunma Sanayii, Havacılık, Mühendislik",
+    "aciklama": "Yaz stajları ve dönem içi staj programları. Tarihler her yıl şirketin kariyer sayfasında duyurulur."
+  },
+  {
+    "slug": "tusas-staj",
+    "ad": "TUSAŞ Staj Programları",
+    "kurum": "Türk Havacılık ve Uzay Sanayii",
+    "kisaltma": "TUSAŞ",
+    "kategori": "Staj & Savunma Sanayii",
+    "resmi_url": "https://www.tusas.com",
+    "izle_url": "",
+    "aylar": [
+      1,
+      2,
+      3
+    ],
+    "tahmini": true,
+    "etiketler": "Savunma Sanayii, Havacılık, Mühendislik",
+    "aciklama": "Zorunlu yaz stajları ve uzun dönem staj programları."
+  },
+  {
+    "slug": "roketsan-staj",
+    "ad": "ROKETSAN Staj Programları",
+    "kurum": "ROKETSAN",
+    "kisaltma": "ROKETSAN",
+    "kategori": "Staj & Savunma Sanayii",
+    "resmi_url": "https://www.roketsan.com.tr",
+    "izle_url": "",
+    "aylar": [
+      1,
+      2,
+      3
+    ],
+    "tahmini": true,
+    "etiketler": "Savunma Sanayii, Mühendislik",
+    "aciklama": "Zorunlu yaz stajları. Başvuru dönemi şirketin kariyer sayfasında duyurulur."
+  },
+  {
+    "slug": "avrupa-dayanisma-birligi",
+    "ad": "Avrupa Dayanışma Birliği (Gönüllülük)",
+    "kurum": "Avrupa Komisyonu / Türkiye Ulusal Ajansı",
+    "kisaltma": "ESC",
+    "kategori": "Gönüllülük & Değişim",
+    "resmi_url": "https://youth.europa.eu/solidarity_en",
+    "izle_url": "",
+    "aylar": [],
+    "tahmini": true,
+    "etiketler": "Gönüllülük, Avrupa, Yurt Dışı, Gençlik, Tüm Bölümler",
+    "aciklama": "Gençler için Avrupa'da gönüllülük ve dayanışma projeleri. Katılım koşulları ve başvuru yolu resmî portalda; yaş sınırı ve Türkiye'den katılım şartlarını başvurmadan önce resmî sayfadan doğrula."
+  }
+]

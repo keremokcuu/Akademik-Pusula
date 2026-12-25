@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block title %}Sıkça Sorulan Sorular{% endblock %}
+{% block header_label %}Sıkça Sorulan Sorular{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-8">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Sıkça Sorulan Sorular</h1>
+        <p class="text-slate-500 mt-2">Bir soruya tıklayarak ayrıntılı yanıtı okuyabilirsin.</p>
+    </div>
+    <div class="space-y-3">
+        {% for f in faqs %}
+        <a href="/sss/{{ f.slug }}" class="block glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 hover:shadow-md hover:border-teal-300 transition">
+            <h2 class="font-extrabold text-slate-800">{{ f.question }}</h2>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">{{ f.short }}</p>
+            <span class="text-xs font-bold text-teal-700 mt-2 inline-block">Ayrıntılı yanıt →</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

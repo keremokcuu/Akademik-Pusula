@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block title %}{{ ev['title'] }}{% endblock %}
+{% block header_label %}Etkinlik Detayı{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-4xl mx-auto w-full space-y-8">
+    <a href="/etkinlikler" class="text-xs font-bold text-slate-500 hover:text-teal-700">← Etkinliklere dön</a>
+    <section class="logo-palette-gradient rounded-3xl p-8 lg:p-10 text-white shadow-lg">
+        <span class="bg-white/20 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-white/20">{{ ev['category'] or 'Etkinlik' }}</span>
+        <h1 class="mt-4 text-2xl lg:text-4xl font-extrabold leading-tight">{{ ev['title'] }}</h1>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-teal-50 text-sm font-medium">
+            <span><strong>{{ ev['date']|tarih }}</strong>{% if left is not none %} · {% if left < 0 %}sona erdi{% elif left == 0 %}bugün{% else %}{{ left }} gün sonra{% endif %}{% endif %}</span>
+            {% if ev['location'] %}<span>{{ ev['location'] }}</span>{% endif %}
+        </div>
+    </section>
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
+        <h2 class="text-lg font-extrabold text-slate-800">Etkinlik hakkında</h2>
+        <p class="text-slate-600 leading-relaxed">{{ ev['description'] or 'Bu etkinlik için ayrıntılı açıklama eklenmemiş.' }}</p>
+        {% if ev['tags'] %}<div class="flex flex-wrap gap-1.5 pt-2">
+            {% for tag in ev['tags'].split(',') %}{% if tag.strip() %}<span class="bg-slate-100/60 text-slate-600 px-2.5 py-0.5 rounded-md text-xs font-semibold border border-slate-200/60">#{{ tag.strip() }}</span>{% endif %}{% endfor %}
+        </div>{% endif %}
+        {% if ev['is_demo'] %}<p class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">Örnek veri. Gerçek bir etkinlik olmayabilir; katılmadan önce resmî kaynaktan doğrulayın.</p>{% endif %}
+    </section>
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6">
+        {% if link_ok %}
+        <a href="{{ ev['link'] }}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow">Resmî sayfaya git / kayıt ol </a>
+        {% else %}
+        <p class="text-sm text-slate-500">Bu etkinlik için resmî bağlantı eklenmedi.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

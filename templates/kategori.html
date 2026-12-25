@@ -1,0 +1,201 @@
+{% from '_bolum_sec.html' import bolum_sec %}
+{% import '_kapak.html' as kapak with context %}
+{% from '_rozet.html' import rozet %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    {% include '_head.html' %}
+    <script src="{{ url_for('static', filename='bolum_sec.js') }}" defer></script>
+    <title>{{ title }} | Akademik Pusula</title>
+</head>
+<body class="text-slate-800 antialiased flex flex-col h-screen overflow-hidden">
+
+
+    <!-- SAĞ İÇERİK -->
+    {% include '_navbar.html' %}
+<div class="flex flex-1 min-h-0">
+{% include '_sidebar.html' %}
+<main class="flex-1 min-w-0 flex flex-col overflow-y-auto">
+
+        <div class="p-6 lg:p-12 max-w-7xl mx-auto w-full space-y-8">
+            
+            <!-- BAŞLIK VE "... İLAN LİSTELENİYOR" SAYACI -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+                <div>
+                    <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">{{ title }}</h1>
+                    <p class="text-slate-500 text-sm mt-1">Üniversite öğrencileri için filtrelenmiş aktif ilan arşivi.</p>
+                </div>
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-4 py-2 rounded-xl border border-teal-200 shadow-2xs self-start md:self-auto">
+                    {{ opps|length }}{% if filtered %} / {{ total }}{% endif %} İlan Listeleniyor
+                </span>
+                {% if active == "gecmis" %}<a href="/tum-firsatlar" class="text-xs font-bold text-slate-600 underline self-start md:self-auto">← Aktif ilanlara dön</a>{% else %}<a href="/gecmis" class="text-xs font-bold text-slate-600 underline self-start md:self-auto">Geçmiş ilanlar →</a>{% endif %}
+            </div>
+
+            <!-- FİLTRELEME ÇUBUĞU (ARAMA + A'DAN Z'YE BÖLÜM SEÇİMİ) -->
+            {% set base_url = {'tum': '/tum-firsatlar', 'staj': '/stajlar', 'burs': '/burslar', 'yarisma': '/yarismalar', 'gonulluluk': '/gonulluluk', 'gecmis': '/gecmis'}[active] %}
+            <form method="GET" action="{{ base_url }}" class="glass-card p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:flex-wrap gap-3">
+                <div class="relative {{ 'md:basis-[calc(50%-0.375rem)]' if bolum_filter else 'md:flex-1' }}">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></span>
+                    <input type="text" name="search" value="{{ search_val or '' }}" placeholder="İlan, kurum veya konu arayın (Örn: Python, TÜBİTAK, hukuk)..." 
+                           class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 font-medium">
+                </div>
+                
+                {% if bolum_filter %}
+                <div class="w-full md:basis-[calc(50%-0.375rem)]">
+                    {{ bolum_sec(bolum_gruplari, selected_bolum) }}
+                </div>
+                {% endif %}
+                {% if alanlar %}
+                <div class="w-full md:w-56 {{ 'md:flex-1' if bolum_filter else '' }}">
+                    <select name="alan" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 font-medium cursor-pointer">
+                        <option value="">Tüm alanlar</option>
+                        {% for a in alanlar %}<option value="{{ a }}" {% if selected_alan == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                {% if show_sure %}
+                <div class="w-full md:w-48 {{ 'md:flex-1' if bolum_filter else '' }}">
+                    <select name="sure" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 font-medium cursor-pointer">
+                        <option value="">Tüm süreler</option>
+                        <option value="7" {% if selected_sure == '7' %}selected{% endif %}>7 gün içinde bitenler</option>
+                        <option value="30" {% if selected_sure == '30' %}selected{% endif %}>30 gün içinde bitenler</option>
+                        <option value="90" {% if selected_sure == '90' %}selected{% endif %}>90 gün içinde bitenler</option>
+                    </select>
+                </div>
+                {% endif %}
+                <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow-sm cursor-pointer">
+                    Filtrele 
+                </button>
+                {% if filtered %}<a href="{{ base_url }}" class="px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 text-center">Temizle</a>{% endif %}
+            </form>
+
+            <!-- İLANLAR GRID -->
+            {% if opps %}
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {% for opp in opps %}
+                    <div onclick="location.href='/ilan/{{ opp[0] }}'" 
+                         class="glass-card p-6 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-teal-500 transition-all duration-300 group flex flex-col relative cursor-pointer">
+                        
+                        {{ kapak.kart(opp) }}
+                        <button onclick="event.stopPropagation(); toggleSave(this, '{{ opp[1]|e }}', '{{ opp[2]|e }}', '{{ opp[3]|e }}', '{{ opp[5]|e }}', {{ opp[0] }})" 
+                                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur text-white flex items-center justify-center transition-all shadow-sm save-btn kapak-btn cursor-pointer z-10" title="Kaydet">
+                            <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                        </button>
+
+                        <div class="flex justify-between items-start mb-4 pr-10">
+                            <div class="flex flex-wrap items-center gap-2"><span class="bg-teal-50 text-teal-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-200">{{ opp[2] }}</span>{{ rozet(opp) }}</div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 group-hover:text-teal-700 transition-colors leading-snug">{{ opp[1] }}</h3>
+                        
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                        {% if opp[5] %}
+                            {% for tag in opp[5].split(',') %}
+                                <span class="bg-slate-100/60 text-slate-600 px-2.5 py-0.5 rounded-md text-xs font-semibold border border-slate-200/60">#{{ tag.strip() }}</span>
+                            {% endfor %}
+                        {% endif %}
+                        </div>
+
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100/80">
+                            <span class="deadline-badge font-bold text-xs flex items-center gap-1 px-2.5 py-1 rounded-lg" data-deadline="{{ opp[3] }}">
+                                Son Gün: {{ opp[3]|tarih }}
+                            </span>
+                            {% if active == 'gecmis' %}
+                            <span class="text-xs font-bold text-slate-400">Süresi doldu</span>
+                            {% else %}
+                            <button onclick="event.stopPropagation(); location.href='/ilan/{{ opp[0] }}'" 
+                                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-sm">
+                                Başvur
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-card text-slate-500 p-12 rounded-2xl text-center border border-slate-200 font-medium text-lg shadow-sm">
+                    {% if filtered %}Bu filtrelere uyan ilan bulunamadı. <a href="{{ base_url }}" class="text-teal-700 underline">Filtreleri temizle</a>{% else %}Şu an listelenecek ilan yok.{% endif %}
+                </div>
+            {% endif %}
+        </div>
+        {% include '_footer.html' %}
+    </main>
+</div>
+    <!-- MODAL -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden items-center justify-center z-50 p-4 transition-all duration-300">
+        <div class="bg-white rounded-[2.5rem] max-w-2xl w-full shadow-2xl border border-slate-100 relative overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="logo-palette-gradient p-8 text-white relative flex flex-col justify-between">
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-all cursor-pointer backdrop-blur-sm">✕</button>
+                <div class="flex flex-wrap items-center gap-3 mb-4 relative z-10">
+                    <span id="modalCategory" class="bg-white/20 backdrop-blur-md text-teal-100 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-white/20"></span>
+                    <span id="modalDeadlineBadge" class="bg-amber-400 text-slate-900 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm"></span>
+                </div>
+                <h2 id="modalTitle" class="text-2xl lg:text-3xl font-extrabold text-white leading-tight relative z-10"></h2>
+            </div>
+            <div class="p-8 overflow-y-auto space-y-6 flex-1 bg-gradient-to-b from-slate-50/50 to-white">
+                <p id="modalDescription" class="text-slate-600 text-base leading-relaxed whitespace-pre-line font-light"></p>
+            </div>
+            <div class="p-6 bg-white border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-400">Akademik Pusula</span>
+                <a href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-2xl text-sm shadow-lg">Hemen Başvur </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('hidden');
+            document.getElementById('dropdownArrow').classList.toggle('rotate-180');
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date(new Date().toDateString());
+            document.querySelectorAll('.deadline-badge').forEach(badge => {
+                const deadlineStr = badge.getAttribute('data-deadline');
+                const diffDays = Math.ceil((new Date(deadlineStr + 'T00:00:00') - today) / (1000 * 60 * 60 * 24));
+                if (diffDays <= 7 && diffDays >= 0) {
+                    badge.classList.remove('bg-rose-50', 'text-rose-500');
+                    badge.classList.add('bg-red-100', 'text-red-600', 'animate-pulse');
+                    badge.innerHTML = `Kritik: Son Gün ${trDate(deadlineStr)}`;
+                } else if (diffDays < 0) { badge.classList.add('bg-slate-100', 'text-slate-500'); badge.innerHTML = `Süresi doldu: ${trDate(deadlineStr)}`; }
+                else { badge.classList.add('bg-rose-50', 'text-rose-500'); }
+            });
+        });
+        function openModal(title, kategori, deadline, tags, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCategory').innerText = kategori;
+            const deadlineBadge = document.getElementById('modalDeadlineBadge');
+            const diffDays = Math.ceil((new Date(deadline + 'T00:00:00') - new Date(new Date().toDateString())) / (1000 * 60 * 60 * 24));
+            if (diffDays <= 7 && diffDays >= 0) {
+                deadlineBadge.className = "bg-rose-500 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm animate-pulse";
+                deadlineBadge.innerHTML = `Kritik: Son Gün ${trDate(deadline)}`;
+            } else if (diffDays < 0) {
+                deadlineBadge.className = "bg-slate-300 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm";
+                deadlineBadge.innerHTML = `Süresi doldu: ${trDate(deadline)}`;
+            } else {
+                deadlineBadge.className = "bg-amber-400 text-slate-900 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm";
+                deadlineBadge.innerHTML = `Son Başvuru: ${trDate(deadline)}`;
+            }
+            document.getElementById('modalDescription').innerText = description || "Detaylı açıklama bulunmuyor.";
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+        function closeModal() { document.getElementById('detailModal').classList.remove('flex'); document.getElementById('detailModal').classList.add('hidden'); }
+        window.onclick = function(e) { if (e.target === document.getElementById('detailModal')) closeModal(); }
+        
+        function getSavedOpps() { return JSON.parse(localStorage.getItem('savedOpps') || '[]'); }
+        function updateSavedCount() { document.getElementById('saved-count').innerText = getSavedOpps().length; }
+        
+        window.onload = function() {
+            updateSavedCount();
+            const saved = getSavedOpps();
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                const match = btn.getAttribute('onclick').match(/'([^']+)'/);
+                if (match && saved.some(item => item.title === match[1])) {
+                    btn.classList.remove('bg-slate-100', 'text-slate-400', 'bg-black/25');
+                    btn.classList.add('bg-teal-600', 'text-white', 'shadow-md');
+                    btn.querySelector('svg').setAttribute('fill', 'currentColor');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

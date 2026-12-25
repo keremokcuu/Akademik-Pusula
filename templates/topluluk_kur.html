@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+{% import '_form.html' as f with context %}
+{% from '_icons.html' import icon %}
+{% block title %}Topluluk Kur{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 glass-card rounded-2xl border border-slate-200/80 shadow-sm p-7 space-y-5">
+        <div>
+            <h1 class="text-2xl font-extrabold text-slate-800">Topluluk kur</h1>
+            <p class="text-sm text-slate-500 mt-1">Üniversitendeki topluluğu ekle; etkinliklerinizi ve proje çağrılarınızı buradan duyurun.</p>
+        </div>
+        {% if error %}{{ f.alert(error, 'hata') }}{% endif %}
+        <form action="/topluluk/kur" method="POST" class="space-y-4">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <label class="{{ f.label_cls }}">Topluluk adı
+                <input name="ad" value="{{ form.ad }}" required minlength="3" maxlength="80" placeholder="örn. Robotik ve Otonom Sistemler Topluluğu" class="{{ f.input_cls }}"></label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="{{ f.label_cls }}">Üniversite
+                    <input name="universite" list="uni-listesi" autocomplete="off" value="{{ form.universite }}" required minlength="3" maxlength="120" class="{{ f.input_cls }}"></label>
+                    {% include '_uni_liste.html' %}
+                <label class="{{ f.label_cls }}">Alan
+                    <select name="kategori" class="{{ f.input_cls }}">{% for kt in kategoriler %}<option {% if kt == form.kategori %}selected{% endif %}>{{ kt }}</option>{% endfor %}</select></label>
+            </div>
+            <label class="{{ f.label_cls }}">Açıklama
+                <textarea name="aciklama" required minlength="20" maxlength="1000" rows="5" placeholder="Topluluk ne yapar, kimler katılabilir, ne sıklıkla etkinlik düzenler?" class="{{ f.input_cls }}">{{ form.aciklama }}</textarea></label>
+            <button type="submit" class="{{ f.btn_cls }}">Topluluğu oluştur</button>
+        </form>
+    </div>
+    <aside class="space-y-4">
+        <div class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <h2 class="font-extrabold text-slate-800 flex items-center gap-2">{{ icon('shield', 'w-5 h-5 text-teal-600') }}Nasıl işler?</h2>
+            <ol class="text-sm text-slate-600 space-y-2 list-decimal pl-5">
+                <li>Topluluğu kurarsın; sen onun yöneticisi olursun.</li>
+                <li>Site yöneticisi kısa bir kontrolden sonra onaylar. Onaya kadar topluluğu yalnızca sen görürsün.</li>
+                <li>Onaydan sonra etkinlik, proje/takım çağrısı ve duyuru paylaşabilir, üyeleri yönetici yapabilirsin.</li>
+            </ol>
+        </div>
+        <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900 space-y-1.5">
+            <p class="font-bold">Topluluk kuralları</p>
+            <p>Yalnızca gerçekten var olan topluluklar adına paylaş. Kişisel bilgi (telefon, adres) paylaşma; iletişim için resmî bağlantı kullan. Kurallara aykırı içerik kaldırılır.</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

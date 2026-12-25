@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block title %}İlanı Düzenle{% endblock %}
+{% block header_label %}Yönetim · İlanı düzenle{% endblock %}
+{% block content %}
+{% set inp = "mt-1.5 w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm font-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500" %}
+{% set lbl = "block text-sm font-semibold text-slate-700" %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-6">
+    <div>
+        <a href="{{ geri or '/yonetim/ilanlar' }}" class="text-sm font-bold text-teal-700 hover:underline">← İlan listesi</a>
+        <h1 class="text-3xl font-extrabold text-slate-800 mt-1">İlanı düzenle <span class="text-slate-400 text-xl">#{{ opp['id'] }}</span></h1>
+        <p class="text-sm text-slate-500 mt-1">
+            {% if opp['status'] == removed %}<strong class="text-rose-600">Bu ilan kaldırılmış durumda.</strong> {% endif %}
+            {% if opp['is_demo'] %}Örnek (demo) veri; gerçek bilgiyle değiştirirsen de "Örnek veri" rozeti kalır, bu yüzden gerçek ilanı ayrıca ekleyip örneği kaldırmak daha temizdir.{% else %}<a href="/ilan/{{ opp['id'] }}" class="text-teal-700 font-bold hover:underline">İlan sayfasını gör</a>{% endif %}
+        </p>
+    </div>
+    {% if error %}<div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800" role="alert">{{ error }}</div>{% endif %}
+    <form method="POST" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="geri" value="{{ geri }}">
+        <label class="md:col-span-2 {{ lbl }}">Başlık<input name="title" value="{{ form.title }}" required minlength="8" maxlength="200" class="{{ inp }}"></label>
+        <label class="{{ lbl }}">Kategori<input name="kategori" value="{{ form.kategori }}" required maxlength="80" placeholder="Burs & Devlet Desteği" class="{{ inp }}"></label>
+        <label class="{{ lbl }}">Son başvuru tarihi<input type="date" name="deadline" value="{{ form.deadline }}" required class="{{ inp }}">
+            <span class="block text-xs font-normal text-slate-400 mt-1">Geçmiş tarih yazarsan ilan "Geçmiş İlanlar"a taşınır.</span></label>
+        <label class="md:col-span-2 {{ lbl }}">Resmî başvuru bağlantısı<input type="url" name="link" value="{{ form.link }}" required maxlength="500" class="{{ inp }}"></label>
+        <label class="md:col-span-2 {{ lbl }}">Açıklama<textarea name="description" rows="10" maxlength="5000" class="{{ inp }}">{{ form.description }}</textarea></label>
+        <label class="{{ lbl }}">Etiketler <span class="font-normal text-slate-400">(virgülle)</span><input name="tags" value="{{ form.tags }}" maxlength="200" class="{{ inp }}"></label>
+        <label class="{{ lbl }}">En düşük not ortalaması <span class="font-normal text-slate-400">(4'lük, yoksa boş)</span><input name="min_gpa" value="{{ form.min_gpa }}" inputmode="decimal" placeholder="2.50" class="{{ inp }}"></label>
+        <label class="{{ lbl }}">Güvenilirlik rozeti
+            <select name="kaynak_turu" class="{{ inp }}">{% for k, ad in kaynaklar %}<option value="{{ k }}" {{ 'selected' if form.kaynak_turu == k }}>{{ ad }}</option>{% endfor %}</select></label>
+        <label class="flex items-start gap-2.5 text-sm text-slate-700 md:self-end pb-2.5">
+            <input type="checkbox" name="dogrulandi" value="1" class="mt-0.5 h-4 w-4 accent-teal-600">
+            <span><strong>Kaynağı bugün doğruladım</strong><br><span class="text-xs text-slate-500">Doğrulama tarihi bugüne ayarlanır ("45 günden eski" uyarısı sıfırlanır).</span></span></label>
+        <div class="md:col-span-2 flex flex-wrap gap-3 pt-2">
+            <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm cursor-pointer">Kaydet</button>
+            <a href="{{ geri or '/yonetim/ilanlar' }}" class="border border-slate-300 text-slate-700 font-bold px-6 py-2.5 rounded-xl text-sm hover:bg-slate-50">Vazgeç</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

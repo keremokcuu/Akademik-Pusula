@@ -1,0 +1,199 @@
+{
+ "yontem": "gemini",
+ "tarih": "2026-12-25",
+ "sonuclar": [
+  {
+   "profil": "Hukuk 3. sınıf",
+   "referans_sayisi": 3,
+   "oneriler": [],
+   "hata": "gemini: HTTP 503 {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "kesinlik5": null,
+   "anma8": 0.0,
+   "bos": true
+  },
+  {
+   "profil": "Bilgisayar Mühendisliği 2. sınıf",
+   "referans_sayisi": 7,
+   "oneriler": [
+    {
+     "id": 113,
+     "baslik": "Google Summer of Code 2027 (katılımcı başvurusu)",
+     "neden": "Bilgisayar mühendisliği öğrencilerine yönelik açık kaynak yazılım stajı."
+    },
+    {
+     "id": 109,
+     "baslik": "Apple Swift Student Challenge 2027",
+     "neden": "Bilgisayar bölümüne özel Swift mobil yazılım yarışması."
+    },
+    {
+     "id": 123,
+     "baslik": "Microsoft Imagine Cup 2027",
+     "neden": "Yazılım ve yapay zeka odaklı Microsoft yarışması."
+    },
+    {
+     "id": 110,
+     "baslik": "Turkcell Yarının Teknoloji Liderleri 2027",
+     "neden": "Mühendislik ve yazılım alanında teknoloji liderliği yarışması."
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık ulusal kamu staj programı."
+    },
+    {
+     "id": 131,
+     "baslik": "İBB Öğrenci Destek Paketi 2026-2027",
+     "neden": "İstanbul'da öğrenim görenler için genel destek paketi."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.71,
+   "bos": false
+  },
+  {
+   "profil": "İşletme 4. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [
+    {
+     "id": 124,
+     "baslik": "TCMB Üniversite Öğrencileri Makale Yarışması 2026-2027",
+     "neden": "İşletme öğrencilerine yönelik ekonomi ve makale yarışması."
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık ulusal kamu staj programı."
+    },
+    {
+     "id": 111,
+     "baslik": "Anadolu Grubu One Idea Türkiye 2027 Fikir Yarışması",
+     "neden": "İşletme öğrencilerinin katılabileceği girişimcilik ve fikir yarışması."
+    },
+    {
+     "id": 131,
+     "baslik": "İBB Öğrenci Destek Paketi 2026-2027",
+     "neden": "Üniversite öğrencileri için genel öğrenci destek paketi."
+    },
+    {
+     "id": 126,
+     "baslik": "3. Sağlıklı Bir Fikrim Var Proje Yarışması 2026",
+     "neden": "Girişimcilik odaklı proje yarışması."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.6,
+   "anma8": 0.75,
+   "bos": false
+  },
+  {
+   "profil": "Tıp 5. sınıf",
+   "referans_sayisi": 2,
+   "oneriler": [
+    {
+     "id": 126,
+     "baslik": "3. Sağlıklı Bir Fikrim Var Proje Yarışması 2026",
+     "neden": "Tıp ve sağlık alanındaki proje yarışması."
+    },
+    {
+     "id": 127,
+     "baslik": "Ankara Tıplılar Vakfı Burs Başvuruları 2026-2027",
+     "neden": "Tıp öğrencilerine yönelik vakıf bursu."
+    },
+    {
+     "id": 131,
+     "baslik": "İBB Öğrenci Destek Paketi 2026-2027",
+     "neden": "Tüm üniversite öğrencilerine yönelik İBB öğrenci destek paketi."
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık ulusal staj programı."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.25,
+   "anma8": 0.5,
+   "bos": false
+  },
+  {
+   "profil": "Mimarlık 3. sınıf",
+   "referans_sayisi": 3,
+   "oneriler": [
+    {
+     "id": 114,
+     "baslik": "LCW Dream Mimari Konsept Tasarım Yarışması",
+     "neden": "Mimarlık bölümüne yönelik konsept tasarım yarışması."
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık ulusal kamu staj programı."
+    },
+    {
+     "id": 131,
+     "baslik": "İBB Öğrenci Destek Paketi 2026-2027",
+     "neden": "İstanbul'daki öğrencilere yönelik genel destek paketi."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.67,
+   "anma8": 0.67,
+   "bos": false
+  },
+  {
+   "profil": "Psikoloji 2. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık olduğu için staj başvurusu yapabilirsiniz."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.25,
+   "bos": false
+  },
+  {
+   "profil": "İktisat 3. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [],
+   "hata": "gemini: HTTP 503 {   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "kesinlik5": null,
+   "anma8": 0.0,
+   "bos": true
+  },
+  {
+   "profil": "Grafik Tasarım 1. sınıf",
+   "referans_sayisi": 2,
+   "oneriler": [
+    {
+     "id": 114,
+     "baslik": "LCW Dream Mimari Konsept Tasarım Yarışması",
+     "neden": "Tasarım ve konsept odaklı olması nedeniyle grafik tasarım öğrencilerine uygundur."
+    },
+    {
+     "id": 125,
+     "baslik": "V. Hayal Melodileri Sanat Projesi Resim Yarışması 2027",
+     "neden": "Sanat ve resim alanındaki yarışma grafik tasarımcıların yaratıcılığını destekler."
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Tüm bölümlere açık olduğu için staj imkanı sunar."
+    },
+    {
+     "id": 131,
+     "baslik": "İBB Öğrenci Destek Paketi 2026-2027",
+     "neden": "İstanbul'daki öğrencilere yönelik genel destek paketidir."
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.25,
+   "anma8": 0.5,
+   "bos": false
+  }
+ ]
+}

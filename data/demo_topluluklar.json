@@ -1,0 +1,42 @@
+{
+  "_aciklama": "ÖRNEK veri (Öğrenci Toplulukları). Kişiler, topluluklar ve üniversiteler uydurmadır. SEED_DEMO=1 iken topluluk tablosu boşsa yüklenir; sitede 'Örnek' etiketiyle görünür. Silmek için: python scripts/ilan_ekle.py --demo-sil. 'gun' = bugünden kaç gün sonra.",
+  "kisiler": [
+    {"ad": "Elif Yılmaz", "email": "elif.yilmaz@ornek.invalid", "universite": "Kuzey Teknik Üniversitesi", "bolum": "Mekatronik Mühendisliği"},
+    {"ad": "Mert Kaya", "email": "mert.kaya@ornek.invalid", "universite": "Pusula Üniversitesi", "bolum": "Hukuk"},
+    {"ad": "Zeynep Arslan", "email": "zeynep.arslan@ornek.invalid", "universite": "Ege Kıyısı Üniversitesi", "bolum": "İşletme"},
+    {"ad": "Can Demir", "email": "can.demir@ornek.invalid", "universite": "Pusula Üniversitesi", "bolum": "Bilgisayar Mühendisliği"},
+    {"ad": "Ayşe Çelik", "email": "ayse.celik@ornek.invalid", "universite": "Kuzey Teknik Üniversitesi", "bolum": "Elektrik-Elektronik Mühendisliği"},
+    {"ad": "Deniz Şahin", "email": "deniz.sahin@ornek.invalid", "universite": "Kuzey Teknik Üniversitesi", "bolum": "Bilgisayar Mühendisliği"}
+  ],
+  "topluluklar": [
+    {"ad": "Robotik ve Otonom Sistemler Topluluğu", "universite": "Kuzey Teknik Üniversitesi", "kategori": "Bilim & Teknoloji",
+     "aciklama": "Robot tasarlayan, TEKNOFEST ve uluslararası yarışmalara takım çıkaran öğrenci topluluğu. Her hafta atölye ve proje buluşmaları yapıyoruz; tüm bölümlere açığız.",
+     "kurucu": "elif.yilmaz@ornek.invalid", "uyeler": ["mert.kaya@ornek.invalid", "zeynep.arslan@ornek.invalid", "can.demir@ornek.invalid", "ayse.celik@ornek.invalid", "deniz.sahin@ornek.invalid"]},
+    {"ad": "Hukuk ve Münazara Kulübü", "universite": "Pusula Üniversitesi", "kategori": "Hukuk & Toplum",
+     "aciklama": "Güncel hukuk tartışmaları, münazara turnuvaları ve staj söyleşileri düzenliyoruz.", "kurucu": "mert.kaya@ornek.invalid", "uyeler": []},
+    {"ad": "Girişimcilik ve Kariyer Kulübü", "universite": "Ege Kıyısı Üniversitesi", "kategori": "Kariyer & Girişimcilik",
+     "aciklama": "Mentorluk programları, şirket gezileri ve girişim fikir maratonları.", "kurucu": "zeynep.arslan@ornek.invalid", "uyeler": []},
+    {"ad": "Yapay Zekâ Çalışma Grubu", "universite": "Pusula Üniversitesi", "kategori": "Bilim & Teknoloji",
+     "aciklama": "Makine öğrenmesi okuma grubu ve açık kaynak Türkçe dil işleme projeleri.", "kurucu": "can.demir@ornek.invalid", "uyeler": ["deniz.sahin@ornek.invalid"]},
+    {"ad": "Sosyal Sorumluluk Topluluğu", "universite": "Kuzey Teknik Üniversitesi", "kategori": "Sosyal Sorumluluk",
+     "aciklama": "Köy okulları, kitap kampanyaları ve gönüllülük projeleri.", "kurucu": "ayse.celik@ornek.invalid", "uyeler": []}
+  ],
+  "paylasimlar": [
+    {"topluluk": "Sosyal Sorumluluk Topluluğu", "yazar": "ayse.celik@ornek.invalid", "tur": "etkinlik", "baslik": "Köy okuluna kitap kampanyası",
+     "icerik": "Kampüste kitap toplama standı kuruyoruz; toplanan kitaplar dönem sonunda iki köy okuluna ulaştırılacak.", "gun": 12, "yer": "Merkez Kütüphane önü"},
+    {"topluluk": "Girişimcilik ve Kariyer Kulübü", "yazar": "zeynep.arslan@ornek.invalid", "tur": "duyuru", "baslik": "Bahar dönemi mentorluk programı başvuruları başladı",
+     "icerik": "Sektörden 20 mentorla birebir eşleşme. Başvurular kulübün formu üzerinden alınıyor.", "gun": null, "yer": ""},
+    {"topluluk": "Hukuk ve Münazara Kulübü", "yazar": "mert.kaya@ornek.invalid", "tur": "etkinlik", "baslik": "Münazara Turnuvası: Yapay Zekâ ve Telif Hakkı",
+     "icerik": "İki kişilik takımlarla kayıt. Jüride akademisyenler var; dereceye girenlere sertifika.", "gun": 7, "yer": "Hukuk Fakültesi Konferans Salonu"},
+    {"topluluk": "Yapay Zekâ Çalışma Grubu", "yazar": "can.demir@ornek.invalid", "tur": "proje", "baslik": "Türkçe metin sınıflandırma projesi: gönüllü veri etiketleyiciler",
+     "icerik": "Açık kaynak bir Türkçe haber sınıflandırma veri seti hazırlıyoruz. Haftada 2 saat ayırabilecek, Python bilen ya da bilmeyen herkes katılabilir.", "gun": 21, "yer": "Çevrim içi"},
+    {"topluluk": "Robotik ve Otonom Sistemler Topluluğu", "yazar": "elif.yilmaz@ornek.invalid", "tur": "proje", "baslik": "TEKNOFEST İnsansız Kara Aracı takımımıza yazılımcı arıyoruz",
+     "icerik": "Otonom sürüş modülü için ROS ve Python bilen iki arkadaş arıyoruz. Görüntü işleme deneyimi artı. Takım çalışmaları salı ve perşembe akşamları.", "gun": 14, "yer": "Mühendislik Fakültesi Robotik Lab",
+     "yorumlar": [["deniz.sahin@ornek.invalid", "Geçen yıl ROS2 ile otonom navigasyon projesi yaptım, katılmak isterim. Hangi simülasyon ortamını kullanıyorsunuz?"],
+                  ["can.demir@ornek.invalid", "Görüntü işleme tarafında YOLO ile deneyimim var; farklı üniversitedenim ama uzaktan katkı verebilirim."]],
+     "ilgi": ["deniz.sahin@ornek.invalid", "can.demir@ornek.invalid", "ayse.celik@ornek.invalid"]},
+    {"topluluk": "Robotik ve Otonom Sistemler Topluluğu", "yazar": "elif.yilmaz@ornek.invalid", "tur": "etkinlik", "baslik": "Arduino ile ilk robotun: uygulamalı atölye",
+     "icerik": "Hiç deneyimi olmayanlar için 3 saatlik atölye. Malzemeler topluluktan; kontenjan 30 kişi.", "gun": 10, "yer": "B-201", "gorsel": "atolye.jpg",
+     "ilgi": ["elif.yilmaz@ornek.invalid", "mert.kaya@ornek.invalid", "zeynep.arslan@ornek.invalid", "can.demir@ornek.invalid", "ayse.celik@ornek.invalid", "deniz.sahin@ornek.invalid"]}
+  ]
+}

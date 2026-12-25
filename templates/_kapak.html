@@ -1,0 +1,31 @@
+{# İlan kapakları. kart(opp): kartın üstündeki şerit (görsel varsa o, yoksa türe göre otomatik kapak).
+   kurum(opp): kurum logosu (static/logolar/<slug>.*) ya da kısaltma rozeti; programa bağlı değilse boş. #}
+{% from '_icons.html' import icon %}
+{% macro kurum(opp, cls='h-8') -%}
+{%- set lg = logo_url(opp['program_slug']) -%}
+{%- if lg -%}
+<span class="inline-flex items-center justify-center {{ cls }} aspect-square rounded-lg bg-[#ffffff] p-1 shadow-sm ring-1 ring-black/5"><img src="{{ lg }}" alt="{{ opp['kurum_kisa'] or '' }}" class="max-h-full max-w-full object-contain"></span>
+{%- elif opp['kurum_kisa'] -%}
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#ffffff] text-[#0f172a] text-[11px] font-extrabold tracking-wide shadow-sm ring-1 ring-black/5">{{ opp['kurum_kisa'] }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro kart(opp, kategori=None, title=None, gorsel=None, h='h-28') -%}
+{%- set kat = kategori if kategori is not none else opp['kategori'] -%}
+{%- set k = kapak_bilgi(kat, title if title is not none else opp['title']) -%}
+{%- set g = gorsel_url(gorsel if gorsel is not none else opp['gorsel']) -%}
+<div class="relative -mx-6 -mt-6 mb-5 {{ h }} rounded-t-2xl overflow-hidden bg-gradient-to-br {{ k.renk }}">
+    {% if g %}
+    <img src="{{ g }}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+    {% else %}
+    <div class="absolute -right-6 -top-10 w-36 h-36 rounded-full bg-white/10"></div>
+    <div class="absolute right-16 -bottom-12 w-24 h-24 rounded-full bg-white/10"></div>
+    <span class="absolute right-3 bottom-1 text-white/25 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">{{ icon(k.ikon, 'w-24 h-24') }}</span>
+    {% endif %}
+    <div class="absolute left-4 bottom-3 flex items-center gap-2">
+        {{ kurum(opp) }}
+        <span class="inline-flex items-center gap-1.5 text-white text-[11px] font-bold uppercase tracking-wider drop-shadow">{{ icon(k.ikon, 'w-4 h-4') }}{{ k.tur }}</span>
+    </div>
+</div>
+{%- endmacro %}

@@ -1,0 +1,9 @@
+{# Güvenilirlik rozeti (liste kartları için). opp: OPP_COLS sırasında satır (8=is_demo, 10=kaynak_turu). #}
+{% from '_icons.html' import icon %}
+{% macro rozet(opp) -%}
+{%- if opp[8] %}{% set k = ('amber', 'Örnek veri', 'warning') %}
+{%- elif opp[10] == 'resmi' %}{% set k = ('emerald', 'Resmî kaynak', 'shield') %}
+{%- elif opp[10] == 'topluluk' %}{% set k = ('sky', 'Topluluk onaylı', 'check') %}
+{%- else %}{% set k = ('slate', 'Doğrulanmadı', 'question') %}{% endif -%}
+<span title="Bilginin güvenilirlik durumu" class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-{{ k[0] }}-50 text-{{ k[0] }}-800 border border-{{ k[0] }}-200">{{ icon(k[2], 'w-3.5 h-3.5') }}{{ k[1] }}</span>
+{%- endmacro %}

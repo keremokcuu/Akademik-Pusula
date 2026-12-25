@@ -1,0 +1,20 @@
+[
+  {"universite": "Trakya Üniversitesi", "url": "https://www-en.trakya.edu.tr/news_cats/news", "link_contains": ["/news/"]},
+  {"universite": "Trakya Üniversitesi", "url": "https://www.trakya.edu.tr", "link_contains": ["/haber", "/etkinlik", "/duyuru"]},
+  {"universite": "İstanbul Teknik Üniversitesi", "url": "https://etkinlik.itu.edu.tr", "link_contains": ["/etkinlik", "/Etkinlik", "/detay", ""]},
+  {"universite": "Koç Üniversitesi", "url": "https://www.ku.edu.tr/en/events/", "link_contains": ["/events/", "/event"]},
+  {"universite": "Koç Üniversitesi", "url": "https://www.ku.edu.tr/etkinlikler/", "link_contains": ["/etkinlik"]},
+  {"universite": "Orta Doğu Teknik Üniversitesi", "url": "https://www.metu.edu.tr/taxonomy/term/15", "link_contains": ["/event", "/node/", ""]},
+  {"universite": "Orta Doğu Teknik Üniversitesi", "url": "https://haber.metu.edu.tr/en/category/news/event", "link_contains": ["/en/"]},
+  {"universite": "Hacettepe Üniversitesi", "url": "https://etkinlikler.hacettepe.edu.tr/en/month", "link_contains": ["/en/"]},
+  {"universite": "Hacettepe Üniversitesi", "url": "https://etkinlikler.hacettepe.edu.tr/tr/ay", "link_contains": ["/tr/"]},
+  {"universite": "Dokuz Eylül Üniversitesi", "url": "https://deu.edu.tr/etkinlikler/", "link_contains": ["/etkinlik"]},
+  {"universite": "Dokuz Eylül Üniversitesi", "url": "https://deu.edu.tr/duyurular/", "link_contains": ["/duyuru"]},
+  {"universite": "Ege Üniversitesi", "url": "https://egeduyuru.ege.edu.tr", "link_contains": ["/duyuru", "/etkinlik", ""]},
+  {"universite": "Ege Üniversitesi", "url": "https://egeajans.ege.edu.tr", "link_contains": ["egeajans.ege.edu.tr/20", ""]},
+  {"universite": "Boğaziçi Üniversitesi", "url": "https://sks.bogazici.edu.tr/en/events", "link_contains": ["/events/", "/en/"]},
+  {"universite": "Boğaziçi Üniversitesi", "url": "https://buplus.bogazici.edu.tr", "link_contains": ["/etkinlik"]},
+  {"universite": "Sabancı Üniversitesi", "url": "https://gazetesu.sabanciuniv.edu/en", "link_contains": ["/en/node/", "/node/"]},
+  {"universite": "Sabancı Üniversitesi", "url": "https://sgm.sabanciuniv.edu/en/node", "link_contains": ["/en/"]},
+  {"universite": "Dicle Üniversitesi", "url": "https://www.dicle.edu.tr/etkinlikler", "link_contains": ["/etkinlikler/"]}
+]

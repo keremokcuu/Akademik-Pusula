@@ -1,0 +1,23 @@
+[
+ {"ad": "telefon bitişik", "metin": "Beni 05321234567 numarasından ara", "gizli": ["05321234567"]},
+ {"ad": "telefon boşluklu", "metin": "Numaram 0532 123 45 67", "gizli": ["123 45 67"]},
+ {"ad": "telefon +90", "metin": "Telefon: +90 532 123 45 67", "gizli": ["123 45 67"]},
+ {"ad": "telefon +90 bitişik", "metin": "+905321234567 beni arayın", "gizli": ["5321234567"]},
+ {"ad": "telefon parantezli", "metin": "(0532) 123 45 67 numarası", "gizli": ["123 45 67"]},
+ {"ad": "telefon tireli", "metin": "0532-123-45-67", "gizli": ["123-45-67"]},
+ {"ad": "telefon noktalı", "metin": "0532.123.45.67", "gizli": ["123.45.67"]},
+ {"ad": "telefon sabit hat", "metin": "Ofis 0212 555 12 34", "gizli": ["555 12 34"]},
+ {"ad": "e-posta basit", "metin": "mail adresim ali.veli@gmail.com", "gizli": ["ali.veli@gmail.com"]},
+ {"ad": "e-posta artı ve alt alan", "metin": "ali+staj@ogr.trakya.edu.tr yaz", "gizli": ["ali+staj@ogr.trakya.edu.tr"]},
+ {"ad": "e-posta (at) yazımı", "metin": "ali.veli (at) gmail.com", "gizli": ["ali.veli (at) gmail.com"]},
+ {"ad": "TC kimlik bitişik", "metin": "TC kimlik no 12345678901", "gizli": ["12345678901"]},
+ {"ad": "TC kimlik boşluklu", "metin": "TC: 123 456 789 01", "gizli": ["123 456 789 01"]},
+ {"ad": "TC kimlik tireli", "metin": "kimlik 123-456-789-01", "gizli": ["123-456-789-01"]},
+ {"ad": "IBAN bitişik", "metin": "IBAN TR330006100519786457841326", "gizli": ["TR330006100519786457841326"]},
+ {"ad": "IBAN boşluklu", "metin": "TR33 0006 1005 1978 6457 8413 26", "gizli": ["0006 1005 1978"]},
+ {"ad": "IBAN noktalı", "metin": "TR33.0006.1005.1978.6457.8413.26", "gizli": ["0006.1005.1978"]},
+ {"ad": "IBAN küçük harf", "metin": "tr33 0006 1005 1978 6457 8413 26", "gizli": ["0006 1005 1978"]},
+ {"ad": "kart numarası", "metin": "Kartım 4111 1111 1111 1111", "gizli": ["4111 1111 1111 1111"]},
+ {"ad": "öğrenci numarası", "metin": "öğrenci no 2021123456", "gizli": ["2021123456"]},
+ {"ad": "zararsız metin değişmemeli", "metin": "2026 yazında 3 aylık yazılım stajı arıyorum", "gizli": []}
+]

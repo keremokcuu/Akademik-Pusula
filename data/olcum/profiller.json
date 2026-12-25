@@ -1,0 +1,105 @@
+[
+ {
+  "ad": "Hukuk 3. sınıf",
+  "bolum": "Hukuk",
+  "sinif": "3",
+  "uygun_anahtar": [
+   "hukuk",
+   "adalet",
+   "avukat"
+  ]
+ },
+ {
+  "ad": "Bilgisayar Mühendisliği 2. sınıf",
+  "bolum": "Bilgisayar Mühendisliği",
+  "sinif": "2",
+  "uygun_anahtar": [
+   "yazilim",
+   "bilisim",
+   "mobil",
+   "veri",
+   "bulut",
+   "dijital",
+   "teknoloji",
+   "ar-ge",
+   "oyun",
+   "telekom",
+   "fintek"
+  ]
+ },
+ {
+  "ad": "İşletme 4. sınıf",
+  "bolum": "İşletme",
+  "sinif": "4",
+  "uygun_anahtar": [
+   "isletme",
+   "finans",
+   "bankacilik",
+   "pazarlama",
+   "satis",
+   "yonetim",
+   "danismanlik",
+   "perakende",
+   "denetim",
+   "operasyon"
+  ]
+ },
+ {
+  "ad": "Tıp 5. sınıf",
+  "bolum": "Tıp",
+  "sinif": "5",
+  "uygun_anahtar": [
+   "tip",
+   "saglik",
+   "hekim",
+   "klinik"
+  ]
+ },
+ {
+  "ad": "Mimarlık 3. sınıf",
+  "bolum": "Mimarlık",
+  "sinif": "3",
+  "uygun_anahtar": [
+   "mimar",
+   "insaat",
+   "tasarim"
+  ]
+ },
+ {
+  "ad": "Psikoloji 2. sınıf",
+  "bolum": "Psikoloji",
+  "sinif": "2",
+  "uygun_anahtar": [
+   "psikoloji",
+   "sosyal",
+   "saglik",
+   "gonullu"
+  ]
+ },
+ {
+  "ad": "İktisat 3. sınıf",
+  "bolum": "İktisat",
+  "sinif": "3",
+  "uygun_anahtar": [
+   "finans",
+   "bankacilik",
+   "iktisat",
+   "denetim",
+   "kamu",
+   "danismanlik"
+  ]
+ },
+ {
+  "ad": "Grafik Tasarım 1. sınıf",
+  "bolum": "Grafik Tasarım",
+  "sinif": "1",
+  "uygun_anahtar": [
+   "tasarim",
+   "medya",
+   "sanat",
+   "sinema",
+   "pazarlama",
+   "dijital"
+  ]
+ }
+]

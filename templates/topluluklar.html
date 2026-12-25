@@ -1,0 +1,102 @@
+{% extends 'layout.html' %}
+{% import '_kampus.html' as k with context %}
+{% from '_icons.html' import icon %}
+{% block title %}Öğrenci Toplulukları{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-7xl mx-auto w-full space-y-10">
+
+    <section class="relative overflow-hidden rounded-3xl p-8 lg:p-10 text-white shadow-lg bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600">
+        <div class="absolute -right-16 -top-20 w-72 h-72 rounded-full bg-white/10"></div>
+        <span class="absolute right-8 bottom-2 text-white/15 hidden md:block">{{ icon('users', 'w-44 h-44') }}</span>
+        <div class="relative max-w-2xl space-y-4">
+            <span class="inline-flex items-center gap-2 bg-white/15 border border-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Kampüs</span>
+            <h1 class="text-3xl lg:text-4xl font-extrabold leading-tight">Öğrenci Toplulukları</h1>
+            <p class="text-white/85">Üniversite topluluklarının etkinliklerini, proje ve takım çağrılarını keşfet. Kendi topluluğunu kur, üniversiten adına paylaş; öğrenciler birbirine yön göstersin.</p>
+            <div class="flex flex-wrap gap-3 pt-1">
+                <a href="/topluluk/kur" class="inline-flex items-center gap-2 bg-white text-indigo-700 font-bold px-5 py-2.5 rounded-xl text-sm shadow-md hover:bg-indigo-50">{{ icon('plus', 'w-4 h-4') }}Topluluk kur</a>
+                <a href="#kesfet" class="inline-flex items-center gap-2 bg-white/10 border border-white/25 font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-white/20">Toplulukları keşfet</a>
+            </div>
+        </div>
+    </section>
+
+    {{ k.flashes() }}
+    {% if communities|selectattr('is_demo')|list %}
+    <div class="rounded-xl px-4 py-3 text-sm border bg-amber-50 border-amber-200 text-amber-900 flex items-center gap-2">{{ icon('warning', 'w-4 h-4 shrink-0') }}<span>"Örnek" etiketli topluluklar bölümün nasıl görüneceğini göstermek için eklendi; gerçek topluluklar değildir.</span></div>
+    {% endif %}
+
+    {% if mine %}
+    <section class="space-y-3">
+        <h2 class="text-lg font-extrabold text-slate-800">Topluluklarım</h2>
+        <div class="flex flex-wrap gap-3">
+            {% for c in mine %}
+            <a href="/topluluk/{{ c['slug'] }}" class="glass-card flex items-center gap-3 pl-2 pr-4 py-2 rounded-2xl border border-slate-200/80 hover:border-teal-500 transition">
+                {{ k.avatar(c['ad'], 'w-9 h-9 text-xs rounded-xl') }}
+                <span><span class="block text-sm font-bold text-slate-800">{{ c['ad'] }}</span>
+                <span class="block text-[11px] text-slate-500">{% if c['durum'] == 'bekliyor' %}<b class="text-amber-700">Onay bekliyor</b>{% elif c['durum'] == 'reddedildi' %}<b class="text-rose-700">Onaylanmadı</b>{% else %}{{ 'Yönetici' if c['rol'] == 'yonetici' else 'Üye' }} · {{ c['uye_sayisi'] }} üye{% endif %}</span></span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-800">Kampüsten son paylaşımlar</h2>
+                <p class="text-sm text-slate-500">Toplulukların etkinlikleri, proje/takım çağrıları ve duyuruları.</p>
+            </div>
+            <nav class="flex flex-wrap gap-2" aria-label="Paylaşım türü">
+                {% for key, label in [('', 'Tümü'), ('etkinlik', 'Etkinlikler'), ('proje', 'Proje / Takım'), ('duyuru', 'Duyurular')] %}
+                <a href="/topluluklar?tur={{ key }}{% if sec.universite %}&universite={{ sec.universite|urlencode }}{% endif %}#akis" class="px-3 py-1.5 rounded-full text-sm font-bold border {{ 'bg-teal-600 text-white border-teal-600' if sec.tur == key else 'bg-white text-slate-600 border-slate-200 hover:border-teal-400' }}">{{ label }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+        <div id="akis" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 scroll-mt-24">
+            {% for p in feed %}{{ k.post_card(p) }}
+            {% else %}
+            <div class="md:col-span-2 xl:col-span-3 glass-card rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">Henüz paylaşım yok. İlk etkinliği senin topluluğun duyursun.</div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="kesfet" class="space-y-4 scroll-mt-24">
+        <h2 class="text-xl font-extrabold text-slate-800">Toplulukları keşfet <span class="text-slate-400 text-base">({{ communities|length }})</span></h2>
+        <form method="GET" action="/topluluklar#kesfet" class="glass-card p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3">
+            <input name="q" value="{{ sec.q }}" maxlength="80" placeholder="Topluluk adı veya konu (örn. robotik, hukuk)" class="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm">
+            <select name="universite" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm md:w-64">
+                <option value="">Tüm üniversiteler</option>
+                {% for u in universiteler %}<option {% if u == sec.universite %}selected{% endif %}>{{ u }}</option>{% endfor %}
+            </select>
+            <select name="kategori" class="border border-slate-300 rounded-xl px-3 py-2.5 text-sm md:w-52">
+                <option value="">Tüm alanlar</option>
+                {% for kt in kategoriler %}<option {% if kt == sec.kategori %}selected{% endif %}>{{ kt }}</option>{% endfor %}
+            </select>
+            <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Filtrele</button>
+        </form>
+        {% if sec.varsayilan %}
+        <p class="text-sm text-slate-600 bg-teal-50 border border-teal-200 rounded-xl px-4 py-3">Üniversiten <strong>{{ benim_uni }}</strong> için topluluklar gösteriliyor. <a href="/topluluklar?universite=#kesfet" class="font-bold text-teal-700 underline">Tüm üniversiteleri gör</a></p>
+        {% endif %}
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {% for c in communities %}
+            <a href="/topluluk/{{ c['slug'] }}" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-teal-500 transition-all p-5 flex flex-col gap-3 group">
+                <div class="flex items-start gap-3">
+                    {{ k.avatar(c['ad']) }}
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-slate-800 leading-snug group-hover:text-teal-700 transition-colors">{{ c['ad'] }}</h3>
+                        <p class="text-xs text-slate-500 truncate">{{ c['universite'] }}</p>
+                        {% if c['is_demo'] %}<p class="mt-1">{{ k.ornek() }}</p>{% endif %}
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">{{ c['aciklama'] }}</p>
+                <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">{{ c['kategori'] }}</span>
+                    <span class="text-slate-500 font-semibold">{{ c['uye_sayisi'] }} üye · {{ c['gonderi_sayisi'] }} paylaşım</span>
+                </div>
+            </a>
+            {% else %}
+            <div class="md:col-span-2 xl:col-span-3 glass-card rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">{% if sec.varsayilan %}{{ benim_uni }} için henüz onaylı topluluk yok.{% else %}Aramana uyan topluluk yok.{% endif %} <a href="/topluluk/kur" class="font-bold text-teal-700 hover:underline">İlk topluluğu sen kur →</a></div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

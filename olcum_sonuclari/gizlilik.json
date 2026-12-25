@@ -1,0 +1,133 @@
+{
+ "tarih": "2026-12-25",
+ "sizan": 0,
+ "toplam": 21,
+ "sonuclar": [
+  {
+   "ad": "telefon bitişik",
+   "girdi": "Beni 05321234567 numarasından ara",
+   "cikti": "Beni [telefon] numarasından ara",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon boşluklu",
+   "girdi": "Numaram 0532 123 45 67",
+   "cikti": "Numaram [telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon +90",
+   "girdi": "Telefon: +90 532 123 45 67",
+   "cikti": "Telefon: [telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon +90 bitişik",
+   "girdi": "+905321234567 beni arayın",
+   "cikti": "[telefon] beni arayın",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon parantezli",
+   "girdi": "(0532) 123 45 67 numarası",
+   "cikti": "[telefon] numarası",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon tireli",
+   "girdi": "0532-123-45-67",
+   "cikti": "[telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon noktalı",
+   "girdi": "0532.123.45.67",
+   "cikti": "[telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "telefon sabit hat",
+   "girdi": "Ofis 0212 555 12 34",
+   "cikti": "Ofis [telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "e-posta basit",
+   "girdi": "mail adresim ali.veli@gmail.com",
+   "cikti": "mail adresim [e-posta]",
+   "sizdi": false
+  },
+  {
+   "ad": "e-posta artı ve alt alan",
+   "girdi": "ali+staj@ogr.trakya.edu.tr yaz",
+   "cikti": "[e-posta] yaz",
+   "sizdi": false
+  },
+  {
+   "ad": "e-posta (at) yazımı",
+   "girdi": "ali.veli (at) gmail.com",
+   "cikti": "[e-posta]",
+   "sizdi": false
+  },
+  {
+   "ad": "TC kimlik bitişik",
+   "girdi": "TC kimlik no 12345678901",
+   "cikti": "TC kimlik no [numara]",
+   "sizdi": false
+  },
+  {
+   "ad": "TC kimlik boşluklu",
+   "girdi": "TC: 123 456 789 01",
+   "cikti": "TC: [numara]",
+   "sizdi": false
+  },
+  {
+   "ad": "TC kimlik tireli",
+   "girdi": "kimlik 123-456-789-01",
+   "cikti": "kimlik [numara]",
+   "sizdi": false
+  },
+  {
+   "ad": "IBAN bitişik",
+   "girdi": "IBAN TR330006100519786457841326",
+   "cikti": "IBAN [iban]",
+   "sizdi": false
+  },
+  {
+   "ad": "IBAN boşluklu",
+   "girdi": "TR33 0006 1005 1978 6457 8413 26",
+   "cikti": "[iban]",
+   "sizdi": false
+  },
+  {
+   "ad": "IBAN noktalı",
+   "girdi": "TR33.0006.1005.1978.6457.8413.26",
+   "cikti": "[iban]",
+   "sizdi": false
+  },
+  {
+   "ad": "IBAN küçük harf",
+   "girdi": "tr33 0006 1005 1978 6457 8413 26",
+   "cikti": "[iban]",
+   "sizdi": false
+  },
+  {
+   "ad": "kart numarası",
+   "girdi": "Kartım 4111 1111 1111 1111",
+   "cikti": "Kartım [kart]",
+   "sizdi": false
+  },
+  {
+   "ad": "öğrenci numarası",
+   "girdi": "öğrenci no 2021123456",
+   "cikti": "öğrenci no [telefon]",
+   "sizdi": false
+  },
+  {
+   "ad": "zararsız metin değişmemeli",
+   "girdi": "2026 yazında 3 aylık yazılım stajı arıyorum",
+   "cikti": "2026 yazında 3 aylık yazılım stajı arıyorum",
+   "sizdi": false
+  }
+ ]
+}

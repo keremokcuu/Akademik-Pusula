@@ -1,0 +1,15 @@
+{# sections: [(başlık, [paragraf | ("liste", [maddeler])])] #}
+{% for heading, blocks in sections %}
+<section class="space-y-3">
+    <h2 class="text-xl font-extrabold text-slate-800">{{ heading }}</h2>
+    {% for b in blocks %}
+        {% if b is string %}
+            <p class="text-slate-600 leading-relaxed">{{ b }}</p>
+        {% else %}
+            <ul class="list-disc pl-6 space-y-1.5 text-slate-600 leading-relaxed">
+                {% for item in b[1] %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+    {% endfor %}
+</section>
+{% endfor %}

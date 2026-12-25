@@ -1,0 +1,117 @@
+{% import '_kapak.html' as kapak with context %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    {% include '_head.html' %}
+    <title>Etkinlikler & Zirveler | Akademik Pusula</title>
+</head>
+<body class="text-slate-800 antialiased flex flex-col h-screen overflow-hidden">
+
+
+
+    <!-- SAĞ İÇERİK -->
+    {% include '_navbar.html' %}
+<div class="flex flex-1 min-h-0">
+{% include '_sidebar.html' %}
+<main class="flex-1 min-w-0 flex flex-col overflow-y-auto">
+
+        <div class="p-6 lg:p-12 max-w-7xl mx-auto w-full space-y-8">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Üniversite Etkinlikleri & Zirveler</h1>
+                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200">{{ events|length }}{% if search_val or selected_kategori %} / {{ total }}{% endif %} Etkinlik</span>
+                {% if show_past %}<a href="/etkinlikler" class="text-xs font-bold text-slate-600 underline">← Yaklaşan etkinlikler</a>{% else %}<a href="/etkinlikler?gecmis=1" class="text-xs font-bold text-slate-600 underline">Geçmiş etkinlikler →</a>{% endif %}
+            </div>
+
+
+            <form method="GET" action="/etkinlikler" class="glass-card p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3">
+                {% if show_past %}<input type="hidden" name="gecmis" value="1">{% endif %}
+                <div class="flex-1 relative">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg></span>
+                    <input type="text" name="search" value="{{ search_val or '' }}" placeholder="Etkinlik, şehir veya konu arayın (Örn: siber, İstanbul, kariyer)..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 font-medium">
+                </div>
+                {% if kategoriler %}
+                <div class="w-full md:w-64">
+                    <select name="kategori" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 outline-none focus:border-teal-500 font-medium cursor-pointer">
+                        <option value="">Tüm türler</option>
+                        {% for k in kategoriler %}<option value="{{ k }}" {% if selected_kategori == k %}selected{% endif %}>{{ k }}</option>{% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                <button type="submit" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-sm cursor-pointer">Filtrele </button>
+                {% if search_val or selected_kategori %}<a href="/etkinlikler{% if show_past %}?gecmis=1{% endif %}" class="px-4 py-3 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 text-center">Temizle</a>{% endif %}
+            </form>
+
+            {% if events %}
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {% for ev in events %}
+                    <div onclick="location.href='/etkinlik/{{ ev[0] }}'" 
+                         class="glass-card p-6 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-xl hover:border-teal-500 transition-all duration-300 group flex flex-col relative cursor-pointer">
+                        {{ kapak.kart({'kategori': 'Etkinlik ' ~ ev[2], 'title': ev[1], 'gorsel': '', 'program_slug': None, 'kurum_kisa': None}) }}
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-teal-50 text-teal-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-teal-200">{{ ev[2] }}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-teal-700 transition-colors leading-snug">{{ ev[1] }}</h3>
+                        <p class="text-xs text-slate-500 mb-4 font-medium">{{ ev[4] }}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-6">
+                        {% if ev[5] %}
+                            {% for tag in ev[5].split(',') %}
+                                <span class="bg-slate-100/60 text-slate-600 px-2.5 py-0.5 rounded-md text-xs font-semibold border border-slate-200/60">#{{ tag.strip() }}</span>
+                            {% endfor %}
+                        {% endif %}
+                        </div>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100/80">
+                            <span class="event-badge font-bold text-xs flex items-center gap-1 px-2.5 py-1 rounded-lg" data-date="{{ ev[3] }}">Tarih: {{ ev[3]|tarih }}</span>
+                            <button onclick="event.stopPropagation(); location.href='/etkinlik/{{ ev[0] }}'" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs shadow-sm cursor-pointer">Detay & Katıl</button>
+                        </div>
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <div class="glass-card text-slate-500 p-12 rounded-2xl text-center border border-slate-200 font-medium text-lg">{% if show_past %}Geçmiş etkinlik bulunmuyor.{% else %}{% if search_val or selected_kategori %}Bu filtrelere uyan etkinlik bulunamadı. <a href="/etkinlikler" class="text-teal-700 underline">Filtreleri temizle</a>{% else %}Yaklaşan etkinlik bulunmuyor. <a href="/etkinlikler?gecmis=1" class="text-teal-700 underline">Geçmiş etkinliklere göz atın</a>.{% endif %}{% endif %}</div>
+            {% endif %}
+        </div>
+        {% include '_footer.html' %}
+    </main>
+</div>
+    <!-- MODAL -->
+    <div id="detailModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-[2.5rem] max-w-2xl w-full shadow-2xl border border-slate-100 relative overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="logo-palette-gradient p-8 text-white relative flex flex-col justify-between">
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-white bg-white/10 p-2.5 rounded-full cursor-pointer">✕</button>
+                <div class="flex gap-3 mb-4">
+                    <span id="modalCategory" class="bg-white/20 text-teal-100 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase"></span>
+                    <span id="modalDateBadge" class="bg-amber-400 text-slate-900 px-3.5 py-1.5 rounded-full text-xs font-extrabold"></span>
+                </div>
+                <h2 id="modalTitle" class="text-2xl font-extrabold text-white"></h2>
+                <p id="modalLocation" class="text-teal-100 text-xs font-medium mt-1"></p>
+            </div>
+            <div class="p-8 overflow-y-auto space-y-6 flex-1 bg-slate-50/50">
+                <p id="modalDescription" class="text-slate-600 text-base leading-relaxed whitespace-pre-line"></p>
+            </div>
+            <div class="p-6 bg-white border-t border-slate-100 flex justify-between items-center">
+                <span class="text-xs text-slate-400">Akademik Pusula</span>
+                <a href="#" target="_blank" class="bg-emerald-600 text-white font-bold px-8 py-3.5 rounded-2xl text-sm">Kayıt Ol </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('hidden');
+            document.getElementById('dropdownArrow').classList.toggle('rotate-180');
+        }
+        window.onload = function() { document.getElementById('saved-count').innerText = JSON.parse(localStorage.getItem('savedOpps') || '[]').length; }
+        function openModal(title, category, date, location, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCategory').innerText = category;
+            document.getElementById('modalLocation').innerText = `${location}`;
+            document.getElementById('modalDateBadge').innerText = `${trDate(date)}`;
+            document.getElementById('modalDescription').innerText = description || "Detay yok.";
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+        function closeModal() { document.getElementById('detailModal').classList.remove('flex'); document.getElementById('detailModal').classList.add('hidden'); }
+    </script>
+  
+</body>
+</html>

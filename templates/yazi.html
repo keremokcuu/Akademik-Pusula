@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block header_label %}Kariyer Rehberi & Blog{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-8">
+    <a href="/rehber" class="text-xs font-bold text-slate-500 hover:text-teal-700">← Tüm yazılar</a>
+    <header class="space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">{{ article.badge }}</span>
+        <h1 class="text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight">{{ article.title }}</h1>
+        <p class="text-xs font-bold text-slate-500">⏱ {{ article.minutes }} dk okuma</p>
+        <p class="text-lg text-slate-600 leading-relaxed">{{ article.intro }}</p>
+    </header>
+    <article class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 lg:p-8 space-y-8">
+        {% with sections = article.sections %}{% include '_bolumler.html' %}{% endwith %}
+    </article>
+    <section class="space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-800">Diğer yazılar</h2>
+        <ul class="space-y-2">
+            {% for o in others %}<li><a href="/rehber/{{ o.slug }}" class="text-teal-700 font-semibold hover:underline">{{ o.title }}</a></li>{% endfor %}
+        </ul>
+        <a href="/tum-firsatlar" class="inline-block mt-2 text-sm font-bold text-teal-700 hover:underline">Fırsatlara göz at →</a>
+    </section>
+</div>
+{% endblock %}

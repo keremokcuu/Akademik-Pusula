@@ -1,0 +1,19 @@
+{# Giriş/kayıt gibi tek kartlık form sayfaları için ortak parçalar. #}
+{% set input_cls = "mt-1.5 w-full border border-slate-300 bg-white rounded-xl px-3.5 py-2.5 text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition" %}
+{% macro alert(text, kind='ok') -%}
+<div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if kind == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ text }}</div>
+{%- endmacro %}
+{% macro card(title, sub='') -%}
+<div class="flex-1 flex items-start sm:items-center justify-center p-6 lg:p-12">
+    <div class="glass-card w-full max-w-md rounded-2xl border border-slate-200/80 shadow-sm p-7 sm:p-8 space-y-5">
+        <div>
+            <h1 class="text-2xl font-extrabold text-slate-800">{{ title }}</h1>
+            {% if sub %}<p class="text-sm text-slate-500 mt-1.5">{{ sub }}</p>{% endif %}
+        </div>
+        {{ caller() }}
+    </div>
+</div>
+{%- endmacro %}
+{% set btn_cls = "w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 rounded-xl text-sm shadow-sm transition-colors cursor-pointer" %}
+{% set label_cls = "block text-sm font-semibold text-slate-700" %}
+{% set link_cls = "font-semibold text-teal-700 hover:underline" %}

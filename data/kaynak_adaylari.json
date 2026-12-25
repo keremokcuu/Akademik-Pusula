@@ -1,0 +1,15 @@
+[
+  {"name": "TEKNOFEST Duyurular", "url": "https://www.teknofest.org/tr/duyurular/", "kategori": "Yarışma", "etiketler": "TEKNOFEST", "link_contains": ["/duyuru"]},
+  {"name": "Youthall Fırsatlar", "url": "https://www.youthall.com/tr/", "kategori": "Staj & Özel Sektör", "etiketler": "Youthall", "link_contains": ["/tr/etkinlikler/"]},
+  {"name": "Youthall Yarışmalar", "url": "https://www.youthall.com/tr/competitions/", "kategori": "Yarışma", "etiketler": "Youthall, Yarışma", "link_contains": ["/tr/competitions/", "/tr/yarismalar/"]},
+  {"name": "Youthall Staj ve İş", "url": "https://www.youthall.com/tr/jobs/", "kategori": "Staj & Özel Sektör", "etiketler": "Youthall, Staj", "link_contains": ["/tr/jobs/"]},
+  {"name": "Türkiye Bursları Duyurular", "url": "https://www.turkiyeburslari.gov.tr/duyurular", "kategori": "Burs & Devlet Desteği", "etiketler": "YTB, Türkiye Bursları", "link_contains": ["/duyurular/"]},
+  {"name": "YTB Haberler", "url": "https://www.ytb.gov.tr/haberler", "kategori": "Burs & Yurt Dışı", "etiketler": "YTB", "link_contains": ["/haberler/"]},
+  {"name": "İŞKUR Gençlik", "url": "https://genclik.iskur.gov.tr", "kategori": "Staj & Kamu", "etiketler": "İŞKUR, Gençlik", "link_contains": ["/duyuru", "/haber"]},
+  {"name": "Ulusal Ajans Haberler", "url": "https://www.ua.gov.tr/anasayfa/icerikler/haberler/", "kategori": "Burs & Yurt Dışı", "etiketler": "Erasmus+, Ulusal Ajans", "link_contains": ["/haberler/", "/duyurular/"]},
+  {"name": "TEV Haberler", "url": "https://www.tev.org.tr/haberler", "kategori": "Burs & Vakıf", "etiketler": "TEV, Vakıf", "link_contains": ["/haber"]},
+  {"name": "Sabancı Vakfı Haberler", "url": "https://www.sabancivakfi.org/tr/haberler", "kategori": "Burs & Vakıf", "etiketler": "Sabancı Vakfı", "link_contains": ["/haber"]},
+  {"name": "Bereket Vakfı Haberler", "url": "https://www.bereket.org.tr/haberler", "kategori": "Burs & Vakıf", "etiketler": "Bereket Vakfı", "link_contains": ["/haber"]},
+  {"name": "Vehbi Koç Vakfı Haberler", "url": "https://www.vkv.org.tr/haberler", "kategori": "Burs & Vakıf", "etiketler": "Koç Vakfı", "link_contains": ["/haber"]},
+  {"name": "Erasmus+ Gençlik (Avrupa Dayanışma)", "url": "https://www.ua.gov.tr/anasayfa/icerikler/duyurular/", "kategori": "Burs & Yurt Dışı", "etiketler": "Erasmus+, Gençlik", "link_contains": ["/duyurular/"]}
+]

@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+{% block title %}Başvurularım{% endblock %}
+{% block header_label %}Başvuru Takibi{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 w-full space-y-8">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Başvurularım</h1>
+        <p class="text-slate-500 mt-2">İlan sayfasındaki "Takibe ekle" ile eklediğin başvurular durumlarına göre burada.</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+
+    {% if reminders %}
+    <section class="rounded-2xl border border-amber-200 bg-amber-50 p-5 space-y-2">
+        <h2 class="font-extrabold text-amber-900">Hatırlatmalar</h2>
+        {% for r in reminders %}<p class="text-sm text-amber-900"><a class="font-bold hover:underline" href="/ilan/{{ r.opp_id }}">{{ r.title }}</a> · hatırlatma {{ r.hatirlatma|tarih }} · son gün {{ r.deadline|tarih }}</p>{% endfor %}
+    </section>
+    {% endif %}
+
+    {% if total == 0 %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Henüz takip ettiğin başvuru yok. <a href="/tum-firsatlar" class="text-teal-700 font-bold hover:underline">Fırsatlara göz at →</a></div>
+    {% else %}
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        {% for key, label in statuses %}
+        <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+            <h2 class="text-sm font-extrabold text-slate-700 flex justify-between">{{ label }} <span class="text-slate-400">{{ columns[key]|length }}</span></h2>
+            {% for a in columns[key] %}
+            <div class="bg-slate-50/80 border border-slate-200/70 rounded-xl p-3 space-y-2 text-sm">
+                <a href="/ilan/{{ a.opp_id }}" class="font-bold text-slate-800 hover:text-teal-700 leading-snug block">{{ a.title }}</a>
+                <p class="text-xs text-slate-500">Son gün {{ a.deadline|tarih }}{% if a.left is not none %} · {% if a.left < 0 %}süresi doldu{% else %}{{ a.left }} gün kaldı{% endif %}{% endif %}</p>
+                {% if a.hatirlatma %}<p class="text-xs text-amber-700">{{ a.hatirlatma|tarih }}</p>{% endif %}
+                {% if a.notu %}<p class="text-xs text-slate-600 italic">{{ a.notu }}</p>{% endif %}
+                <form action="/takip/{{ a.opp_id }}" method="POST" class="flex gap-2">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <input type="hidden" name="geri" value="/basvurularim">
+                    <input type="hidden" name="notu" value="{{ a.notu }}">
+                    <input type="hidden" name="hatirlatma" value="{{ a.hatirlatma }}">
+                    <select name="durum" class="flex-1 border border-slate-300 rounded-lg px-2 py-1 text-xs">
+                        {% for k, l in statuses %}<option value="{{ k }}" {% if k == a.durum %}selected{% endif %}>{{ l }}</option>{% endfor %}
+                    </select>
+                    <button class="text-xs font-bold text-teal-700 hover:underline">Taşı</button>
+                </form>
+                <form action="/takip/{{ a.opp_id }}/sil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="text-xs font-bold text-rose-600 hover:underline">Takipten çıkar</button></form>
+            </div>
+            {% endfor %}
+        </section>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Program Takvimi{% endblock %}
+{% block header_label %}Program Takvimi{% endblock %}
+{% macro kart(p) -%}
+<article id="p-{{ p.slug }}" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col gap-3 scroll-mt-24">
+    <div class="flex items-start justify-between gap-3">
+        <div>
+            <h3 class="font-extrabold text-slate-800 leading-snug">{{ p.ad }}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">{{ p.kurum }}</p>
+        </div>
+        {% if p.acik_id %}
+        <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Açık</span>
+        {% elif p.ay_metni %}
+        <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kapalı</span>
+        {% endif %}
+    </div>
+    <p class="text-sm text-slate-600 leading-relaxed">{{ p.aciklama }}</p>
+    <div class="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+        {% if p.acik_id %}<span class="font-bold text-emerald-700">Son başvuru {{ p.acik_deadline|tarih }}</span>{% endif %}
+        {% if p.ay_metni %}<span>Genelde açık: <b class="text-slate-700">{{ p.ay_metni }}</b>{% if p.tahmini %} <span class="text-amber-700">(tahmini)</span>{% endif %}</span>
+        {% else %}<span>Başvuru dönemi değişken</span>{% endif %}
+        {% if p.son_donem and not p.acik_id %}<span>Son dönem bitişi {{ p.son_donem|tarih }}</span>{% endif %}
+    </div>
+    <div class="flex flex-wrap items-center gap-3 pt-1 mt-auto">
+        {% if p.acik_id %}<a href="/ilan/{{ p.acik_id }}" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">İlana git</a>{% endif %}
+        <a href="{{ p.resmi_url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-teal-700 hover:underline">Resmî sayfa</a>
+        {% if user_name %}
+        <form action="/program/{{ p.id }}/takip" method="POST" class="ml-auto"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            {% if p.id in takip %}
+            <button class="text-sm font-bold text-slate-500 hover:text-rose-600 flex items-center gap-1.5">{{ icon('check', 'w-4 h-4') }} Takip ediliyor</button>
+            {% else %}
+            <button class="text-sm font-bold text-teal-700 hover:underline flex items-center gap-1.5">{{ icon('bookmark', 'w-4 h-4') }} Açılınca haber ver</button>
+            {% endif %}
+        </form>
+        {% else %}
+        <a href="/login?next=/programlar" class="ml-auto text-sm font-bold text-slate-500 hover:text-teal-700">Açılınca haber almak için giriş yap</a>
+        {% endif %}
+    </div>
+</article>
+{%- endmacro %}
+{% block content %}
+<div class="p-6 lg:p-12 w-full space-y-10">
+    <div class="max-w-3xl">
+        <h1 class="text-3xl font-extrabold text-slate-800">Program Takvimi</h1>
+        <p class="text-slate-500 mt-2">Büyük burs, staj ve yarışma programlarının çoğu her yıl aynı aylarda açılır. Kaçırmak istemediğin programı takibe al; başvurular açıldığında e-posta ile haber verelim.</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+    <div class="rounded-xl px-4 py-3 text-sm font-semibold border bg-emerald-50 border-emerald-200 text-emerald-800">{{ msg }}</div>
+    {% endfor %}{% endwith %}
+
+    <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-4 overflow-x-auto">
+        <div class="grid grid-cols-12 min-w-[720px] gap-1.5">
+            {% for ay, liste in takvim %}
+            <div class="rounded-xl p-2 {{ 'bg-teal-50 ring-1 ring-teal-300' if loop.index == bu_ay else 'bg-slate-50' }}">
+                <p class="text-[11px] font-bold uppercase tracking-wide {{ 'text-teal-700' if loop.index == bu_ay else 'text-slate-500' }}">{{ ay[:3] }}</p>
+                <p class="text-lg font-extrabold text-slate-800">{{ liste|length }}</p>
+                <div class="mt-1 space-y-0.5">{% for x in liste[:3] %}<a href="#p-{{ x.slug }}" class="block text-[10px] leading-tight text-slate-600 hover:text-teal-700 truncate" title="{{ x.ad }}">{{ x.ad }}</a>{% endfor %}{% if liste|length > 3 %}<span class="text-[10px] text-slate-400">+{{ liste|length - 3 }}</span>{% endif %}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% for baslik, aciklama, liste in [("Şu an açık", "Son başvuru tarihi gelmemiş programlar.", acik), ("Yakında açılması beklenenler", "Genelde bu ay ya da önümüzdeki iki ay içinde açılır.", yakinda), ("Diğer programlar", "", diger)] %}
+    {% if liste %}
+    <section class="space-y-4">
+        <div><h2 class="text-xl font-extrabold text-slate-800">{{ baslik }} <span class="text-slate-400 text-base">({{ liste|length }})</span></h2>
+        {% if aciklama %}<p class="text-sm text-slate-500">{{ aciklama }}</p>{% endif %}</div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-5">{% for p in liste %}{{ kart(p) }}{% endfor %}</div>
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% if not (acik or yakinda or diger) %}
+    <div class="glass-card rounded-2xl border border-slate-200 p-8 text-center text-slate-500">Henüz program eklenmedi.</div>
+    {% endif %}
+    <p class="text-xs text-slate-400">Aylar geçmiş yılların takvimine dayanır; kurumlar tarihleri değiştirebilir. Kesin tarih için her zaman resmî sayfaya bakın.</p>
+</div>
+{% endblock %}

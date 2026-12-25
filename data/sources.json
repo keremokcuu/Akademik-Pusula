@@ -1,0 +1,44 @@
+[
+  {
+    "name": "TÜBİTAK Duyurular",
+    "type": "html",
+    "url": "https://tubitak.gov.tr/tr/duyuru",
+    "link_contains": "/tr/duyuru/",
+    "kategori": "Burs & Devlet Desteği",
+    "max": 15,
+    "haric": [
+      "sonuç",
+      "sonuc",
+      "belli oldu"
+    ],
+    "etiketler": "TÜBİTAK, Destek"
+  },
+  {
+    "type": "html",
+    "name": "TEKNOFEST Duyurular",
+    "url": "https://www.teknofest.org/tr/duyurular/",
+    "link_contains": "/duyuru",
+    "kategori": "Yarışma",
+    "max": 15,
+    "haric": [
+      "sonuç",
+      "sonuc",
+      "belli oldu"
+    ],
+    "etiketler": "TEKNOFEST"
+  },
+  {
+    "type": "html",
+    "name": "Youthall Fırsatlar",
+    "url": "https://www.youthall.com/tr/",
+    "link_contains": "/tr/etkinlikler/",
+    "kategori": "Staj & Özel Sektör",
+    "max": 15,
+    "haric": [
+      "sonuç",
+      "sonuc",
+      "belli oldu"
+    ],
+    "etiketler": "Youthall"
+  }
+]

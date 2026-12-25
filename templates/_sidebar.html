@@ -1,0 +1,76 @@
+{# Sol menü. Masaüstünde daraltılabilir (yalnızca simgeler; tercih tarayıcıda saklanır), mobilde çekmece.
+   Daraltma stilleri _head.html içinde (html.sb-dar). `active` değişkeni vurgulanacak bağlantıyı belirler. #}
+{% from '_icons.html' import icon %}
+{% macro item(href, key, ic, label, badge=None, badge_title=None) -%}
+<a href="{{ href }}" title="{{ label|striptags }}" {% if active == key %}aria-current="page"{% endif %}
+   class="sb-item relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors {% if active == key %}bg-teal-50 text-teal-700 before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-1 before:rounded-r before:bg-teal-600{% else %}text-slate-600 hover:bg-slate-100 hover:text-slate-900{% endif %}">
+    {{ icon(ic, 'w-5 h-5 shrink-0 ' ~ ('text-teal-600' if active == key else 'text-slate-400')) }}<span class="sb-gizle flex-1 truncate">{{ label }}</span>
+    {% if badge is not none %}<span class="sb-gizle text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700" {% if badge_title %}title="{{ badge_title }}"{% endif %}>{{ badge }}</span>{% endif %}
+</a>
+{%- endmacro %}
+{% macro baslik(text) -%}
+<p class="sb-gizle px-3 pt-5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ text }}</p>
+<div class="sb-cizgi hidden mx-3 my-3 border-t border-slate-200"></div>
+{%- endmacro %}
+<div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-900/40 z-40 lg:hidden"></div>
+<aside id="sidebar" class="hidden lg:flex flex-col w-64 shrink-0 bg-white border-r border-slate-200 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:shadow-xl" aria-label="Yan menü">
+    <div class="sb-ust h-16 shrink-0 flex items-center justify-between gap-2 px-4 border-b border-slate-100">
+        <a href="/" class="flex items-center min-w-0" title="Akademik Pusula">
+            <img src="{{ url_for('static', filename='akpus-logo.png') }}" alt="Akademik Pusula" class="site-logo sb-gizle h-10 w-auto object-contain">
+            <img src="{{ url_for('static', filename='akpus-ikon.png') }}" alt="Akademik Pusula" class="site-logo sb-ikon hidden h-10 w-10 object-contain">
+        </a>
+        <button type="button" onclick="menuDaralt()" class="hidden lg:flex sb-ok p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" title="Menüyü daralt / genişlet" aria-label="Menüyü daralt">{{ icon('daralt', 'w-5 h-5') }}</button>
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Kapat">{{ icon('close', 'w-5 h-5') }}</button>
+    </div>
+    <nav class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-4" aria-label="Ana menü">
+        <div class="space-y-0.5">
+            {{ item('/', 'home', 'home', 'Ana Sayfa') }}
+            {{ item('/tum-firsatlar', 'tum', 'folder', 'Tüm Fırsatlar', active_count, active_count ~ ' aktif fırsat') }}
+        </div>
+        {{ baslik('Fırsat türleri') }}
+        <div class="space-y-0.5">
+            {{ item('/stajlar', 'staj', 'briefcase', 'Staj Programları') }}
+            {{ item('/burslar', 'burs', 'cap', 'Burs İlanları') }}
+            {{ item('/yarismalar', 'yarisma', 'trophy', 'Yarışmalar') }}
+            {{ item('/gonulluluk', 'gonulluluk', 'heart', 'Gönüllülük &amp; Değişim'|safe) }}
+            {{ item('/etkinlikler', 'events', 'calendar', 'Etkinlikler') }}
+        </div>
+        {{ baslik('Kampüs') }}
+        <div class="space-y-0.5">
+            {{ item('/topluluklar', 'topluluk', 'users', 'Öğrenci Toplulukları') }}
+        </div>
+        {{ baslik('Planla') }}
+        <div class="space-y-0.5">
+            {{ item('/programlar', 'programlar', 'clock', 'Program Takvimi') }}
+            {% if user_name %}
+            {{ item('/sana-uygun', 'uygun', 'check', 'Sana uygun ilanlar') }}
+            {{ item('/basvurularim', 'takip', 'clipboard', 'Başvurularım') }}
+            {% endif %}
+            {{ item('/kaydedilenler', 'saved', 'bookmark', 'Kaydedilenler') }}
+        </div>
+        {{ baslik('Kaynaklar') }}
+        <div class="space-y-0.5">
+            {{ item('/rehber', 'rehber', 'book', 'Kariyer Rehberi') }}
+            {{ item('/sss', 'sss', 'question', 'SSS') }}
+            {{ item('/asistan', 'asistan', 'chat', 'Asistan') }}
+            {{ item('/gecmis', 'gecmis', 'archive', 'Geçmiş İlanlar') }}
+        </div>
+        {% if user_name %}
+        {{ baslik('Hesabım') }}
+        <div class="space-y-0.5">
+            {{ item('/profil', 'profil', 'user', 'Profilim') }}
+            {{ item('/ilan-gonder', 'gonder', 'plus', 'İlan gönder') }}
+            {% if is_admin %}{{ item('/yonetim', 'yonetim', 'shield', 'Yönetim') }}{{ item('/yonetim/ilanlar', 'ilanlar', 'clipboard', 'İlanları yönet') }}{{ item('/yonetim/veri', 'veri', 'cog', 'Veri masası') }}{% endif %}
+        </div>
+        {% endif %}
+    </nav>
+    {% if not user_name %}
+    <div class="sb-gizle shrink-0 p-3 border-t border-slate-100">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <p class="text-sm font-bold text-slate-800">Başvurularını takip et</p>
+            <p class="text-xs text-slate-500 mt-1 mb-3">İlanları kaydet, son günleri kaçırma, belgelerini tek yerden yönet.</p>
+            <a href="/register" class="block text-center px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition-colors">Ücretsiz Kayıt Ol</a>
+        </div>
+    </div>
+    {% endif %}
+</aside>

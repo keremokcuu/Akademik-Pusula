@@ -1,0 +1,32 @@
+[
+  {
+    "universite": "Trakya Üniversitesi",
+    "url": "https://www-en.trakya.edu.tr/news_cats/news",
+    "link_contains": "/news/",
+    "max": 15
+  },
+  {
+    "universite": "İstanbul Teknik Üniversitesi",
+    "url": "https://etkinlik.itu.edu.tr",
+    "link_contains": "/etkinlik",
+    "max": 15
+  },
+  {
+    "universite": "Orta Doğu Teknik Üniversitesi",
+    "url": "https://www.metu.edu.tr/taxonomy/term/15",
+    "link_contains": "",
+    "max": 15
+  },
+  {
+    "universite": "Hacettepe Üniversitesi",
+    "url": "https://etkinlikler.hacettepe.edu.tr/tr/ay",
+    "link_contains": "/tr/",
+    "max": 15
+  },
+  {
+    "universite": "Ege Üniversitesi",
+    "url": "https://egeajans.ege.edu.tr",
+    "link_contains": "",
+    "max": 15
+  }
+]

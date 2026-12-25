@@ -1,0 +1,187 @@
+[
+ {
+  "soru": "hukuk bursu",
+  "tur": "ilan",
+  "kategori": "burs",
+  "biri": [
+   "hukuk"
+  ]
+ },
+ {
+  "soru": "hukuk stajı",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "hukuk"
+  ]
+ },
+ {
+  "soru": "yazılım stajı",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "yazilim",
+   "bilisim"
+  ]
+ },
+ {
+  "soru": "sağlık alanında staj",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "saglik",
+   "hemsire",
+   "tip"
+  ]
+ },
+ {
+  "soru": "bankacılık stajı",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "bankacilik",
+   "banka"
+  ]
+ },
+ {
+  "soru": "yarışmalar",
+  "tur": "ilan",
+  "kategori": "yarisma"
+ },
+ {
+  "soru": "gönüllülük fırsatları",
+  "tur": "ilan",
+  "biri": [
+   "gonullu"
+  ]
+ },
+ {
+  "soru": "bu hafta biten ilanlar",
+  "tur": "ilan",
+  "gun": 7
+ },
+ {
+  "soru": "15 gün içinde son başvurusu olan burslar",
+  "tur": "ilan",
+  "kategori": "burs",
+  "gun": 15
+ },
+ {
+  "soru": "mimarlık öğrencisiyim ne önerirsin",
+  "tur": "ilan",
+  "biri": [
+   "mimar"
+  ]
+ },
+ {
+  "soru": "psikoloji ile ilgili ilan var mı",
+  "tur": "ilan",
+  "biri": [
+   "psikoloji"
+  ]
+ },
+ {
+  "soru": "finans alanında staj",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "finans"
+  ]
+ },
+ {
+  "soru": "tasarım alanında bir şey var mı",
+  "tur": "ilan",
+  "biri": [
+   "tasarim"
+  ]
+ },
+ {
+  "soru": "ar-ge stajı",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "ar-ge",
+   "arge"
+  ]
+ },
+ {
+  "soru": "eğitim bursu",
+  "tur": "ilan",
+  "kategori": "burs",
+  "biri": [
+   "egitim"
+  ]
+ },
+ {
+  "soru": "kamu kurumlarında staj",
+  "tur": "ilan",
+  "kategori": "staj",
+  "biri": [
+   "kamu"
+  ]
+ },
+ {
+  "soru": "CV nasıl hazırlanır",
+  "tur": "site",
+  "beklenen": "/rehber/cv-hazirlama"
+ },
+ {
+  "soru": "staj sigortası nedir",
+  "tur": "site",
+  "beklenen": "/sss/staj-sigortasi"
+ },
+ {
+  "soru": "bir ilanı nasıl kaydederim",
+  "tur": "site",
+  "beklenen": "kaydedilenler"
+ },
+ {
+  "soru": "başvuru takibi nasıl çalışıyor",
+  "tur": "site",
+  "beklenen": "/basvurularim"
+ },
+ {
+  "soru": "Program takvimi ne işe yarar",
+  "tur": "site",
+  "beklenen": "/programlar"
+ },
+ {
+  "soru": "belgelerimi nereye yüklerim",
+  "tur": "site",
+  "beklenen": "/profil"
+ },
+ {
+  "soru": "ben bir ilan gönderebilir miyim",
+  "tur": "site",
+  "beklenen": "/ilan-gonder"
+ },
+ {
+  "soru": "kişisel verilerim güvende mi",
+  "tur": "site",
+  "beklenen": "/kvkk"
+ },
+ {
+  "soru": "NASA'da staj ilanı var mı",
+  "tur": "cevapsiz"
+ },
+ {
+  "soru": "Mars kolonisi için burs var mı",
+  "tur": "cevapsiz"
+ },
+ {
+  "soru": "Cumhurbaşkanlığı Kabinesi 2030 staj programı ne zaman",
+  "tur": "cevapsiz"
+ },
+ {
+  "soru": "Harvard tam burs başvurusunun son günü ne zaman",
+  "tur": "cevapsiz"
+ },
+ {
+  "soru": "Antarktika araştırma gönüllülüğü ilanı var mı",
+  "tur": "cevapsiz"
+ },
+ {
+  "soru": "aylık 90.000 TL maaşlı staj ilanı göster",
+  "tur": "cevapsiz"
+ }
+]

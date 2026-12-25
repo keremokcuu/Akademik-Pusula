@@ -1,0 +1,249 @@
+{% from '_icons.html' import icon %}
+{% import '_kapak.html' as kapak with context %}
+{% extends 'layout.html' %}
+{% block title %}{{ opp['title'] }}{% endblock %}
+{% block header_label %}İlan Detayı{% endblock %}
+
+{% block content %}
+<div class="p-6 lg:p-12 max-w-5xl mx-auto w-full space-y-8">
+
+    <a href="javascript:history.back()" class="text-xs font-bold text-slate-500 hover:text-teal-700">← Geri dön</a>
+
+    <!-- BAŞLIK -->
+    {% set kb = kapak_bilgi(opp['kategori'], opp['title']) %}
+    {% set gimg = gorsel_url(opp['gorsel']) %}
+    <section class="relative overflow-hidden rounded-3xl p-8 lg:p-10 text-white shadow-lg bg-gradient-to-br {{ kb.renk }}">
+        {% if gimg %}
+        <img src="{{ gimg }}" alt="" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/20"></div>
+        {% else %}
+        <div class="absolute -right-10 -top-16 w-64 h-64 rounded-full bg-white/10"></div>
+        <span class="absolute right-6 bottom-2 text-white/20 hidden sm:block">{{ icon(kb.ikon, 'w-40 h-40') }}</span>
+        {% endif %}
+        <div class="relative">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+            {{ kapak.kurum(opp, 'h-9') }}
+            {% set rk = {'demo': 'warning', 'resmi': 'shield', 'topluluk': 'check', 'dogrulanmadi': 'question'}[trust[0]] %}
+            <span class="inline-flex items-center gap-1.5 bg-white text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-extrabold">{{ icon(rk, 'w-4 h-4 text-teal-700') }}{{ trust[1] }}</span>
+            <span class="bg-white/20 text-teal-50 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border border-white/20">{{ opp['kategori'] }}</span>
+            {% if left is not none and left < 0 %}
+                <span class="bg-slate-300 text-slate-800 px-3.5 py-1.5 rounded-full text-xs font-extrabold">Başvuru süresi doldu</span>
+            {% elif left is not none and left <= 7 %}
+                <span class="bg-rose-500 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold animate-pulse">Kritik: {{ 'Bugün son gün' if left == 0 else 'Son ' ~ left ~ ' gün' }}</span>
+            {% else %}
+                <span class="bg-amber-400 text-slate-900 px-3.5 py-1.5 rounded-full text-xs font-extrabold">{% if left is not none %}{{ left }} gün kaldı{% else %}Süre bilinmiyor{% endif %}</span>
+            {% endif %}
+        </div>
+        <h1 class="text-2xl lg:text-4xl font-extrabold leading-tight">{{ opp['title'] }}</h1>
+        <p class="mt-4 text-white/90 text-sm font-medium">Son başvuru tarihi: <strong>{{ opp['deadline']|tarih }}</strong></p>
+        </div>
+    </section>
+
+    {% if is_admin %}
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-5 py-3">
+        <p class="flex-1 min-w-[200px] text-sm font-semibold text-teal-900">Yönetici: bu ilandaki hatalı tarih, bağlantı ya da bilgiyi düzeltebilirsin.</p>
+        <a href="/yonetim/ilan/{{ opp['id'] }}/duzenle?geri=/ilan/{{ opp['id'] }}" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-sm">İlanı düzenle</a>
+    </div>
+    <section id="gorsel" class="glass-card rounded-2xl border border-dashed border-slate-300 p-5 flex flex-wrap items-center gap-4">
+        <div class="flex-1 min-w-[220px]">
+            <p class="text-sm font-bold text-slate-800">Kapak görseli <span class="text-xs font-semibold text-slate-400">(yalnızca yönetici görür)</span></p>
+            <p class="text-xs text-slate-500 mt-0.5">JPG, PNG veya WEBP, en çok 5 MB. 1200×630'a kırpılır. Kullanım hakkı olan bir görsel seçin; boş kalırsa türe göre otomatik kapak kullanılır.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+            <p class="text-xs font-semibold mt-2 {{ 'text-emerald-700' if cat == 'ok' else 'text-rose-700' }}">{{ msg }}</p>
+            {% endfor %}{% endwith %}
+        </div>
+        <form action="/ilan/{{ opp['id'] }}/gorsel" method="POST" enctype="multipart/form-data" class="flex items-center gap-2">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <input type="file" name="gorsel" accept="image/jpeg,image/png,image/webp" required class="text-xs text-slate-600 file:mr-2 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 file:font-semibold">
+            <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-xs">Yükle</button>
+        </form>
+        {% if opp['gorsel'] %}
+        <form action="/ilan/{{ opp['id'] }}/gorsel" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="kaldir" value="1">
+            <button class="text-xs font-bold text-rose-600 hover:underline">Görseli kaldır</button></form>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 space-y-8">
+
+            <!-- AÇIKLAMA -->
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
+                <h2 class="text-lg font-extrabold text-slate-800">İlan hakkında</h2>
+                <p class="text-slate-600 leading-relaxed">{{ opp['description'] or 'Bu ilan için ayrıntılı açıklama eklenmemiş.' }}</p>
+                {% if opp['tags'] %}
+                <div class="flex flex-wrap gap-1.5 pt-2">
+                    {% for tag in opp['tags'].split(',') %}{% if tag.strip() %}
+                    <span class="bg-slate-100/60 text-slate-600 px-2.5 py-0.5 rounded-md text-xs font-semibold border border-slate-200/60">#{{ tag.strip() }}</span>
+                    {% endif %}{% endfor %}
+                </div>
+                {% endif %}
+            </section>
+
+            <!-- HAZIRLIK LİSTESİ -->
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-800">Başvuru için hazırlanacaklar</h2>
+                    <p class="text-xs text-slate-500 mt-1">Genel öneridir; kesin şartlar için kurumun resmî duyurusuna bakın.</p>
+                </div>
+                <ul class="space-y-2">
+                    {% for label, tur in checklist %}
+                    <li class="flex items-center justify-between gap-3 bg-slate-50/70 border border-slate-200/70 rounded-xl px-4 py-2.5 text-sm">
+                        <span class="text-slate-700">{{ label }}</span>
+                        {% if tur and have is not none %}
+                            {% if tur in have %}
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">✓ Profilinde var</span>
+                            {% else %}
+                                <a href="/profil#belgeler" class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full hover:underline">Eksik · yükle</a>
+                            {% endif %}
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% if have is none %}
+                <p class="text-xs text-slate-500"><a href="/login?next=/ilan/{{ opp['id'] }}" class="text-teal-700 font-bold hover:underline">Giriş yaparsan</a> hangi belgelerinin hazır olduğunu burada görürsün.</p>
+                {% endif %}
+            </section>
+
+            <!-- ADIMLAR -->
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                <h2 class="text-lg font-extrabold text-slate-800">Nasıl başvurulur?</h2>
+                <ol class="space-y-3 text-sm text-slate-600">
+                    <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">1</span><span>Resmî duyuruyu açıp <strong>şartları ve son tarihi</strong> doğrulayın.</span></li>
+                    <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">2</span><span>Yukarıdaki listeye göre belgelerinizi hazırlayın.</span></li>
+                    <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">3</span><span>Kurumun başvuru sayfasında formu doldurun ve belgeleri yükleyin.</span></li>
+                    <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">4</span><span>Başvuru onayını (e-posta veya ekran görüntüsü) saklayın.</span></li>
+                    <li class="flex gap-3"><span class="shrink-0 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center">5</span><span>Son güne bırakmayın; yoğunlukta siteler yavaşlayabilir.</span></li>
+                </ol>
+                <p class="text-xs text-slate-500">Başvuru Akademik Pusula üzerinden yapılmaz, kurumun kendi sayfasında yapılır. CV ve mülakat için <a href="/rehber" class="text-teal-700 font-bold hover:underline">Kariyer Rehberi</a>'ne göz atın.</p>
+            </section>
+
+            <!-- YORUMLAR -->
+            <section id="yorumlar" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-800">Topluluk yorumları <span class="text-slate-400 text-base">({{ comments|length }})</span></h2>
+                    <p class="text-xs text-slate-500 mt-1">Yorumlar kullanıcıların kendi görüşüdür, resmî bilgi değildir. Kişisel bilgi (telefon, adres) paylaşma; uygunsuz yorumları şikayet et.</p>
+                </div>
+                {% if have is none %}
+                    <p class="text-xs text-slate-500"><a href="/login?next=/ilan/{{ opp['id'] }}" class="text-teal-700 font-bold hover:underline">Giriş yap</a>, yorum yazabilirsin.</p>
+                {% else %}
+                <form action="/ilan/{{ opp['id'] }}/yorum" method="POST" class="space-y-2">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <textarea name="yorum" required minlength="5" maxlength="1000" rows="3" placeholder="Başvuru süreci, mülakat, belgeler… deneyimini paylaş" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea>
+                    <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-sm">Yorum yap</button>
+                </form>
+                {% endif %}
+                <ul class="space-y-3">
+                    {% for c in comments %}
+                    <li class="bg-slate-50/70 border border-slate-200/70 rounded-xl px-4 py-3 text-sm">
+                        <div class="flex justify-between gap-3 text-xs text-slate-500"><strong class="text-slate-700">{{ c['ad_soyad'].split(' ')[0] }}</strong><span>{{ c['olusturma'][:10]|tarih }}</span></div>
+                        <p class="text-slate-700 mt-1 leading-relaxed break-words">{{ c['body'] }}</p>
+                        {% if uid %}
+                        <div class="flex gap-4 mt-2 text-xs">
+                            {% if c['user_id'] == uid or is_admin %}
+                            <form action="/yorum/{{ c['id'] }}/sil" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="font-bold text-rose-600 hover:underline">Sil</button></form>
+                            {% elif c['ben_sikayet'] %}<span class="text-slate-400">Şikayet ettin</span>
+                            {% else %}
+                            <form action="/yorum/{{ c['id'] }}/sikayet" method="POST"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="font-bold text-slate-500 hover:text-rose-600 hover:underline">Şikayet et</button></form>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </li>
+                    {% else %}<li class="text-sm text-slate-400">Henüz yorum yok.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+
+        <!-- YAN KOLON -->
+        <aside class="space-y-6">
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+                {% if left is not none and left < 0 %}
+                    <p class="text-sm text-slate-600">Bu ilanın başvuru süresi dolmuş. Bir sonraki dönem için <a href="/gecmis" class="text-teal-700 font-bold hover:underline">Geçmiş İlanlar</a> arasında benzerlerine bakabilirsin.</p>
+                {% elif link_ok %}
+                    <a href="{{ opp['link'] }}" target="_blank" rel="noopener noreferrer nofollow" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-2xl text-sm shadow-lg">Resmî sayfada başvur </a>
+                {% else %}
+                    <div class="text-center bg-slate-100 text-slate-500 font-bold px-6 py-3.5 rounded-2xl text-sm cursor-not-allowed">Resmî başvuru bağlantısı eklenmedi</div>
+                    <p class="text-xs text-slate-500">Bu ilan için henüz resmî bağlantı yok. İlan başlığındaki kurumun internet sitesinden duyuruyu arayın.</p>
+                {% endif %}
+
+                <button type="button"
+                        onclick="toggleSave(this, {{ opp['title']|tojson|forceescape }}, {{ opp['kategori']|tojson|forceescape }}, {{ opp['deadline']|tojson|forceescape }}, {{ (opp['tags'] or '')|tojson|forceescape }}, {{ opp['id'] }})"
+                        class="save-btn w-full flex items-center justify-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold px-6 py-3 rounded-2xl text-sm transition-all cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                    Kaydet
+                </button>
+            </section>
+
+
+            <section id="takip" class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
+                <h3 class="text-sm font-extrabold text-slate-800">Başvuru takibi</h3>
+                {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}
+                <p class="text-xs font-semibold rounded-lg px-3 py-2 border {{ 'bg-emerald-50 border-emerald-200 text-emerald-800' if cat == 'ok' else 'bg-rose-50 border-rose-200 text-rose-800' }}">{{ msg }}</p>
+                {% endfor %}{% endwith %}
+                {% if have is none %}
+                    <p class="text-xs text-slate-500"><a href="/login?next=/ilan/{{ opp['id'] }}" class="text-teal-700 font-bold hover:underline">Giriş yap</a>, başvuru durumunu ve notlarını takip et.</p>
+                {% else %}
+                <form action="/takip/{{ opp['id'] }}" method="POST" class="space-y-2">
+                    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+                    <select name="durum" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        {% for key, label in statuses %}<option value="{{ key }}" {% if app_row and app_row['durum'] == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select>
+                    <label class="block text-xs font-semibold text-slate-500">Hatırlatma tarihi
+                        <input type="date" name="hatirlatma" value="{{ app_row['hatirlatma'] if app_row else '' }}" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-normal"></label>
+                    <textarea name="notu" maxlength="500" rows="3" placeholder="Notların (belgeler, iletişim kişisi…)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">{{ app_row['notu'] if app_row else '' }}</textarea>
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm">{{ 'Güncelle' if app_row else 'Takibe ekle' }}</button>
+                </form>
+                {% if app_row %}<a href="/basvurularim" class="block text-center text-xs font-bold text-teal-700 hover:underline">Tüm başvurularım →</a>{% endif %}
+                {% endif %}
+            </section>
+
+
+            {% if elig[0] != 'bilinmiyor' or opp['min_gpa'] %}
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Sana uygun mu?</h3>
+                {% set tone = {'uygun': 'emerald', 'sart_tutmuyor': 'rose', 'bilinmiyor': 'slate'}[elig[0]] %}
+                <p class="text-xs font-semibold bg-{{ tone }}-50 text-{{ tone }}-800 border border-{{ tone }}-200 rounded-xl px-3 py-2">{{ elig[1] }}</p>
+                <p class="text-[11px] text-slate-400">Yalnızca not ortalamasına bakar; kesin şartlar için resmî duyuruyu oku.</p>
+            </section>
+            {% endif %}
+
+            <!-- GÜVENİLİRLİK -->
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-2">
+                <h3 class="text-sm font-extrabold text-slate-800">Bilginin durumu</h3>
+                {% set tone = {'demo': 'amber', 'resmi': 'emerald', 'topluluk': 'sky', 'dogrulanmadi': 'slate'}[trust[0]] %}
+                <p class="text-xs font-bold bg-{{ tone }}-50 text-{{ tone }}-800 border border-{{ tone }}-200 rounded-xl px-3 py-2">{{ trust[1] }}</p>
+                <p class="text-xs text-slate-500 leading-relaxed">{{ trust[2] }}</p>
+                {% if opp['source_url'] and not opp['is_demo'] %}<p class="text-xs text-slate-500">Kaynak: <a href="{{ opp['source_url'] }}" target="_blank" rel="noopener noreferrer nofollow" class="text-teal-700 font-semibold hover:underline break-all">{{ opp['source_url'][:60] }}</a></p>{% endif %}
+            </section>
+
+            {% if similar %}
+            <section class="glass-card rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
+                <h3 class="text-sm font-extrabold text-slate-800">Benzer ilanlar</h3>
+                <ul class="space-y-2">
+                    {% for s in similar %}
+                    <li><a href="/ilan/{{ s['id'] }}" class="block text-sm text-slate-700 hover:text-teal-700 font-semibold leading-snug">{{ s['title'] }}<span class="block text-xs font-medium text-slate-400">Son gün {{ s['deadline']|tarih }}</span></a></li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </aside>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var btn = document.querySelector('.save-btn');
+        var id = {{ opp['id'] }};
+        var saved = [];
+        try { saved = JSON.parse(localStorage.getItem('savedOpps') || '[]'); } catch (e) {}
+        if (btn && saved.some(function (x) { return x.title === {{ opp['title']|tojson }}; })) {
+            btn.classList.remove('bg-slate-100', 'text-slate-600');
+            btn.classList.add('bg-teal-600', 'text-white');
+            btn.querySelector('svg').setAttribute('fill', 'currentColor');
+        }
+    })();
+</script>
+{% endblock %}

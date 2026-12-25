@@ -1,0 +1,8 @@
+tarih,kaynak,bulunan_uygun,atlanan,aday_yeni,zaten_vardi,atlanma_nedenleri
+2026-12-25,TÜBİTAK Duyurular,8,7,8,0,hariç tutulan sözcük (ör. sonuç duyurusu) x6; süresi geçmiş x1
+2026-12-25,TÜBİTAK Duyurular,8,7,0,8,hariç tutulan sözcük (ör. sonuç duyurusu) x6; süresi geçmiş x1
+2026-12-25,Trakya Üniversitesi,6,7,6,0,etkinlik tarihi bulunamadı ya da geçmiş x7
+2026-12-25,İstanbul Teknik Üniversitesi,2,2,2,0,etkinlik tarihi bulunamadı ya da geçmiş x2
+2026-12-25,Orta Doğu Teknik Üniversitesi,2,13,2,0,etkinlik tarihi bulunamadı ya da geçmiş x13
+2026-12-25,Hacettepe Üniversitesi,3,11,3,0,etkinlik tarihi bulunamadı ya da geçmiş x9; açılamadı: The read operation timed out x2
+2026-12-25,Ege Üniversitesi,4,11,4,0,etkinlik tarihi bulunamadı ya da geçmiş x11

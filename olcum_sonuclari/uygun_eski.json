@@ -1,0 +1,139 @@
+{
+ "yontem": "eski",
+ "tarih": "2026-12-25",
+ "sonuclar": [
+  {
+   "profil": "Hukuk 3. sınıf",
+   "referans_sayisi": 3,
+   "oneriler": [],
+   "hata": "",
+   "kesinlik5": null,
+   "anma8": 0.0,
+   "bos": true
+  },
+  {
+   "profil": "Bilgisayar Mühendisliği 2. sınıf",
+   "referans_sayisi": 7,
+   "oneriler": [
+    {
+     "id": 113,
+     "baslik": "Google Summer of Code 2027 (katılımcı başvurusu)",
+     "neden": "Bölümünle eşleşen: bilgisayar, muhendisligi"
+    },
+    {
+     "id": 109,
+     "baslik": "Apple Swift Student Challenge 2027",
+     "neden": "Bölümünle eşleşen: bilgisayar"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.29,
+   "bos": false
+  },
+  {
+   "profil": "İşletme 4. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [
+    {
+     "id": 124,
+     "baslik": "TCMB Üniversite Öğrencileri Makale Yarışması 2026-2027",
+     "neden": "Bölümünle eşleşen: isletme"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.25,
+   "bos": false
+  },
+  {
+   "profil": "Tıp 5. sınıf",
+   "referans_sayisi": 2,
+   "oneriler": [
+    {
+     "id": 126,
+     "baslik": "3. Sağlıklı Bir Fikrim Var Proje Yarışması 2026",
+     "neden": "Bölümünle eşleşen: tip"
+    },
+    {
+     "id": 127,
+     "baslik": "Ankara Tıplılar Vakfı Burs Başvuruları 2026-2027",
+     "neden": "Bölümünle eşleşen: tip"
+    },
+    {
+     "id": 101,
+     "baslik": "Ulusal Staj Programı 2027",
+     "neden": "Bölümünle eşleşen: tip"
+    },
+    {
+     "id": 119,
+     "baslik": "Stipendium Hungaricum Burs Programı (Macaristan) 2027",
+     "neden": "Bölümünle eşleşen: tip"
+    },
+    {
+     "id": 116,
+     "baslik": "1007 Programı Görünmezlik Yeteneği (GÖLGE) Projesi",
+     "neden": "Bölümünle eşleşen: tip"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.2,
+   "anma8": 0.5,
+   "bos": false
+  },
+  {
+   "profil": "Mimarlık 3. sınıf",
+   "referans_sayisi": 3,
+   "oneriler": [
+    {
+     "id": 114,
+     "baslik": "LCW Dream Mimari Konsept Tasarım Yarışması",
+     "neden": "Bölümünle eşleşen: mimarlik"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.33,
+   "bos": false
+  },
+  {
+   "profil": "Psikoloji 2. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [],
+   "hata": "",
+   "kesinlik5": null,
+   "anma8": 0.0,
+   "bos": true
+  },
+  {
+   "profil": "İktisat 3. sınıf",
+   "referans_sayisi": 4,
+   "oneriler": [
+    {
+     "id": 124,
+     "baslik": "TCMB Üniversite Öğrencileri Makale Yarışması 2026-2027",
+     "neden": "Bölümünle eşleşen: iktisat"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 1.0,
+   "anma8": 0.25,
+   "bos": false
+  },
+  {
+   "profil": "Grafik Tasarım 1. sınıf",
+   "referans_sayisi": 2,
+   "oneriler": [
+    {
+     "id": 114,
+     "baslik": "LCW Dream Mimari Konsept Tasarım Yarışması",
+     "neden": "Bölümünle eşleşen: tasarim"
+    }
+   ],
+   "hata": "",
+   "kesinlik5": 0.0,
+   "anma8": 0.0,
+   "bos": false
+  }
+ ]
+}

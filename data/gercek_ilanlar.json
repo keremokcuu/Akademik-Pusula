@@ -1,0 +1,221 @@
+[
+  {
+    "title": "Ulusal Staj Programı 2027",
+    "kategori": "Staj & Kamu",
+    "deadline": "2027-01-11",
+    "link": "https://ulusalstajprogrami.iskur.gov.tr",
+    "description": "Cumhurbaşkanlığı himayesinde, Çalışma ve Sosyal Güvenlik Bakanlığı desteğiyle İŞKUR koordinasyonunda yürütülen ulusal staj programı. Türkiye ve KKTC'de örgün eğitim gören ön lisans 1-2. sınıf ve lisans 2-4. sınıf öğrencileri başvurabilir; tıp, öğretmenlik ve diş hekimliği lisans bölümleri kapsam dışıdır. 1 Ocak 2027 itibarıyla 35 yaşını doldurmamış olmak ve genel not ortalamasının 4 üzerinden en az 2,00 olması gerekir. Başvuru e-Devlet ile İŞKUR portalından yapılır. Başvurular 26 Ekim'de başladı; son başvuru tarihi 14 Aralık 2026'dan 11 Ocak 2027'ye uzatıldı (Çalışma ve Sosyal Güvenlik Bakanı'nın 13 Aralık 2026 duyurusu). Başvurmadan önce resmî sayfadan tarihi kontrol edin.",
+    "tags": "İŞKUR, Kamu, Ulusal Staj, Tüm Bölümler",
+    "min_gpa": 2.0,
+    "program": "ulusal-staj-programi",
+    "dogrulandi": true
+  },
+  {
+    "title": "TEKNOFEST Mavi Vatan 2027 Teknoloji Yarışmaları",
+    "kategori": "Yarışma",
+    "deadline": "2027-01-10",
+    "link": "https://www.teknofest.org",
+    "description": "Denizcilik ve su altı teknolojilerine odaklanan TEKNOFEST Mavi Vatan 2027 yarışmalarının takım başvuruları 10 Ocak 2027'ye kadar sürüyor; festival 1-4 Temmuz 2027'de İzmir'de yapılacak. Yarışmaların çoğunda üniversite (ön lisans-doktora) takımları başvurabilir; kategoriler ve şartlar yarışmadan yarışmaya değişir. Başvuru ve şartnameler resmî TEKNOFEST sitesinden yapılır.",
+    "tags": "TEKNOFEST, Yarışma, Denizcilik, Mühendislik, İnsansız Deniz Aracı",
+    "program": "teknofest",
+    "dogrulandi": true
+  },
+  {
+    "title": "Apple Swift Student Challenge 2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-02-28",
+    "link": "https://developer.apple.com/swift-student-challenge/",
+    "description": "Öğrencilerin Swift Playground ile hazırladığı uygulama projelerini gönderdiği uluslararası yarışma. Başvurular 8 Şubat 2027'de açılıyor, son başvuru 28 Şubat 2027 (tarihler ikincil bir kaynaktan alındı, resmî sayfadan doğrulayın). Katılım koşulları (yaş, öğrenci olma) Apple'ın resmî sayfasında yazar.",
+    "tags": "Yazılım, Mobil, Swift, Yarışma, Bilgisayar",
+    "dogrulandi": true
+  },
+  {
+    "title": "Turkcell Yarının Teknoloji Liderleri 2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-01-15",
+    "link": "https://www.turkcell.com.tr/yarininteknolojiliderleri",
+    "description": "Türkiye ve KKTC'de örgün eğitim gören 18 yaş üstü lisans öğrencileri için teknoloji proje yarışması. 12 teknoloji alanında bireysel ya da en fazla üç kişilik takımlarla başvurulur; altı projeye toplam 3,5 milyon TL ödül planlanıyor. Başvuru ücretsiz, son gün 15 Ocak 2027 saat 23.59. Tarihleri Turkcell sayfasından teyit edin.",
+    "tags": "Turkcell, Yarışma, Teknoloji, Proje, Yazılım, Mühendislik",
+    "dogrulandi": true
+  },
+  {
+    "title": "Anadolu Grubu One Idea Türkiye 2027 Fikir Yarışması",
+    "kategori": "Yarışma",
+    "deadline": "2027-01-29",
+    "link": "https://www.bilimsenligi.com/anadolu-grubu-one-idea-fikir-yarismasi-2027.html",
+    "description": "Üniversite lisans ve yüksek lisans öğrencilerine (25 yaşından küçük) yönelik fikir, proje ve inovasyon yarışması. Bireysel ya da dört kişilik takımla katılınır; toplam para ödülü 370.000 TL, katılımcılara eğitim, mentorluk, staj ve kariyer fırsatları da sunuluyor. Başvurular 1 Aralık 2026'da başladı, son gün 29 Ocak 2027. Bilgiler ikincil kaynaktan alındı, resmî One Idea sayfasından teyit edin.",
+    "tags": "Anadolu Grubu, Fikir Yarışması, Girişimcilik, İnovasyon",
+    "dogrulandi": true
+  },
+  {
+    "title": "Avrupa Koleji Yüksek Lisans Bursu 2027-2028 (AB Başkanlığı)",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2027-01-22",
+    "link": "https://www.ab.gov.tr",
+    "description": "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı'nın 2027-2028 akademik yılı için duyurduğu Avrupa Koleji yüksek lisans bursu. Başvuru tarihleri 15 Ekim 2026 - 22 Ocak 2027; evraklar postaya veya elden en geç 22 Ocak 2027'ye kadar teslim edilmeli. Burs, Kolej'e ayrıca yapılan program başvurusuyla birlikte değerlendirilir. Koşullar için resmî duyuru metnini okuyun.",
+    "tags": "AB Başkanlığı, Avrupa Koleji, Yüksek Lisans, Yurt Dışı",
+    "dogrulandi": true
+  },
+  {
+    "title": "Google Summer of Code 2027 (katılımcı başvurusu)",
+    "kategori": "Staj & Özel Sektör",
+    "deadline": "2027-03-30",
+    "link": "https://summerofcode.withgoogle.com",
+    "description": "Açık kaynak projelerinde mentorlar eşliğinde çalışan, öğrenci ve açık kaynakta yeni başlayanlara yönelik uzaktan program. 18 yaşından büyük olmak gerekir. Katılımcı başvuru dönemi 15-30 Mart 2027 (saat 18:00 UTC = Türkiye saatiyle 21:00). Başvurudan önce hedef kuruluşun yapay zekâ kullanım politikasını okuyun.",
+    "tags": "Google, Açık Kaynak, Yazılım, Staj, Bilgisayar Mühendisliği",
+    "dogrulandi": true
+  },
+  {
+    "title": "LCW Dream Mimari Konsept Tasarım Yarışması",
+    "kategori": "Yarışma",
+    "deadline": "2026-12-31",
+    "link": "https://www.youthall.com/tr/LCWaikiki/lcw-dream-mimari-konsept-tasarim-yarismasi_75",
+    "description": "LC Waikiki'nin Youthall üzerinden duyurduğu mimari konsept tasarım yarışması. Son başvuru 31 Aralık 2026; Ocak 2027'de başvurular değerlendirilip seçilenler davet edilecek, proje teslimi Şubat 2027'de (yaklaşık 4 hafta süre). Katılım koşullarını Youthall sayfasından kontrol edin.",
+    "tags": "Mimarlık, Tasarım, Yarışma, LC Waikiki",
+    "dogrulandi": true
+  },
+  {
+    "title": "10. Ulusal Gençlik Farkında Proje Yarışması 2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-03-15",
+    "link": "https://www.bilimsenligi.com/10-ulusal-genclik-farkinda-proje-yarismasi-2027-31-gram-altin-odulu.html",
+    "description": "Türkiye veya KKTC'deki üniversitelerde lisans ya da lisansüstü öğrenim gören öğrenciler için bireysel proje yarışması. Başvurular 15 Aralık 2026'da başladı, 15 Mart 2027'de sona eriyor; e-posta ile yapılır, başvuruya öğrenci belgesi eklenir. 31 gram altın ödül ve bir aylık staj verilir. Bilgiler bir haber sitesinden alındı, yarışmanın resmî duyurusundan teyit edin.",
+    "tags": "Yarışma, Proje, Ödül, Staj",
+    "dogrulandi": true
+  },
+  {
+    "title": "Stipendium Hungaricum Burs Programı (Macaristan) 2027",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2027-01-15",
+    "link": "https://stipendiumhungaricum.hu",
+    "description": "Macaristan hükümetinin ortak ülkelerden öğrencilere verdiği diploma programı bursu. Bir kaynağa göre son başvuru 15 Ocak 2027 (Orta Avrupa saatiyle 14:00). Türkiye'den başvuru koşulları ve tarihi resmî sayfadan ve Türkiye'deki ilgili kurumdan teyit edilmelidir.",
+    "tags": "Burs, Yurt Dışı, Macaristan",
+    "dogrulandi": true
+  },
+  {
+    "title": "France Excellence Eiffel Bursu 2027",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2027-01-06",
+    "link": "https://www.campusfrance.org",
+    "description": "Fransa'da yüksek lisans ve doktora yapacak öğrenciler için burs. Başvuru, bir Fransız kurumunun aday göstermesiyle yapılır; bir kaynağa göre son tarih 6 Ocak 2027. Koşulları ve tarihi Campus France Türkiye sayfasından teyit edin.",
+    "tags": "Burs, Yurt Dışı, Fransa, Yüksek Lisans, Doktora",
+    "dogrulandi": true
+  },
+  {
+    "title": "Gates Cambridge Bursu 2027 (bazı programlar)",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2027-01-06",
+    "link": "https://www.gatescambridge.org",
+    "description": "Cambridge Üniversitesi'nde lisansüstü eğitim için burs. Bir kaynağa göre bazı programların son başvuru tarihi 6 Ocak 2027; tarih programa göre değişir. Resmî sayfadan teyit edin.",
+    "tags": "Burs, Yurt Dışı, İngiltere, Lisansüstü",
+    "dogrulandi": true
+  },
+  {
+    "title": "TEV Yurt Dışı Burs Programı 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2027-05-31",
+    "link": "https://www.tev.org.tr",
+    "description": "Türk Eğitim Vakfı yurt dışı bursları. Bir kaynağa göre başvurular 23 Kasım 2026 – 31 Mayıs 2027 arasında alınıyor. Koşulları ve tarihleri TEV sayfasından teyit edin.",
+    "tags": "Burs, TEV, Yurt Dışı, Vakıf",
+    "dogrulandi": true
+  },
+  {
+    "title": "Microsoft Imagine Cup 2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-02-28",
+    "link": "https://imaginecup.microsoft.com",
+    "description": "Microsoft'un uluslararası öğrenci teknoloji ve girişimcilik yarışması. Başvurular 2 Kasım 2026'da başladı, son gün 28 Şubat 2027 (23.59 CST, yani Türkiye saatiyle 1 Mart 08.59). En az 18 yaşında olmak gerekir, takım en fazla 4 kişidir. Kaynağa göre kayıtlı bir tüzel kişilik şartı var; koşulları resmî kılavuzdan teyit edin.",
+    "tags": "Microsoft, Yarışma, Yazılım, Girişimcilik, Yapay Zeka",
+    "dogrulandi": true
+  },
+  {
+    "title": "TCMB Üniversite Öğrencileri Makale Yarışması 2026-2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-03-26",
+    "link": "https://www.tcmb.gov.tr",
+    "description": "Merkez Bankası'nın ekonomi ve merkez bankacılığı alanında düzenlediği makale yarışması. Duyuru 13 Aralık 2026'da yapıldı; başvuru e-posta ile alınır, son gün 26 Mart 2027 saat 17.30. İktisat, işletme, maliye ve ilgili bölümlerin öğrencileri için uygundur. Tarihi TCMB duyurusundan teyit edin.",
+    "tags": "TCMB, Yarışma, Ekonomi, Makale, İktisat, İşletme",
+    "dogrulandi": true
+  },
+  {
+    "title": "V. Hayal Melodileri Sanat Projesi Resim Yarışması 2027",
+    "kategori": "Yarışma",
+    "deadline": "2027-02-05",
+    "link": "https://www.bilimsenligi.com/hayal-melodileri-resim-yarismasi-2027.html",
+    "description": "Sanat eğitimi alan üniversite öğrencileri için ödüllü resim yarışması. Çevrim içi başvuru ücretsizdir ve 5 Şubat 2027 saat 23.59'a kadar yapılır. Ön seçimi geçen eserler 19 Şubat'ta teslim edilir, sonuçlar 28 Şubat'ta açıklanır. Bilgiler bir haber sitesinden alındı; şartnameyi ve tarihi yarışmanın resmî sayfasından teyit edin.",
+    "tags": "Yarışma, Sanat, Resim, Güzel Sanatlar",
+    "dogrulandi": true
+  },
+  {
+    "title": "3. Sağlıklı Bir Fikrim Var Proje Yarışması 2026",
+    "kategori": "Yarışma",
+    "deadline": "2026-12-30",
+    "link": "https://www.alimogluvakfi.org/saglikli-bir-fikrim-var-2026/",
+    "description": "Alimoğlu Sağlık ve Eğitim Vakfı, İstanbul Tıp Fakültesi ve Orzax iş birliğiyle düzenlenen sağlık odaklı proje yarışması. Türkiye'de lisans öğrenimi gören 18 yaş üstü öğrenciler bireysel ya da en fazla 8 kişilik ekiplerle başvurur. Son gün 30 Aralık 2026. Tarihi vakfın sayfasından teyit edin.",
+    "tags": "Sağlık, Yarışma, Proje, Tıp, Girişimcilik",
+    "dogrulandi": true
+  },
+  {
+    "title": "Ankara Tıplılar Vakfı Burs Başvuruları 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2027-01-10",
+    "link": "https://www.bilimsenligi.com/ankara-tiplilar-vakfi-burs-basvurulari-2026-2027.html",
+    "description": "Ankara Üniversitesi Tıp Fakültesi öğrencilerine yönelik karşılıksız eğitim bursu. Başvurular 7 Aralık 2026'da başladı, son gün 10 Ocak 2027. Başvuru bağlantısı kaynak sayfada doğrulanamadı; vakfın resmî sitesinden teyit edin.",
+    "tags": "Burs, Tıp, Vakıf, Ankara Üniversitesi",
+    "dogrulandi": true
+  },
+  {
+    "title": "Dentgroup Eğitim Bursu 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2027-01-01",
+    "link": "https://www.bilimsenligi.com/dent-group-burs-basvurusu-2026-2027.html",
+    "description": "Diş Hekimliği Fakültelerinin 2., 3. ve 4. sınıf öğrencilerine verilen eğitim bursu. Başvurular 20 Kasım 2026'da başladı, son gün 1 Ocak 2027. Kaynak sayfadaki başvuru linki doğrulanamadı; Dentgroup'un resmî sitesinden teyit edin.",
+    "tags": "Burs, Diş Hekimliği, Sağlık",
+    "dogrulandi": true
+  },
+  {
+    "title": "Türk Petrol Vakfı Doktora Bursu 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2026-12-27",
+    "link": "https://www.bilimsenligi.com/turk-petrol-vakfi-burs-basvurulari-2026-2027.html",
+    "description": "İstanbul'daki devlet üniversiteleri ve Gebze Teknik Üniversitesi'nde tez dönemine geçmiş doktora öğrencileri için burs. T.C. vatandaşı, Ocak 1991 sonrası doğumlu ve not ortalaması en az 3,00/4,00 olmalı. Başvuru e-posta ile yapılır, son gün 27 Aralık 2026. Vakfın kendi duyurusundan teyit edin.",
+    "tags": "Burs, Doktora, Petrol, Enerji, Mühendislik",
+    "dogrulandi": true
+  },
+  {
+    "title": "TGSP Gençlik Araştırmaları Lisansüstü Destek Programı 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2026-12-30",
+    "link": "https://tgsp.org.tr/",
+    "description": "Türkiye Gençlik STK'ları Platformu'nun, tez döneminde gençlik alanında çalışan yüksek lisans ve doktora öğrencilerine verdiği destek. Son başvuru 30 Aralık 2026. Şartları TGSP sayfasından teyit edin.",
+    "tags": "Burs, Lisansüstü, Gençlik, Sosyal Bilimler",
+    "dogrulandi": true
+  },
+  {
+    "title": "İBB Öğrenci Destek Paketi 2026-2027",
+    "kategori": "Burs & Devlet Desteği",
+    "deadline": "2026-12-31",
+    "link": "https://ogrencidestek.ibb.istanbul/",
+    "description": "İstanbul'da öğrenci evinde kalan Türkiye vatandaşı öğrencilere 12.500 TL kira ve 7.500 TL fatura desteği. Devlet üniversitesinde ya da %100 burslu okumak gerekir; yurtta kalanlar ve ailesiyle yaşayanlar başvuramaz. Başvurular 2 Aralık'ta başladı, son gün 31 Aralık 2026.",
+    "tags": "Destek, İstanbul, Kira, İBB",
+    "dogrulandi": true
+  },
+  {
+    "title": "Su Vakfı Lisansüstü Araştırma Bursu 2026-2027",
+    "kategori": "Burs & Vakıf",
+    "deadline": "2026-12-31",
+    "link": "https://suvakfi.org.tr/haberler/burs-cagrisi-konu-ve-kapsami/",
+    "description": "Tam zamanlı yüksek lisans ve doktora öğrencilerine yönelik araştırma bursu (8.000 dolara kadar). Türkiye, Orta Doğu, Türk devletleri, Balkanlar veya Afrika ülkelerinden öğrenciler başvurabilir. Son gün 31 Aralık 2026.",
+    "tags": "Burs, Lisansüstü, Su, Çevre, Araştırma",
+    "dogrulandi": true
+  },
+  {
+    "title": "APSCO / TUA Lisansüstü Bursu 2027 (Çin)",
+    "kategori": "Burs & Yurt Dışı",
+    "deadline": "2027-01-04",
+    "link": "https://www.tua.gov.tr/",
+    "description": "Asya-Pasifik Uzay İşbirliği Örgütü ve Türkiye Uzay Ajansı'nın Beihang, Wuhan ve Zhejiang üniversitelerinde yüksek lisans ve doktora için verdiği burs. Ön başvuru TUA'nın Ankara adresine posta veya elden yapılır, son gün 4 Ocak 2027 saat 17.00. Vatandaşlık şartı kaynakta yok; TUA'dan teyit edin.",
+    "tags": "Burs, Yurt Dışı, Uzay, Çin, Lisansüstü",
+    "dogrulandi": true
+  }
+]

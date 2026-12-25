@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block title %}Asistan{% endblock %}
+{% block header_label %}Akıllı Asistan{% endblock %}
+{% block content %}
+<div class="p-6 lg:p-12 max-w-3xl mx-auto w-full space-y-6">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Asistan</h1>
+        <p class="text-slate-500 mt-2">Sağ kenardaki "Asistan" sekmesinden her sayfada da açabilirsin. İlanları arayabilir, CV ve başvuru gibi konularda ya da aklındaki herhangi bir soruda yardım isteyebilirsin. Örnekler: <em>"yaklaşan burslar"</em>, <em>"yazılım stajı"</em>, <em>"bana uygun ilanlar"</em>.</p>
+    </div>
+    <div id="log" class="space-y-3"></div>
+    {% if asistan_ai %}<p class="text-xs text-slate-400">Yanıtlar yapay zekâ ile üretilir ve hatalı olabilir; tarihleri resmî sayfadan doğrula. Mesajların {{ asistan_saglayici }} servisine gönderilir; kişisel bilgi (TC no, telefon, adres) yazma. Ayrıntılar: <a href="/kvkk" class="underline">KVKK</a>.</p>{% endif %}
+    <form id="f" class="flex gap-2">
+        <input id="q" maxlength="500" autocomplete="off" required placeholder="Sorunu yaz…" class="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm">
+        <button class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-6 rounded-xl text-sm">Sor</button>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='asistan.js') }}"></script>
+<script>
+    var CSRF = {{ csrf_token()|tojson }};
+    APAsistan.baglan({ log: document.getElementById('log'), form: document.getElementById('f'), input: document.getElementById('q'),
+                       csrf: CSRF, sakla: true, sayfa: true });
+</script>
+{% endblock %}
